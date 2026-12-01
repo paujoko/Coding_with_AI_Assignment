@@ -1,0 +1,970 @@
+{
+  "id": "change-2",
+  "kind": "change_request",
+  "phase": "maintenance",
+  "title": "Change 2: Show the total amount the group has spent in a visible spot at the top of the page.",
+  "revision": 2,
+  "content": {
+    "number": 2,
+    "request": "Show the total the group has spent at the top of the page.",
+    "kind": "new_requirement",
+    "summary": "Show the total amount the group has spent in a visible spot at the top of the page.",
+    "affected": [
+      "REQ-008",
+      "REQ-010",
+      "REQ-016"
+    ],
+    "unknown": [],
+    "impact": {
+      "REQ-008": [
+        {
+          "id": "refined-domain-classes",
+          "title": "Domain classes",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017",
+            "REQ-018"
+          ]
+        },
+        {
+          "id": "refined-use-cases",
+          "title": "Use cases",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015"
+          ]
+        },
+        {
+          "id": "source-fairshare-ledger-py",
+          "title": "fairshare/ledger.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-app-js",
+          "title": "fairshare/static/app.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "test-test-ledger-py",
+          "title": "tests/test_ledger.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017"
+          ]
+        }
+      ],
+      "REQ-010": [
+        {
+          "id": "refined-domain-classes",
+          "title": "Domain classes",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017",
+            "REQ-018"
+          ]
+        },
+        {
+          "id": "refined-use-cases",
+          "title": "Use cases",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015"
+          ]
+        },
+        {
+          "id": "source-fairshare-ledger-py",
+          "title": "fairshare/ledger.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-app-js",
+          "title": "fairshare/static/app.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "test-test-ledger-py",
+          "title": "tests/test_ledger.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017"
+          ]
+        }
+      ],
+      "REQ-016": [
+        {
+          "id": "refined-domain-classes",
+          "title": "Domain classes",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017",
+            "REQ-018"
+          ]
+        },
+        {
+          "id": "source-fairshare-money-py",
+          "title": "fairshare/money.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-016"
+          ]
+        },
+        {
+          "id": "source-fairshare-server-py",
+          "title": "fairshare/server.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-005",
+            "REQ-006",
+            "REQ-016",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-app-js",
+          "title": "fairshare/static/app.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-index-html",
+          "title": "fairshare/static/index.html",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-005",
+            "REQ-016"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-style-css",
+          "title": "fairshare/static/style.css",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-016"
+          ]
+        },
+        {
+          "id": "test-test-ledger-py",
+          "title": "tests/test_ledger.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017"
+          ]
+        }
+      ]
+    },
+    "phases": [
+      "requirements",
+      "design",
+      "refinement",
+      "code",
+      "tests",
+      "deployment"
+    ],
+    "requirements_update": "Add a new functional requirement (should), with the next free id, called 'Show total group spending'. The app shows at the top of the page the total spent by the group. This is the sum of the amounts of all recorded expenses, in cents, shown with exactly two decimals as REQ-016 requires. Repayments are not expenses (REQ-013), so they are not counted. The total updates when an expense is added or deleted (REQ-005, REQ-010). With no expenses it shows 0.00. Acceptance criteria: (1) Given expenses of 30.00 and 10.50, when the page is shown, then the top of the page shows 40.50. (2) Given that a 30.00 expense is deleted and the deletion is confirmed, then the total is reduced by 30.00. (3) Given a repayment of 10.00 is recorded, then the total does not change. (4) Given no expenses, then the total shows 0.00. Existing requirements keep their text.",
+    "fix": "",
+    "steps": [
+      "Requirements: add the new 'Show total group spending' requirement with its criteria; keep existing ids.",
+      "Design: no new diagram expected. Check that the main page layout has room for a total at the top.",
+      "Refinement: update Domain classes and Use cases to add a total-spent query on the ledger, summing expense cents.",
+      "Code: add a total_spent method to fairshare/ledger.py. Add a total element to fairshare/static/index.html. Fill it from app.js using the REQ-016 two-decimal format, and refresh it after adding or deleting an expense.",
+      "Tests: add tests to tests/test_ledger.py for the sum, the 0.00 case, deleting an expense, and repayments being excluded.",
+      "Deployment: no change; restart the app to pick up the new static files."
+    ],
+    "baseline": {
+      "change-1": {
+        "revision": 2,
+        "retired": false,
+        "digest": "a7fe3d0b7090ab22"
+      },
+      "code-gaps": {
+        "revision": 3,
+        "retired": false,
+        "digest": "ba3c18438f558566"
+      },
+      "consistency": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8ce46826ca2b2e73"
+      },
+      "deploy-deploy-md": {
+        "revision": 2,
+        "retired": false,
+        "digest": "1a9e6e3bb09e3fc3"
+      },
+      "deploy-dockerfile": {
+        "revision": 2,
+        "retired": false,
+        "digest": "2120091b9fc2d55d"
+      },
+      "deploy-dockerignore": {
+        "revision": 2,
+        "retired": false,
+        "digest": "081bc09bee8f60f7"
+      },
+      "deploy-run-ps1": {
+        "revision": 2,
+        "retired": false,
+        "digest": "0321d311454619e2"
+      },
+      "deploy-run-sh": {
+        "revision": 2,
+        "retired": false,
+        "digest": "7462b1c3598d8b15"
+      },
+      "deployment-check": {
+        "revision": 2,
+        "retired": false,
+        "digest": "a592536c27cdc1ef"
+      },
+      "diagram-domain-classes": {
+        "revision": 2,
+        "retired": false,
+        "digest": "51205844b353493b"
+      },
+      "diagram-record-expense": {
+        "revision": 2,
+        "retired": false,
+        "digest": "ef562a82690dc7ae"
+      },
+      "diagram-settle-up-suggestion": {
+        "revision": 2,
+        "retired": false,
+        "digest": "1b97ffd7287a9a82"
+      },
+      "diagram-use-cases": {
+        "revision": 2,
+        "retired": false,
+        "digest": "f0933123ab86ae8f"
+      },
+      "refined-domain-classes": {
+        "revision": 2,
+        "retired": false,
+        "digest": "602aa265b1497515"
+      },
+      "refined-record-expense": {
+        "revision": 2,
+        "retired": false,
+        "digest": "6dd17663074b3f12"
+      },
+      "refined-settle-up-suggestion": {
+        "revision": 2,
+        "retired": false,
+        "digest": "d8f2ef85568e2ac3"
+      },
+      "refined-start-server": {
+        "revision": 1,
+        "retired": false,
+        "digest": "1f0e5117ac60cc52"
+      },
+      "refined-use-cases": {
+        "revision": 2,
+        "retired": false,
+        "digest": "688eb25381e66d92"
+      },
+      "requirements": {
+        "revision": 3,
+        "retired": false,
+        "digest": "c42a3777a29f43a3"
+      },
+      "review": {
+        "revision": 2,
+        "retired": false,
+        "digest": "e6e1b71cb8e6d30f"
+      },
+      "run-guide": {
+        "revision": 2,
+        "retired": false,
+        "digest": "c50c5435736c24ea"
+      },
+      "source-fairshare-init-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "acc0254211787692"
+      },
+      "source-fairshare-ledger-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "b3f20f3765185adb"
+      },
+      "source-fairshare-main-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "af3efbc60b42421f"
+      },
+      "source-fairshare-models-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "ebde87865137900a"
+      },
+      "source-fairshare-money-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "d7e60743cbc9c436"
+      },
+      "source-fairshare-planner-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "ef97135b0201d396"
+      },
+      "source-fairshare-server-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "308b648b28a686c8"
+      },
+      "source-fairshare-static-app-js": {
+        "revision": 3,
+        "retired": false,
+        "digest": "56f4bf6ee169ea4f"
+      },
+      "source-fairshare-static-index-html": {
+        "revision": 3,
+        "retired": false,
+        "digest": "084b485000bb0274"
+      },
+      "source-fairshare-static-style-css": {
+        "revision": 3,
+        "retired": false,
+        "digest": "6da229e4e48079ed"
+      },
+      "source-fairshare-store-py": {
+        "revision": 3,
+        "retired": false,
+        "digest": "bbc98d1a7f3d74cb"
+      },
+      "test-gaps": {
+        "revision": 2,
+        "retired": false,
+        "digest": "6390a6af342d439f"
+      },
+      "test-report": {
+        "revision": 2,
+        "retired": false,
+        "digest": "55c68401322fab3a"
+      },
+      "test-strength": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3bd4fb451d267e60"
+      },
+      "test-test-fairshare-py": {
+        "revision": 2,
+        "retired": true,
+        "digest": "08a75fceafb50828"
+      },
+      "test-test-ledger-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "1c76f6fc04664fce"
+      },
+      "test-test-ports-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "5fc69043010d87e0"
+      }
+    },
+    "first_step": {
+      "label": "Update the requirements",
+      "phase": "requirements",
+      "action": "revise",
+      "input": {
+        "feedback": "Add a new functional requirement (should), with the next free id, called 'Show total group spending'. The app shows at the top of the page the total spent by the group. This is the sum of the amounts of all recorded expenses, in cents, shown with exactly two decimals as REQ-016 requires. Repayments are not expenses (REQ-013), so they are not counted. The total updates when an expense is added or deleted (REQ-005, REQ-010). With no expenses it shows 0.00. Acceptance criteria: (1) Given expenses of 30.00 and 10.50, when the page is shown, then the top of the page shows 40.50. (2) Given that a 30.00 expense is deleted and the deletion is confirmed, then the total is reduced by 30.00. (3) Given a repayment of 10.00 is recorded, then the total does not change. (4) Given no expenses, then the total shows 0.00. Existing requirements keep their text."
+      }
+    },
+    "closed": {
+      "completed_at": "2026-11-28T10:09:38.358540+00:00",
+      "progress": {
+        "phases": [
+          {
+            "phase": "requirements",
+            "title": "Requirements",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "design",
+            "title": "Design",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "refinement",
+            "title": "Design refinement",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "codegen",
+            "title": "Code generation",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "testing",
+            "title": "Testing",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "deployment",
+            "title": "Deployment",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          }
+        ],
+        "planned": [
+          "requirements",
+          "design",
+          "refinement",
+          "codegen",
+          "testing",
+          "deployment"
+        ],
+        "current": null,
+        "started": true,
+        "complete": true,
+        "done": 6,
+        "total": 6
+      },
+      "receipt": [
+        {
+          "phase": "requirements",
+          "title": "Requirements",
+          "updated": [
+            {
+              "id": "requirements",
+              "title": "Requirements",
+              "kind": "requirements",
+              "path": "requirements.md",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "design",
+          "title": "Design",
+          "updated": [
+            {
+              "id": "diagram-domain-classes",
+              "title": "Domain classes",
+              "kind": "diagram",
+              "path": "design/domain-classes.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "diagram-record-expense",
+              "title": "Record expense",
+              "kind": "diagram",
+              "path": "design/record-expense.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "diagram-settle-up-suggestion",
+              "title": "Settle-up suggestion",
+              "kind": "diagram",
+              "path": "design/settle-up-suggestion.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "diagram-use-cases",
+              "title": "Use cases",
+              "kind": "diagram",
+              "path": "design/use-cases.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "refinement",
+          "title": "Design refinement",
+          "updated": [
+            {
+              "id": "refined-domain-classes",
+              "title": "Domain classes",
+              "kind": "diagram",
+              "path": "refinement/domain-classes.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "refined-record-expense",
+              "title": "Record expense",
+              "kind": "diagram",
+              "path": "refinement/record-expense.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "refined-settle-up-suggestion",
+              "title": "Settle-up suggestion",
+              "kind": "diagram",
+              "path": "refinement/settle-up-suggestion.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "refined-use-cases",
+              "title": "Use cases",
+              "kind": "diagram",
+              "path": "refinement/use-cases.puml",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": [
+            {
+              "id": "refined-start-server",
+              "title": "Start server",
+              "kind": "diagram",
+              "path": "refinement/start-server.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ]
+        },
+        {
+          "phase": "codegen",
+          "title": "Code generation",
+          "updated": [
+            {
+              "id": "code-gaps",
+              "title": "Requirements the code does not meet",
+              "kind": "known_gaps",
+              "path": "reports/code-gaps.md",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-init-py",
+              "title": "fairshare/__init__.py",
+              "kind": "source_file",
+              "path": "app/fairshare/__init__.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-ledger-py",
+              "title": "fairshare/ledger.py",
+              "kind": "source_file",
+              "path": "app/fairshare/ledger.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-main-py",
+              "title": "fairshare/__main__.py",
+              "kind": "source_file",
+              "path": "app/fairshare/__main__.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-models-py",
+              "title": "fairshare/models.py",
+              "kind": "source_file",
+              "path": "app/fairshare/models.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-money-py",
+              "title": "fairshare/money.py",
+              "kind": "source_file",
+              "path": "app/fairshare/money.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-planner-py",
+              "title": "fairshare/planner.py",
+              "kind": "source_file",
+              "path": "app/fairshare/planner.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-server-py",
+              "title": "fairshare/server.py",
+              "kind": "source_file",
+              "path": "app/fairshare/server.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-app-js",
+              "title": "fairshare/static/app.js",
+              "kind": "source_file",
+              "path": "app/fairshare/static/app.js",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-index-html",
+              "title": "fairshare/static/index.html",
+              "kind": "source_file",
+              "path": "app/fairshare/static/index.html",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-style-css",
+              "title": "fairshare/static/style.css",
+              "kind": "source_file",
+              "path": "app/fairshare/static/style.css",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-store-py",
+              "title": "fairshare/store.py",
+              "kind": "source_file",
+              "path": "app/fairshare/store.py",
+              "before": 3,
+              "after": 4,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "testing",
+          "title": "Testing",
+          "updated": [
+            {
+              "id": "test-gaps",
+              "title": "Requirements the tests do not fully check",
+              "kind": "known_gaps",
+              "path": "reports/test-gaps.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "test-report",
+              "title": "Test results",
+              "kind": "test_report",
+              "path": "reports/test-results.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [
+            {
+              "id": "test-test-fairshare-py",
+              "title": "tests/test_fairshare.py",
+              "kind": "test_file",
+              "path": "app/tests/test_fairshare.py",
+              "before": null,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "removed": [
+            {
+              "id": "test-test-ledger-py",
+              "title": "tests/test_ledger.py",
+              "kind": "test_file",
+              "path": "app/tests/test_ledger.py",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "test-test-ports-py",
+              "title": "tests/test_ports.py",
+              "kind": "test_file",
+              "path": "app/tests/test_ports.py",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ]
+        },
+        {
+          "phase": "deployment",
+          "title": "Deployment",
+          "updated": [
+            {
+              "id": "deploy-deploy-md",
+              "title": "DEPLOY.md",
+              "kind": "deployment_file",
+              "path": "app/DEPLOY.md",
+              "before": 2,
+              "after": 3,
+              "changed": false
+            },
+            {
+              "id": "deploy-dockerfile",
+              "title": "Dockerfile",
+              "kind": "deployment_file",
+              "path": "app/Dockerfile",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "deploy-dockerignore",
+              "title": ".dockerignore",
+              "kind": "deployment_file",
+              "path": "app/.dockerignore",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "deploy-run-ps1",
+              "title": "run.ps1",
+              "kind": "deployment_file",
+              "path": "app/run.ps1",
+              "before": 2,
+              "after": 3,
+              "changed": false
+            },
+            {
+              "id": "deploy-run-sh",
+              "title": "run.sh",
+              "kind": "deployment_file",
+              "path": "app/run.sh",
+              "before": 2,
+              "after": 3,
+              "changed": false
+            },
+            {
+              "id": "deployment-check",
+              "title": "Deployment check",
+              "kind": "deployment_check",
+              "path": "reports/deployment-check.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "run-guide",
+              "title": "Run it",
+              "kind": "run_guide",
+              "path": "app/RUN.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        }
+      ]
+    },
+    "started_at": "2026-11-28T10:03:39.902734+00:00"
+  },
+  "text": "# Change 2: Show the total amount the group has spent in a visible spot at the top of the page.\n\nRequest: Show the total the group has spent at the top of the page.\n\nKind: New requirement\n\n## Affected requirements\n- REQ-008 List expenses: Domain classes, Use cases, fairshare/ledger.py, fairshare/static/app.js, tests/test_ledger.py. Latest test: passed.\n- REQ-010 Delete an expense: Domain classes, Use cases, fairshare/ledger.py, fairshare/static/app.js, tests/test_ledger.py. Latest test: partial.\n- REQ-016 Use a single currency: Domain classes, fairshare/money.py, fairshare/server.py, fairshare/static/app.js, fairshare/static/index.html, fairshare/static/style.css, tests/test_ledger.py. Latest test: partial.\n\n## Requirements update\nAdd a new functional requirement (should), with the next free id, called 'Show total group spending'. The app shows at the top of the page the total spent by the group. This is the sum of the amounts of all recorded expenses, in cents, shown with exactly two decimals as REQ-016 requires. Repayments are not expenses (REQ-013), so they are not counted. The total updates when an expense is added or deleted (REQ-005, REQ-010). With no expenses it shows 0.00. Acceptance criteria: (1) Given expenses of 30.00 and 10.50, when the page is shown, then the top of the page shows 40.50. (2) Given that a 30.00 expense is deleted and the deletion is confirmed, then the total is reduced by 30.00. (3) Given a repayment of 10.00 is recorded, then the total does not change. (4) Given no expenses, then the total shows 0.00. Existing requirements keep their text.\n\n## Plan\n1. Requirements: add the new 'Show total group spending' requirement with its criteria; keep existing ids.\n2. Design: no new diagram expected. Check that the main page layout has room for a total at the top.\n3. Refinement: update Domain classes and Use cases to add a total-spent query on the ledger, summing expense cents.\n4. Code: add a total_spent method to fairshare/ledger.py. Add a total element to fairshare/static/index.html. Fill it from app.js using the REQ-016 two-decimal format, and refresh it after adding or deleting an expense.\n5. Tests: add tests to tests/test_ledger.py for the sum, the 0.00 case, deleting an expense, and repayments being excluded.\n6. Deployment: no change; restart the app to pick up the new static files.\n\n## Carried through\n\nComplete since 2026-11-28 10:09 UTC. 34 artifact(s) updated, added or removed (computed by code):\n\n### Requirements\n- updated requirements.md: revision 3 -> 4\n\n### Design\n- updated design/domain-classes.puml: revision 2 -> 3\n- updated design/record-expense.puml: revision 2 -> 3\n- updated design/settle-up-suggestion.puml: revision 2 -> 3\n- updated design/use-cases.puml: revision 2 -> 3\n\n### Design refinement\n- updated refinement/domain-classes.puml: revision 2 -> 3\n- updated refinement/record-expense.puml: revision 2 -> 3\n- updated refinement/settle-up-suggestion.puml: revision 2 -> 3\n- updated refinement/use-cases.puml: revision 2 -> 3\n- removed refinement/start-server.puml\n\n### Code generation\n- updated reports/code-gaps.md: revision 3 -> 4\n- updated app/fairshare/__init__.py: revision 3 -> 4\n- updated app/fairshare/ledger.py: revision 3 -> 4\n- updated app/fairshare/__main__.py: revision 3 -> 4\n- updated app/fairshare/models.py: revision 3 -> 4\n- updated app/fairshare/money.py: revision 3 -> 4\n- updated app/fairshare/planner.py: revision 3 -> 4\n- updated app/fairshare/server.py: revision 3 -> 4\n- updated app/fairshare/static/app.js: revision 3 -> 4\n- updated app/fairshare/static/index.html: revision 3 -> 4\n- updated app/fairshare/static/style.css: revision 3 -> 4\n- updated app/fairshare/store.py: revision 3 -> 4\n\n### Testing\n- updated reports/test-gaps.md: revision 2 -> 3\n- updated reports/test-results.md: revision 2 -> 3\n- added app/tests/test_fairshare.py (revision 3)\n- removed app/tests/test_ledger.py\n- removed app/tests/test_ports.py\n\n### Deployment\n- updated app/DEPLOY.md: revision 2 -> 3 (same content)\n- updated app/Dockerfile: revision 2 -> 3\n- updated app/.dockerignore: revision 2 -> 3\n- updated app/run.ps1: revision 2 -> 3 (same content)\n- updated app/run.sh: revision 2 -> 3 (same content)\n- updated reports/deployment-check.md: revision 2 -> 3\n- updated app/RUN.md: revision 2 -> 3",
+  "path": "maintenance/change-2.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:change-tracking",
+  "retired": false,
+  "created_at": "2026-11-28T10:09:38.358540Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-catalog-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/catalog.py",
+  "revision": 2,
+  "content": {
+    "path": "flappy/catalog.py",
+    "purpose": "AssetCatalog and Asset: read-only, path-safe resolution of packaged web assets with MIME types.",
+    "language": "python"
+  },
+  "text": "\"\"\"AssetCatalog and Asset: read-only, path-safe access to the packaged web assets.\n\nDesign elements: class AssetCatalog, class Asset (package \"Server\").\nTrace: REQ-001, REQ-011\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom pathlib import Path\n\nPACKAGE_ROOT = Path(__file__).resolve().parent\nSTATIC_PREFIX = \"static/\"\nINDEX_PAGE = \"static/index.html\"\n\n_MEDIA_TYPES = {\n    \".html\": \"text/html; charset=utf-8\",\n    \".css\": \"text/css; charset=utf-8\",\n    \".js\": \"text/javascript; charset=utf-8\",\n    \".json\": \"application/json; charset=utf-8\",\n    \".svg\": \"image/svg+xml\",\n    \".png\": \"image/png\",\n    \".ico\": \"image/x-icon\",\n}\nDEFAULT_MEDIA_TYPE = \"application/octet-stream\"\nPLAIN_MEDIA_TYPE = \"text/plain; charset=utf-8\"\n\n\n@dataclass(frozen=True)\nclass Asset:\n    \"\"\"One file served to the browser, or the not-found marker.\"\"\"\n\n    body: bytes\n    mediaType: str\n    found: bool\n\n\nclass AssetCatalog:\n    \"\"\"Resolves request paths to package files; never writes, never leaves the package.\"\"\"\n\n    def __init__(self, root: Path | str = PACKAGE_ROOT) -> None:\n        self.root = Path(root).resolve()\n\n    def resolve(self, path: str) -> Asset:\n        \"\"\"Return the asset for a request path, or a not-found Asset.\"\"\"\n        relative = _normalise(path)\n        if relative is None:\n            return Asset(b\"\", PLAIN_MEDIA_TYPE, False)\n        target = (self.root / relative).resolve()\n        if self.root not in target.parents or not target.is_file():\n            return Asset(b\"\", PLAIN_MEDIA_TYPE, False)\n        try:\n            body = target.read_bytes()\n        except OSError:\n            return Asset(b\"\", PLAIN_MEDIA_TYPE, False)\n        return Asset(body, self.contentType(relative), True)\n\n    def contentType(self, path: str) -> str:\n        \"\"\"Media type for a file path, by suffix.\"\"\"\n        return _MEDIA_TYPES.get(Path(path).suffix.lower(), DEFAULT_MEDIA_TYPE)\n\n\ndef _normalise(path: str) -> str | None:\n    \"\"\"Map a request path to a package-relative static file, or None if not allowed.\"\"\"\n    raw = path.split(\"?\", 1)[0].split(\"#\", 1)[0].strip().replace(\"\\\\\", \"/\").lstrip(\"/\")\n    parts: list[str] = []\n    for part in raw.split(\"/\"):\n        if part in (\"\", \".\"):\n            continue\n        if part == \"..\":\n            return None\n        parts.append(part)\n    relative = \"/\".join(parts)\n    if not relative:\n        return INDEX_PAGE\n    if not relative.startswith(STATIC_PREFIX):\n        return None\n    return relative\n",
+  "path": "app/flappy/catalog.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883265Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "source-flappy-static-js-game-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/game.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/game.js",
+    "purpose": "Game class and GameState enum: lifecycle, frame step, scoring, game over and reset.",
+    "language": "text"
+  },
+  "text": "/**\n * Game and GameState: the game lifecycle of one page load.\n * Design elements: class Game, enum GameState (package \"Playfield\").\n * Trace: REQ-002, REQ-003, REQ-005, REQ-006, REQ-007, REQ-008\n */\n\nimport { Bird } from \"./bird.js\";\nimport { PipeSpawner } from \"./pipes.js\";\nimport { CollisionDetector, CollisionOutcome } from \"./collision.js\";\nimport { ScoreBoard } from \"./scoreboard.js\";\nimport {\n  BIRD_X,\n  GROUND_HEIGHT,\n  PIPE_WIDTH,\n  PLAYFIELD_HEIGHT,\n  PLAYFIELD_WIDTH,\n} from \"./constants.js\";\n\nexport const GameState = Object.freeze({\n  READY: \"READY\",\n  PLAYING: \"PLAYING\",\n  OVER: \"OVER\",\n});\n\nexport class Game {\n  constructor(renderer, width = PLAYFIELD_WIDTH, height = PLAYFIELD_HEIGHT) {\n    this.state = GameState.READY;\n    this.width = width;\n    this.height = height;\n    this.bird = new Bird();\n    this.pipeSpawner = new PipeSpawner();\n    this.collisionDetector = new CollisionDetector();\n    this.scoreBoard = new ScoreBoard();\n    this.renderer = renderer;\n    this.renderer.draw(this.bird, this.pipeSpawner.pipes(), this.scoreBoard, this.state);\n  }\n\n  start() {\n    this.scoreBoard.reset();\n    this.pipeSpawner.reset();\n    this.bird.flap();\n    this.state = GameState.PLAYING;\n    this.renderer.draw(this.bird, this.pipeSpawner.pipes(), this.scoreBoard, this.state);\n  }\n\n  handleFlap() {\n    if (this.state === GameState.OVER) {\n      this.handleRestart();\n      return;\n    }\n    if (this.state === GameState.READY) {\n      this.reset();\n      this.start();\n      return;\n    }\n    this.bird.flap();\n  }\n\n  handleRestart() {\n    this.reset();\n    this.scoreBoard.reset();\n    this.pipeSpawner.reset();\n    this.bird.flap();\n    this.state = GameState.PLAYING;\n    this.renderer.draw(this.bird, this.pipeSpawner.pipes(), this.scoreBoard, this.state);\n  }\n\n  step(dt) {\n    if (this.state !== GameState.PLAYING) {\n      return;\n    }\n    this.bird.update(dt);\n    this.pipeSpawner.update(dt);\n    const pipes = this.pipeSpawner.pipes();\n    for (const pipe of pipes) {\n      if (pipe.x + PIPE_WIDTH < BIRD_X && pipe.markScored()) {\n        this.scoreBoard.increment();\n      }\n    }\n    const outcome = this.collisionDetector.detect(\n      this.bird,\n      pipes,\n      this.height - GROUND_HEIGHT,\n    );\n    if (outcome === CollisionOutcome.NONE) {\n      this.renderer.draw(this.bird, pipes, this.scoreBoard, this.state);\n    } else {\n      this.endGame();\n    }\n  }\n\n  reset() {\n    this.state = GameState.READY;\n    this.bird.y = this.height * 0.45;\n    this.bird.velocity = 0;\n    this.pipeSpawner.reset();\n    this.scoreBoard.reset();\n  }\n\n  endGame() {\n    this.state = GameState.OVER;\n    this.renderer.drawGameOver(this.scoreBoard);\n  }\n\n  getState() {\n    return this.state;\n  }\n\n  isOver() {\n    return this.state === GameState.OVER;\n  }\n}\n",
+  "path": "app/flappy/static/js/game.js",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254850Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "diagram-runtime-parts",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Runtime parts",
+  "revision": 2,
+  "content": {
+    "kind": "component",
+    "rationale": "There are two runtime parts only - one browser page and one standard-library HTTP process - so the component diagram keeps the server minimal and shows both players on the same page rather than as separate clients: two-player mode is not networking, and the requirements forbid anything beyond localhost. A websocket or polling channel between players was rejected outright; the two birds are simulated in one JavaScript loop. Storage is drawn as read-only package assets with no database, which is how 'nothing is persisted' is made visible. REQ-014 restates REQ-013, so no extra component is introduced for it."
+  },
+  "text": "@startuml\nskinparam componentStyle rectangle\nskinparam shadowing false\n\nactor \"Player 1\" as P1\nactor \"Player 2\" as P2\n\nnode \"One machine (localhost, no internet)\" {\n  node \"Browser (one shared page)\" as Browser {\n    component \"Game page\\nindex.html + style.css\" as Page\n    component \"Game client\\nflappy.js: loop, physics, pipes, collision, score\" as Client\n    component \"Input routing\\nP1: space/up/left click  P2: W/right click\" as Input\n  }\n\n  node \"Python process: python -m flappy\" as PyProc {\n    component \"flappy.__main__\\nentry point + port argument\" as Entry\n    component \"GameServer\\nhttp.server HTTPServer\" as Server\n    component \"GameRequestHandler\\nGET/HEAD for package assets\" as Handler\n    component \"AssetCatalog\\npath safety + MIME types\" as Catalog\n  }\n\n  database \"Package assets (read-only)\\nstatic/ html, css, js\" as Files\n}\n\nP1 --> Page : opens printed URL\nP2 --> Page : same URL, same page\nInput --> Client : flap / restart / mode events per player\nPage --> Client : loads\nClient --> Server : HTTP GET / and /static/* (localhost)\nServer --> Handler : one per request\nHandler --> Catalog : resolve(path)\nCatalog --> Files : read bytes\nEntry --> Server : start(config)\nServer --> Entry : prints local URL\n\nnote right of Files\n  No database, no writes, no cookies, nothing\n  sent between machines: scores live only in\n  browser memory for the current game\n  (REQ-007, REQ-011).\nend note\n\nnote bottom of Client\n  Both players share this one game loop and the\n  same pipe pairs; every frame is local, so play\n  has no round trip to Python (REQ-010, REQ-013).\nend note\n@enduml\n",
+  "path": "design/runtime-parts.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-007",
+    "REQ-010",
+    "REQ-011",
+    "REQ-013"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:10:26.835255Z"
+}

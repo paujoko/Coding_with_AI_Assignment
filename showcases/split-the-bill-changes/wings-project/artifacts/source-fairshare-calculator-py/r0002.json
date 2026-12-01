@@ -1,0 +1,22 @@
+{
+  "id": "source-fairshare-calculator-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/calculator.py",
+  "revision": 2,
+  "content": {
+    "path": "fairshare/calculator.py",
+    "purpose": "BalanceCalculator class of the design",
+    "language": "python"
+  },
+  "text": "\"\"\"BalanceCalculator: net balances and suggested payments.\n\nTrace: REQ-011, REQ-012\n\"\"\"\nfrom __future__ import annotations\n\nfrom .ledger import Ledger\nfrom .models import Payment\nfrom .planner import SettlementPlanner\n\n\nclass BalanceCalculator:\n    \"\"\"Reads members, expenses and repayments from the Ledger.\"\"\"\n\n    def __init__(self, ledger: Ledger, planner: SettlementPlanner | None = None) -> None:\n        self._ledger = ledger\n        self._planner = planner or SettlementPlanner()\n\n    def balances(self) -> dict[int, int]:\n        \"\"\"Net balance in cents per member id; the values sum to zero.\"\"\"\n        result = {m.id: 0 for m in self._ledger.listMembers()}\n        for expense in self._ledger.listExpenses():\n            result[expense.payerId] += expense.amountCents\n            for member_id, share in expense.shares().items():\n                result[member_id] -= share\n        for repayment in self._ledger.listRepayments():\n            result[repayment.payerId] += repayment.amountCents\n            result[repayment.receiverId] -= repayment.amountCents\n        return result\n\n    def suggestPayments(self) -> list[Payment]:\n        \"\"\"Fewest payments that settle all balances (delegates to the planner).\"\"\"\n        return self._planner.plan(self.balances())\n",
+  "path": "app/fairshare/calculator.py",
+  "defines": [],
+  "covers": [
+    "REQ-011",
+    "REQ-012"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-28T10:19:48.105347Z"
+}

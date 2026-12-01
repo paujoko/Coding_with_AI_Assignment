@@ -1,0 +1,43 @@
+{
+  "id": "test-gaps",
+  "kind": "known_gaps",
+  "phase": "testing",
+  "title": "Requirements the tests do not fully check",
+  "revision": 5,
+  "content": {
+    "gaps": [
+      {
+        "requirement": "REQ-018",
+        "reason": "Needs 20 members and 1000 expenses and a timing check; too slow and timing-dependent for a fast unit test."
+      },
+      {
+        "requirement": "REQ-019",
+        "reason": "The API error names the field, but keeping typed values in the form only shows in the browser (app.js cannot be imported by Node)."
+      },
+      {
+        "requirement": "REQ-010",
+        "reason": "The confirm dialog and cancelling it are browser behaviour in app.js; only the delete and recalculation are tested."
+      },
+      {
+        "requirement": "REQ-015",
+        "reason": "The confirm dialog before deleting is browser behaviour; only list and delete via the API are tested."
+      },
+      {
+        "requirement": "REQ-016",
+        "reason": "Formatting of API amounts is tested; the absence of currency options on the page is not checked."
+      },
+      {
+        "requirement": "REQ-003",
+        "reason": "Only the API and ledger are tested; the member list display in the browser is not."
+      }
+    ],
+    "depth": "focused"
+  },
+  "text": "# Requirements the tests do not fully check\n\n- REQ-018: Needs 20 members and 1000 expenses and a timing check; too slow and timing-dependent for a fast unit test.\n- REQ-019: The API error names the field, but keeping typed values in the form only shows in the browser (app.js cannot be imported by Node).\n- REQ-010: The confirm dialog and cancelling it are browser behaviour in app.js; only the delete and recalculation are tested.\n- REQ-015: The confirm dialog before deleting is browser behaviour; only list and delete via the API are tested.\n- REQ-016: Formatting of API amounts is tested; the absence of currency options on the page is not checked.\n- REQ-003: Only the API and ledger are tested; the member list display in the browser is not.",
+  "path": "reports/test-gaps.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-11-28T10:20:43.602832Z"
+}

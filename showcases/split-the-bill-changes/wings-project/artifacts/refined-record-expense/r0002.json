@@ -1,0 +1,26 @@
+{
+  "id": "refined-record-expense",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Record expense",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Money parses the amount, Ledger validates and creates the Expense, and only integer cents are stored. Shares are derived on demand when balances() calls shares().",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Money\nparticipant Ledger\nparticipant Expense\nparticipant Store\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Money : parse(amountText)\nWebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\nalt input invalid\n  Ledger --> WebServer : list of (field, message)\n  WebServer --> User : 400 messages, form keeps typed values\nelse input valid\n  Ledger -> Expense : create(description, amountCents, payerId, date, participantIds)\n  Ledger -> Store : saveExpense(expense)\n  Ledger --> WebServer : expense\n  WebServer -> Ledger : balances()\n  Ledger -> Expense : shares()\n  Ledger --> WebServer : balance per member\n  WebServer --> User : expense list and balances\nend\n@enduml\n",
+  "path": "refinement/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-017",
+    "REQ-019"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-27T08:40:21.725130Z"
+}

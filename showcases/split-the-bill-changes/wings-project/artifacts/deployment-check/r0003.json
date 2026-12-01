@@ -1,0 +1,26 @@
+{
+  "id": "deployment-check",
+  "kind": "deployment_check",
+  "phase": "deployment",
+  "title": "Deployment check",
+  "revision": 3,
+  "content": {
+    "command": "python -m fairshare --check",
+    "input": "",
+    "start_command": "python -m fairshare",
+    "passed": true,
+    "problems": [],
+    "port_taken": 8000,
+    "ran": true,
+    "exit_code": 0,
+    "output": "Port 8000 is in use, using 8001 instead.\r\nGET / -> 200\r\n",
+    "seconds": 0.95
+  },
+  "text": "# Deployment check\n\n- Smoke run `python -m fairshare --check`: started and exited cleanly.\n- Static checks: Dockerfile and scripts copy and start only what exists.\n- Port 8000 was in use by another program at the check. The program then takes the next free port (up to 8009) and prints the address to open; use that address, not 8000.\n- Docker itself was not run; build the image with the commands in DEPLOY.md.",
+  "path": "reports/deployment-check.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-11-28T10:09:34.115887Z"
+}

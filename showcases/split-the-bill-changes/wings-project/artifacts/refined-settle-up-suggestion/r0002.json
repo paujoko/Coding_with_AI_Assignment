@@ -1,0 +1,23 @@
+{
+  "id": "refined-settle-up-suggestion",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Settle-up suggestion",
+  "revision": 2,
+  "content": {
+    "kind": "activity",
+    "rationale": "Ledger delegates planning to SettlementPlanner, which can be tested alone against the REQ-012 examples.",
+    "level": "simple"
+  },
+  "text": "@startuml\nstart\n:Ledger.balances() computes the net balance of every member (Expense.shares() per expense, plus repayments);\nif (Any non-zero balance?) then (no)\n  :Show \"nothing is owed\";\n  stop\nelse (yes)\n  :Ledger.suggestPayments() calls SettlementPlanner.plan(balances);\n  if (10 members or fewer with non-zero balance?) then (yes)\n    :Split into the most groups whose balances sum to zero (exact search);\n  else (no)\n    :Treat all non-zero members as one group;\n  endif\n  :In each group repeatedly match the largest debtor with the largest creditor;\n  :Each payment settles at least one member;\n  :Return Payment(from, to, amountCents) items;\n  :Show suggested payments (payer, receiver, amount);\nendif\nstop\n@enduml\n",
+  "path": "refinement/settle-up-suggestion.puml",
+  "defines": [],
+  "covers": [
+    "REQ-011",
+    "REQ-012",
+    "REQ-018"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-27T08:40:21.725180Z"
+}

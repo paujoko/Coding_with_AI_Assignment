@@ -1,0 +1,21 @@
+{
+  "id": "source-fairshare-static-style-css",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/static/style.css",
+  "revision": 1,
+  "content": {
+    "path": "fairshare/static/style.css",
+    "purpose": "Styles of the web app",
+    "language": "text"
+  },
+  "text": "body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 1rem auto; padding: 0 1rem; color: #222; }\nnav a { margin-right: 1rem; }\nsection { margin-bottom: 2rem; }\nform div { margin: 0.4rem 0; }\nlabel { display: inline-block; min-width: 6rem; }\nfieldset { margin: 0.5rem 0; }\nfieldset label { min-width: 0; margin-right: 1rem; }\n.error { color: #b00020; margin-left: 0.5rem; }\n.hint { color: #666; font-size: 0.9rem; }\ntable { border-collapse: collapse; width: 100%; }\nth, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #ddd; }\n.num { text-align: right; font-variant-numeric: tabular-nums; }\n.pos { color: #1b7f3b; }\n.neg { color: #b00020; }\n",
+  "path": "app/fairshare/static/style.css",
+  "defines": [],
+  "covers": [
+    "REQ-001"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-26T17:16:15.900448Z"
+}

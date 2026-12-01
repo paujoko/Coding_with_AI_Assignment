@@ -1,0 +1,23 @@
+{
+  "id": "diagram-game-lifecycle",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Game lifecycle",
+  "revision": 1,
+  "content": {
+    "kind": "state",
+    "rationale": "The lifecycle has exactly three states, matching the GameState enum in the class diagram, so code and diagram cannot drift apart. READY exists as its own state because REQ-008 requires play to begin on the first flap rather than on page load, and restart returns to READY-ish play with score reset, which is the same transition as the first start. The tension 'restart from OVER goes back to Ready then immediately Playing' is shown as a single transition to keep the diagram readable; rejected were separate states for 'game over screen' and 'paused', and any persistence state, since nothing is ever saved (REQ-007)."
+  },
+  "text": "@startuml\nskinparam shadowing false\n\n[*] --> Ready : page loaded\\n(server served index.html)\nReady : score = 0, no pipes\nReady : controls hint + start hint visible\nReady --> Playing : flap input\\n(space / up arrow / click)\nPlaying : bird under gravity, pipes scrolling\nPlaying : score displayed, incremented once per pipe pair\nPlaying --> Over : collision\\n(pipe / ground / ceiling)\nOver : final score shown, motion stopped\nOver --> Ready : restart input\\n(Enter / Space / click) resets bird, pipes, score\nOver --> [*] : page reload\\n(score discarded)\n\nnote right of Playing\n  No transition leaves Playing\n  except a collision: the only way\n  out is game over (REQ-005).\nend note\n\nnote bottom of Over\n  Score is displayed, never persisted:\n  reload goes straight back to Ready\n  with score 0 (REQ-007).\nend note\n@enduml\n",
+  "path": "design/game-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-007",
+    "REQ-008",
+    "REQ-012"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T11:51:36.542108Z"
+}

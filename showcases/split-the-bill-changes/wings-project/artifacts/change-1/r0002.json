@@ -1,0 +1,740 @@
+{
+  "id": "change-1",
+  "kind": "change_request",
+  "phase": "maintenance",
+  "title": "Change 1: If the default port is busy, try the next nine ports and use the first free one. Print the address in use. Stop with a message only when all ten are taken. A port given with --port stays exact.",
+  "revision": 2,
+  "content": {
+    "number": 1,
+    "request": "If the default port is already taken, the program should try the next nine ports, use the first free one and print the address it uses; only when all ten are taken should it stop with a message. A port given with --port stays exact.",
+    "kind": "change",
+    "summary": "If the default port is busy, try the next nine ports and use the first free one. Print the address in use. Stop with a message only when all ten are taken. A port given with --port stays exact.",
+    "affected": [
+      "REQ-001"
+    ],
+    "unknown": [],
+    "impact": {
+      "REQ-001": [
+        {
+          "id": "refined-domain-classes",
+          "title": "Domain classes",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017",
+            "REQ-018",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "source-fairshare-init-py",
+          "title": "fairshare/__init__.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001"
+          ]
+        },
+        {
+          "id": "source-fairshare-main-py",
+          "title": "fairshare/__main__.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-017"
+          ]
+        },
+        {
+          "id": "source-fairshare-server-py",
+          "title": "fairshare/server.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-005",
+            "REQ-006",
+            "REQ-016",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "source-fairshare-static-index-html",
+          "title": "fairshare/static/index.html",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-005",
+            "REQ-008",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016"
+          ]
+        },
+        {
+          "id": "test-test-fairshare-py",
+          "title": "tests/test_fairshare.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-016",
+            "REQ-017",
+            "REQ-019"
+          ]
+        }
+      ]
+    },
+    "phases": [
+      "requirements",
+      "design",
+      "refinement",
+      "code",
+      "tests",
+      "deployment"
+    ],
+    "requirements_update": "Change REQ-001 so startup handles a busy port. Without --port, the server tries the default port first, then the next nine ports in order (ten in total). It uses the first free port and prints the local address with the port it actually bound. If all ten ports are taken, it stops with a clear message and a non-zero exit. If the user gives --port, only that exact port is tried. If it is busy, the server stops with a clear message and does not fall back. Add Given/When/Then criteria for these cases: default port busy, all ten busy, and an explicit --port busy. The server must stay bound to 127.0.0.1 only, as REQ-002 requires.",
+    "fix": "",
+    "steps": [
+      "Requirements: update REQ-001 with the port fallback, the all-ten-busy stop, the exact --port rule and new criteria.",
+      "Design: update the domain classes diagram (refinement) for the port-selection step in startup.",
+      "Code: in fairshare/__main__.py and fairshare/server.py, loop over default port to default+9 on bind failure and print the bound address.",
+      "Code: keep the loopback-only bind; with an explicit --port, do not retry and exit with a message.",
+      "Tests: in tests/test_fairshare.py, add cases for default busy, all ten busy and --port busy. Re-run the REQ-001 and REQ-002 tests."
+    ],
+    "baseline": {
+      "code-gaps": {
+        "revision": 2,
+        "retired": false,
+        "digest": "595f38dcdf63769f"
+      },
+      "deploy-deploy-md": {
+        "revision": 1,
+        "retired": false,
+        "digest": "40e1a283bf833e03"
+      },
+      "deploy-dockerfile": {
+        "revision": 1,
+        "retired": false,
+        "digest": "6071714b2afda00f"
+      },
+      "deploy-dockerignore": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4eb1da9ff256b41a"
+      },
+      "deploy-run-ps1": {
+        "revision": 1,
+        "retired": false,
+        "digest": "501f8587a5e74c8b"
+      },
+      "deploy-run-sh": {
+        "revision": 1,
+        "retired": false,
+        "digest": "db0ec66d19d4446c"
+      },
+      "deployment-check": {
+        "revision": 1,
+        "retired": false,
+        "digest": "e7e6d50c7f0fcc11"
+      },
+      "diagram-domain-classes": {
+        "revision": 1,
+        "retired": false,
+        "digest": "744e940c58a50bf0"
+      },
+      "diagram-record-expense": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8ac586ae5d831f8e"
+      },
+      "diagram-settle-up-suggestion": {
+        "revision": 1,
+        "retired": false,
+        "digest": "d7e22f58ef5e17f7"
+      },
+      "diagram-use-cases": {
+        "revision": 1,
+        "retired": false,
+        "digest": "a6c7a86fb38f40d8"
+      },
+      "refined-domain-classes": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3fbb2be5b1e6384d"
+      },
+      "refined-record-expense": {
+        "revision": 1,
+        "retired": false,
+        "digest": "e6fc7b089f2dedf7"
+      },
+      "refined-settle-up-suggestion": {
+        "revision": 1,
+        "retired": false,
+        "digest": "5af5b4f90310e4ed"
+      },
+      "refined-use-cases": {
+        "revision": 1,
+        "retired": false,
+        "digest": "821580f01d44d557"
+      },
+      "requirements": {
+        "revision": 2,
+        "retired": false,
+        "digest": "1e71d7b18e8915c7"
+      },
+      "review": {
+        "revision": 2,
+        "retired": false,
+        "digest": "e6e1b71cb8e6d30f"
+      },
+      "run-guide": {
+        "revision": 1,
+        "retired": false,
+        "digest": "070985a1c4d23f79"
+      },
+      "source-fairshare-init-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "22404810f1c2acf9"
+      },
+      "source-fairshare-ledger-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "7b22e31bdf9bed47"
+      },
+      "source-fairshare-main-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "df1c96d72402cd56"
+      },
+      "source-fairshare-models-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "b5e862fe9d2fe5f2"
+      },
+      "source-fairshare-money-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "f564eb4c4bc75ed5"
+      },
+      "source-fairshare-planner-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "9106ef3eadb34bda"
+      },
+      "source-fairshare-server-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "186f3f6276edb746"
+      },
+      "source-fairshare-static-app-js": {
+        "revision": 2,
+        "retired": false,
+        "digest": "8b7732b36b73bfe9"
+      },
+      "source-fairshare-static-index-html": {
+        "revision": 2,
+        "retired": false,
+        "digest": "c4ab446e16df7ba7"
+      },
+      "source-fairshare-static-style-css": {
+        "revision": 2,
+        "retired": false,
+        "digest": "70fa960673cb0669"
+      },
+      "source-fairshare-store-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "e33abe9338d21d3e"
+      },
+      "test-gaps": {
+        "revision": 1,
+        "retired": false,
+        "digest": "f9d9262bf9f1ff4b"
+      },
+      "test-report": {
+        "revision": 1,
+        "retired": false,
+        "digest": "62e840de6a854a14"
+      },
+      "test-strength": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3bd4fb451d267e60"
+      },
+      "test-test-fairshare-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "08a75fceafb50828"
+      }
+    },
+    "first_step": {
+      "label": "Update the requirements",
+      "phase": "requirements",
+      "action": "revise",
+      "input": {
+        "feedback": "Change REQ-001 so startup handles a busy port. Without --port, the server tries the default port first, then the next nine ports in order (ten in total). It uses the first free port and prints the local address with the port it actually bound. If all ten ports are taken, it stops with a clear message and a non-zero exit. If the user gives --port, only that exact port is tried. If it is busy, the server stops with a clear message and does not fall back. Add Given/When/Then criteria for these cases: default port busy, all ten busy, and an explicit --port busy. The server must stay bound to 127.0.0.1 only, as REQ-002 requires."
+      }
+    },
+    "closed": {
+      "completed_at": "2026-11-27T08:44:37.329422+00:00",
+      "progress": {
+        "phases": [
+          {
+            "phase": "requirements",
+            "title": "Requirements",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "design",
+            "title": "Design",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "refinement",
+            "title": "Design refinement",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "codegen",
+            "title": "Code generation",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "testing",
+            "title": "Testing",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          },
+          {
+            "phase": "deployment",
+            "title": "Deployment",
+            "state": "done",
+            "status": "approved",
+            "updated": true
+          }
+        ],
+        "planned": [
+          "requirements",
+          "design",
+          "refinement",
+          "codegen",
+          "testing",
+          "deployment"
+        ],
+        "current": null,
+        "started": true,
+        "complete": true,
+        "done": 6,
+        "total": 6
+      },
+      "receipt": [
+        {
+          "phase": "requirements",
+          "title": "Requirements",
+          "updated": [
+            {
+              "id": "requirements",
+              "title": "Requirements",
+              "kind": "requirements",
+              "path": "requirements.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "design",
+          "title": "Design",
+          "updated": [
+            {
+              "id": "diagram-domain-classes",
+              "title": "Domain classes",
+              "kind": "diagram",
+              "path": "design/domain-classes.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "diagram-record-expense",
+              "title": "Record expense",
+              "kind": "diagram",
+              "path": "design/record-expense.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "diagram-settle-up-suggestion",
+              "title": "Settle-up suggestion",
+              "kind": "diagram",
+              "path": "design/settle-up-suggestion.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "diagram-use-cases",
+              "title": "Use cases",
+              "kind": "diagram",
+              "path": "design/use-cases.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "refinement",
+          "title": "Design refinement",
+          "updated": [
+            {
+              "id": "refined-domain-classes",
+              "title": "Domain classes",
+              "kind": "diagram",
+              "path": "refinement/domain-classes.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "refined-record-expense",
+              "title": "Record expense",
+              "kind": "diagram",
+              "path": "refinement/record-expense.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "refined-settle-up-suggestion",
+              "title": "Settle-up suggestion",
+              "kind": "diagram",
+              "path": "refinement/settle-up-suggestion.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "refined-use-cases",
+              "title": "Use cases",
+              "kind": "diagram",
+              "path": "refinement/use-cases.puml",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ],
+          "added": [
+            {
+              "id": "refined-start-server",
+              "title": "Start server",
+              "kind": "diagram",
+              "path": "refinement/start-server.puml",
+              "before": null,
+              "after": 1,
+              "changed": true
+            }
+          ],
+          "removed": []
+        },
+        {
+          "phase": "codegen",
+          "title": "Code generation",
+          "updated": [
+            {
+              "id": "code-gaps",
+              "title": "Requirements the code does not meet",
+              "kind": "known_gaps",
+              "path": "reports/code-gaps.md",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-init-py",
+              "title": "fairshare/__init__.py",
+              "kind": "source_file",
+              "path": "app/fairshare/__init__.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-ledger-py",
+              "title": "fairshare/ledger.py",
+              "kind": "source_file",
+              "path": "app/fairshare/ledger.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-main-py",
+              "title": "fairshare/__main__.py",
+              "kind": "source_file",
+              "path": "app/fairshare/__main__.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-models-py",
+              "title": "fairshare/models.py",
+              "kind": "source_file",
+              "path": "app/fairshare/models.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-money-py",
+              "title": "fairshare/money.py",
+              "kind": "source_file",
+              "path": "app/fairshare/money.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-planner-py",
+              "title": "fairshare/planner.py",
+              "kind": "source_file",
+              "path": "app/fairshare/planner.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-server-py",
+              "title": "fairshare/server.py",
+              "kind": "source_file",
+              "path": "app/fairshare/server.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-app-js",
+              "title": "fairshare/static/app.js",
+              "kind": "source_file",
+              "path": "app/fairshare/static/app.js",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-index-html",
+              "title": "fairshare/static/index.html",
+              "kind": "source_file",
+              "path": "app/fairshare/static/index.html",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-static-style-css",
+              "title": "fairshare/static/style.css",
+              "kind": "source_file",
+              "path": "app/fairshare/static/style.css",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            },
+            {
+              "id": "source-fairshare-store-py",
+              "title": "fairshare/store.py",
+              "kind": "source_file",
+              "path": "app/fairshare/store.py",
+              "before": 2,
+              "after": 3,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        },
+        {
+          "phase": "testing",
+          "title": "Testing",
+          "updated": [
+            {
+              "id": "test-gaps",
+              "title": "Requirements the tests do not fully check",
+              "kind": "known_gaps",
+              "path": "reports/test-gaps.md",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "test-report",
+              "title": "Test results",
+              "kind": "test_report",
+              "path": "reports/test-results.md",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ],
+          "added": [
+            {
+              "id": "test-test-ledger-py",
+              "title": "tests/test_ledger.py",
+              "kind": "test_file",
+              "path": "app/tests/test_ledger.py",
+              "before": null,
+              "after": 1,
+              "changed": true
+            },
+            {
+              "id": "test-test-ports-py",
+              "title": "tests/test_ports.py",
+              "kind": "test_file",
+              "path": "app/tests/test_ports.py",
+              "before": null,
+              "after": 1,
+              "changed": true
+            }
+          ],
+          "removed": [
+            {
+              "id": "test-test-fairshare-py",
+              "title": "tests/test_fairshare.py",
+              "kind": "test_file",
+              "path": "app/tests/test_fairshare.py",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ]
+        },
+        {
+          "phase": "deployment",
+          "title": "Deployment",
+          "updated": [
+            {
+              "id": "deploy-deploy-md",
+              "title": "DEPLOY.md",
+              "kind": "deployment_file",
+              "path": "app/DEPLOY.md",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "deploy-dockerfile",
+              "title": "Dockerfile",
+              "kind": "deployment_file",
+              "path": "app/Dockerfile",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "deploy-dockerignore",
+              "title": ".dockerignore",
+              "kind": "deployment_file",
+              "path": "app/.dockerignore",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "deploy-run-ps1",
+              "title": "run.ps1",
+              "kind": "deployment_file",
+              "path": "app/run.ps1",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "deploy-run-sh",
+              "title": "run.sh",
+              "kind": "deployment_file",
+              "path": "app/run.sh",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "deployment-check",
+              "title": "Deployment check",
+              "kind": "deployment_check",
+              "path": "reports/deployment-check.md",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            },
+            {
+              "id": "run-guide",
+              "title": "Run it",
+              "kind": "run_guide",
+              "path": "app/RUN.md",
+              "before": 1,
+              "after": 2,
+              "changed": true
+            }
+          ],
+          "added": [],
+          "removed": []
+        }
+      ]
+    },
+    "started_at": "2026-11-27T08:35:39.945453+00:00"
+  },
+  "text": "# Change 1: If the default port is busy, try the next nine ports and use the first free one. Print the address in use. Stop with a message only when all ten are taken. A port given with --port stays exact.\n\nRequest: If the default port is already taken, the program should try the next nine ports, use the first free one and print the address it uses; only when all ten are taken should it stop with a message. A port given with --port stays exact.\n\nKind: Change\n\n## Affected requirements\n- REQ-001 Run as a local web app: Domain classes, fairshare/__init__.py, fairshare/__main__.py, fairshare/server.py, fairshare/static/index.html, tests/test_fairshare.py. Latest test: partial.\n\n## Requirements update\nChange REQ-001 so startup handles a busy port. Without --port, the server tries the default port first, then the next nine ports in order (ten in total). It uses the first free port and prints the local address with the port it actually bound. If all ten ports are taken, it stops with a clear message and a non-zero exit. If the user gives --port, only that exact port is tried. If it is busy, the server stops with a clear message and does not fall back. Add Given/When/Then criteria for these cases: default port busy, all ten busy, and an explicit --port busy. The server must stay bound to 127.0.0.1 only, as REQ-002 requires.\n\n## Plan\n1. Requirements: update REQ-001 with the port fallback, the all-ten-busy stop, the exact --port rule and new criteria.\n2. Design: update the domain classes diagram (refinement) for the port-selection step in startup.\n3. Code: in fairshare/__main__.py and fairshare/server.py, loop over default port to default+9 on bind failure and print the bound address.\n4. Code: keep the loopback-only bind; with an explicit --port, do not retry and exit with a message.\n5. Tests: in tests/test_fairshare.py, add cases for default busy, all ten busy and --port busy. Re-run the REQ-001 and REQ-002 tests.\n\n## Carried through\n\nComplete since 2026-11-27 08:44 UTC. 34 artifact(s) updated, added or removed (computed by code):\n\n### Requirements\n- updated requirements.md: revision 2 -> 3\n\n### Design\n- updated design/domain-classes.puml: revision 1 -> 2\n- updated design/record-expense.puml: revision 1 -> 2\n- updated design/settle-up-suggestion.puml: revision 1 -> 2\n- updated design/use-cases.puml: revision 1 -> 2\n\n### Design refinement\n- updated refinement/domain-classes.puml: revision 1 -> 2\n- updated refinement/record-expense.puml: revision 1 -> 2\n- updated refinement/settle-up-suggestion.puml: revision 1 -> 2\n- updated refinement/use-cases.puml: revision 1 -> 2\n- added refinement/start-server.puml (revision 1)\n\n### Code generation\n- updated reports/code-gaps.md: revision 2 -> 3\n- updated app/fairshare/__init__.py: revision 2 -> 3\n- updated app/fairshare/ledger.py: revision 2 -> 3\n- updated app/fairshare/__main__.py: revision 2 -> 3\n- updated app/fairshare/models.py: revision 2 -> 3\n- updated app/fairshare/money.py: revision 2 -> 3\n- updated app/fairshare/planner.py: revision 2 -> 3\n- updated app/fairshare/server.py: revision 2 -> 3\n- updated app/fairshare/static/app.js: revision 2 -> 3\n- updated app/fairshare/static/index.html: revision 2 -> 3\n- updated app/fairshare/static/style.css: revision 2 -> 3\n- updated app/fairshare/store.py: revision 2 -> 3\n\n### Testing\n- updated reports/test-gaps.md: revision 1 -> 2\n- updated reports/test-results.md: revision 1 -> 2\n- added app/tests/test_ledger.py (revision 1)\n- added app/tests/test_ports.py (revision 1)\n- removed app/tests/test_fairshare.py\n\n### Deployment\n- updated app/DEPLOY.md: revision 1 -> 2\n- updated app/Dockerfile: revision 1 -> 2\n- updated app/.dockerignore: revision 1 -> 2\n- updated app/run.ps1: revision 1 -> 2\n- updated app/run.sh: revision 1 -> 2\n- updated reports/deployment-check.md: revision 1 -> 2\n- updated app/RUN.md: revision 1 -> 2",
+  "path": "maintenance/change-1.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:change-tracking",
+  "retired": false,
+  "created_at": "2026-11-27T08:44:37.329422Z"
+}

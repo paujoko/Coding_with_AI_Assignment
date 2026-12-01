@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-static-js-constants-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/constants.js",
+  "revision": 2,
+  "content": {
+    "path": "flappy/static/js/constants.js",
+    "purpose": "Browser constants: fixed playfield size and difficulty tuning shared by all client modules.",
+    "language": "text"
+  },
+  "text": "/**\n * constants: shared playfield tuning values (fixed difficulty).\n * Design element: module constants of the \"Playfield\" package.\n * Trace: REQ-002, REQ-004, REQ-010, REQ-013\n */\n\nexport const PLAYFIELD_WIDTH = 480;\nexport const PLAYFIELD_HEIGHT = 720;\nexport const GROUND_HEIGHT = 96;\n\nexport const BIRD_X = 132;\nexport const BIRD_RADIUS = 14;\nexport const GRAVITY = 1650;\nexport const FLAP_SPEED = 520;\nexport const MAX_FALL_SPEED = 760;\n\nexport const PIPE_WIDTH = 68;\nexport const PIPE_GAP = 184;\nexport const PIPE_SPEED = 180;\nexport const SPAWN_INTERVAL = 1.55;\nexport const MIN_GAP_TOP = 64;\nexport const GAP_BOTTOM_MARGIN = 56;\n",
+  "path": "app/flappy/static/js/constants.js",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-004",
+    "REQ-010",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883439Z"
+}

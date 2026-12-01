@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-bird-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/bird.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/bird.py",
+    "purpose": "Bird: gravity-driven motion, flap impulse, per-player life state (dead birds freeze and ignore flaps).",
+    "language": "python"
+  },
+  "text": "\"\"\"Bird: gravity-driven vertical motion, flap impulse and per-player life state.\n\nDesign element: class Bird (package \"Playfield\"), mirrored by static/js/bird.js.\nA bird whose run ended keeps its last position and ignores flap().\nTrace: REQ-002, REQ-003, REQ-005, REQ-013\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom .constants import (\n    BIRD_RADIUS,\n    BIRD_X,\n    FLAP_SPEED,\n    GRAVITY,\n    MAX_FALL_SPEED,\n    PLAYFIELD_HEIGHT,\n)\n\n\nclass Bird:\n    \"\"\"One player's bird; both birds use identical physics.\"\"\"\n\n    def __init__(self, playerIndex: int = 0) -> None:\n        self.playerIndex = playerIndex\n        self.y = PLAYFIELD_HEIGHT * 0.45\n        self.velocity = 0.0\n        self.radius = BIRD_RADIUS\n        self.alive = True\n\n    def flap(self) -> None:\n        \"\"\"One flap: velocity reverses to upward, then gravity decays it.\"\"\"\n        if not self.alive:\n            return\n        self.velocity = -FLAP_SPEED\n\n    def update(self, dt: float) -> None:\n        \"\"\"Apply gravity and move; a downed bird freezes at its collision point.\"\"\"\n        if not self.alive:\n            return\n        self.velocity = min(self.velocity + GRAVITY * dt, MAX_FALL_SPEED)\n        self.y += self.velocity * dt\n\n    def bounds(self) -> dict[str, float]:\n        \"\"\"Axis-aligned box around the bird for collision tests.\"\"\"\n        return {\n            \"x\": BIRD_X - self.radius,\n            \"y\": self.y - self.radius,\n            \"w\": self.radius * 2,\n            \"h\": self.radius * 2,\n        }\n\n    def die(self) -> None:\n        \"\"\"End this bird's run; its position stays where the collision happened.\"\"\"\n        self.alive = False\n        self.velocity = 0.0\n\n    def isAlive(self) -> bool:\n        return self.alive\n",
+  "path": "app/flappy/bird.py",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883311Z"
+}

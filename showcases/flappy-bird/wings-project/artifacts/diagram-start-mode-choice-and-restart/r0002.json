@@ -1,0 +1,24 @@
+{
+  "id": "diagram-start-mode-choice-and-restart",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Start, mode choice and restart",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "This scenario shows the two transitions that are not per-frame: mode choice in Ready and restart after Over, plus the first flap by either player as the single start trigger REQ-008 demands. Player 2 may flap first, so a resolveFlapPlayer step comes before handleFlap. Alternatives rejected: starting on a separate Start button (REQ-008 says the first flap starts play) and resolving the player inside Game (the input layer owns key and click geometry, so Game receives only a player index)."
+  },
+  "text": "@startuml\nactor PlayerOne\nactor PlayerTwo\nparticipant \"InputController\" as InputController\nparticipant \"Game\" as Game\nparticipant \"Bird\" as Bird\nparticipant \"PipeSpawner\" as PipeSpawner\nparticipant \"ScoreBoard\" as ScoreBoard\nparticipant \"Renderer\" as Renderer\n\n== READY: choose the mode (REQ-009, REQ-012, REQ-013, REQ-014) ==\nPlayerOne -> InputController : 1 or 2 key / mode button click\nInputController -> Game : selectMode(mode)\nactivate Game\nGame -> Game : reset()\nGame -> Renderer : drawControls(mode)\nGame -> Renderer : drawStartHint()\n\n== READY: the first flap by either player starts play (REQ-008, REQ-013, REQ-014) ==\nalt player two flaps first\n  PlayerTwo -> InputController : W key / right-half click\nelse player one flaps first\n  PlayerOne -> InputController : space / up arrow / left-half click\nend\nInputController -> InputController : resolveFlapPlayer(event, mode)\nInputController -> Game : handleFlap(player)\nGame -> Game : start()\nGame -> ScoreBoard : reset()\nGame -> PipeSpawner : reset()\nGame -> Bird : flap()\nGame -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)\n\n== OVER: restart resets both birds, both scores and the pipes (REQ-007, REQ-008) ==\nPlayerOne -> InputController : Enter / Space / restart click\nInputController -> Game : handleRestart()\nGame -> Game : reset()\nGame -> ScoreBoard : reset()\nGame -> PipeSpawner : reset()\nGame -> Bird : flap()\nGame -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)\ndeactivate Game\n@enduml\n",
+  "path": "design/start-mode-choice-and-restart.puml",
+  "defines": [],
+  "covers": [
+    "REQ-008",
+    "REQ-009",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:14:52.759942Z"
+}

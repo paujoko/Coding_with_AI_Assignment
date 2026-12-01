@@ -1,0 +1,32 @@
+{
+  "id": "diagram-domain-classes",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Domain classes",
+  "revision": 2,
+  "content": {
+    "kind": "class",
+    "rationale": "Two-player versus is modelled by multiplicity, not by new classes: Game owns 1..2 Bird and 1..2 ScoreBoard, and Bird gains alive/die()/isAlive(), so single-player is the same code path with one bird and no separate Game class per mode. The mode is an enum attribute with selectMode(), and the winner is a MatchResult enum returned by winner(), so the game-over screen has one source of truth for 'who won or tie'. InputController owns the player routing (resolveFlapPlayer) so Game never parses keys or click halves; the alternative, one listener per player, was rejected because both players share one canvas and one page. Gravity, pipes, collision and scoring stay client-side (REQ-010); the Python server is untouched and still read-only (REQ-011). REQ-014 duplicates REQ-013 word for word, so it is satisfied by the same design and no extra diagram is added for it."
+  },
+  "text": "@startuml\nskinparam classAttributeIconSize 0\nskinparam shadowing false\n\npackage \"Server - Python 3.12, standard library only\" {\n  class AppConfig {\n    - host : str\n    - port : int\n    + parse(argv : list) : AppConfig\n    + defaultPort() : int\n  }\n\n  class GameServer {\n    - host : str\n    - port : int\n    - catalog : AssetCatalog\n    + __init__(config : AppConfig)\n    + start() : None\n    + serveForever() : None\n    + stop() : None\n    + url() : str\n  }\n\n  class GameRequestHandler {\n    - catalog : AssetCatalog\n    + do_GET() : None\n    + do_HEAD() : None\n    - sendAsset(path : str) : None\n  }\n\n  class AssetCatalog {\n    - root : Path\n    + resolve(path : str) : Asset\n    + contentType(path : str) : str\n  }\n\n  class Asset {\n    + body : bytes\n    + mediaType : str\n    + found : bool\n  }\n}\n\npackage \"Playfield - browser JavaScript, canvas\" {\n  class Game {\n    - state : GameState\n    - mode : GameMode\n    - width : int\n    - height : int\n    - birds : List\n    - scoreBoards : List\n    + selectMode(mode : GameMode) : None\n    + start() : None\n    + handleFlap(player : int) : None\n    + handleRestart() : None\n    + step(dt : float) : None\n    + reset() : None\n    + endRun(player : int) : None\n    + endGame() : None\n    + getState() : GameState\n    + isOver() : bool\n    + activePlayerCount() : int\n    + winner() : MatchResult\n  }\n\n  class Bird {\n    - playerIndex : int\n    - y : float\n    - velocity : float\n    - radius : float\n    - alive : bool\n    + flap() : None\n    + update(dt : float) : None\n    + bounds() : Rect\n    + die() : None\n    + isAlive() : bool\n  }\n\n  class PipeSpawner {\n    - spawnTimer : float\n    - interval : float\n    - speed : float\n    - active : List\n    + update(dt : float) : None\n    + spawn() : PipePair\n    + pipes() : List\n    + reset() : None\n  }\n\n  class PipePair {\n    - x : float\n    - gapTop : float\n    - gapHeight : float\n    - scored : bool\n    + update(dt : float) : None\n    + bounds() : List\n    + isOffScreen() : bool\n    + markScored() : bool\n  }\n\n  class CollisionDetector {\n    + detect(bird : Bird, pipes : List, playfieldHeight : float) : CollisionOutcome\n  }\n\n  class ScoreBoard {\n    - playerIndex : int\n    - score : int\n    + increment() : None\n    + reset() : None\n    + current() : int\n    + label() : str\n  }\n\n  class Renderer {\n    + draw(birds : List, pipes : List, scoreBoards : List, state : GameState, mode : GameMode) : None\n    + drawStartHint() : None\n    + drawGameOver(scoreBoards : List, winner : MatchResult) : None\n    + drawControls(mode : GameMode) : None\n    + resize(scale : float) : None\n  }\n\n  class InputController {\n    + attach(target : Canvas) : None\n    + onFlap(handler : Callable) : None\n    + onRestart(handler : Callable) : None\n    + onModeSelect(handler : Callable) : None\n    + resolveFlapPlayer(event : Event, mode : GameMode) : int\n  }\n\n  enum GameState {\n    READY\n    PLAYING\n    OVER\n  }\n\n  enum GameMode {\n    SINGLE\n    VERSUS\n  }\n\n  enum CollisionOutcome {\n    NONE\n    PIPE\n    GROUND\n    CEILING\n  }\n\n  enum MatchResult {\n    NONE\n    PLAYER1\n    PLAYER2\n    TIE\n  }\n}\n\nAppConfig ..> GameServer : configures\nGameServer *-- GameRequestHandler : instantiates per request\nGameServer o-- AssetCatalog\nGameRequestHandler --> AssetCatalog : resolves\nAssetCatalog ..> Asset : produces\n\nGame \"1\" *-- \"1..2\" Bird : flies\nGame \"1\" *-- \"1..2\" ScoreBoard : keeps one per bird\nGame \"1\" *-- \"1\" PipeSpawner : drives\nPipeSpawner \"1\" o-- \"0..*\" PipePair : owns\nGame \"1\" *-- \"1\" CollisionDetector : asks\nGame \"1\" *-- \"1\" Renderer : draws through\nInputController --> Game : handleFlap(player) / handleRestart / selectMode\nGame --> GameState : state\nGame --> GameMode : mode\nCollisionDetector ..> CollisionOutcome : returns\nGame ..> MatchResult : winner()\n\nnote bottom of Game\n  One Game instance per page load.\n  In SINGLE mode birds/scoreBoards hold\n  one element, in VERSUS two: the same\n  classes drive both modes.\nend note\n\nnote bottom of Bird\n  A bird whose run ended keeps its last\n  position (drawn dimmed) and ignores\n  flap() for the rest of the game.\nend note\n\nnote bottom of AssetCatalog\n  Serves package files only; no writes,\n  no network beyond localhost.\nend note\n@enduml\n",
+  "path": "design/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:10:26.835210Z"
+}

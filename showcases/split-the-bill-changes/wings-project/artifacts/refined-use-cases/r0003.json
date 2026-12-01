@@ -1,0 +1,29 @@
+{
+  "id": "refined-use-cases",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Use cases",
+  "revision": 3,
+  "content": {
+    "kind": "use_case",
+    "rationale": "Unchanged: every user goal, including viewing the total group spending, is already a use case.",
+    "level": "simple"
+  },
+  "text": "@startuml\nleft to right direction\nactor User\nrectangle \"Expense sharing app\" {\n  usecase \"Add group member\" as UC1\n  usecase \"Record expense\" as UC2\n  usecase \"List expenses\" as UC3\n  usecase \"Delete expense\" as UC4\n  usecase \"View balances\" as UC5\n  usecase \"View settle-up suggestion\" as UC6\n  usecase \"Record repayment\" as UC7\n  usecase \"List repayments\" as UC8\n  usecase \"Delete repayment\" as UC9\n  usecase \"View total group spending\" as UC10\n}\nUser --> UC1\nUser --> UC2\nUser --> UC3\nUser --> UC4\nUser --> UC5\nUser --> UC6\nUser --> UC7\nUser --> UC8\nUser --> UC9\nUser --> UC10\n@enduml\n",
+  "path": "refinement/use-cases.puml",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-005",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-020"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-28T10:05:36.887333Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "source-fairshare-money-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/money.py",
+  "revision": 4,
+  "content": {
+    "path": "fairshare/money.py",
+    "purpose": "Design class Money: text to cents and cents to text.",
+    "language": "python"
+  },
+  "text": "\"\"\"Money: text <-> integer cents (design class Money).\n\nTrace: REQ-006, REQ-016\n\"\"\"\nfrom __future__ import annotations\n\nimport re\n\n_PATTERN = re.compile(r\"^([+-]?)(\\d+)(?:[.,](\\d+))?$\")\n\n\nclass Money:\n    \"\"\"Conversion between user text and whole cents.\"\"\"\n\n    @staticmethod\n    def parseCents(text: object) -> int:\n        \"\"\"Parse text such as '12.50' into cents; raise ValueError with a clear message.\"\"\"\n        if isinstance(text, bool) or text is None:\n            raise ValueError(\"Enter the amount as a number such as 12.50.\")\n        match = _PATTERN.match(str(text).strip())\n        if not match:\n            raise ValueError(\"Enter the amount as a number such as 12.50.\")\n        sign, whole, decimals = match.groups()\n        decimals = decimals or \"\"\n        if len(decimals) > 2:\n            raise ValueError(\"Amount can have at most two decimal places.\")\n        cents = int(whole) * 100 + int((decimals + \"00\")[:2])\n        return -cents if sign == \"-\" else cents\n\n    @staticmethod\n    def format(cents: int) -> str:\n        \"\"\"Format cents with exactly two decimals.\"\"\"\n        sign = \"-\" if cents < 0 else \"\"\n        absolute = abs(cents)\n        return f\"{sign}{absolute // 100}.{absolute % 100:02d}\"\n",
+  "path": "app/fairshare/money.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-016"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-28T10:08:20.517153Z"
+}

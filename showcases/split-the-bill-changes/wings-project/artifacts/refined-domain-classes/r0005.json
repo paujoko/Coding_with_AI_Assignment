@@ -1,0 +1,35 @@
+{
+  "id": "refined-domain-classes",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Domain classes",
+  "revision": 5,
+  "content": {
+    "kind": "class",
+    "rationale": "Class diagram now matches the code: Ledger exposes currencySymbol(), the single fixed currency symbol required by REQ-016. Nothing else changed.",
+    "level": "simple"
+  },
+  "text": "@startuml\nclass WebServer {\n  host = 127.0.0.1\n  defaultPort = 8000\n  portsToTry = 10\n  +start(explicitPort)\n  +bindFirstFreePort(explicitPort)\n  +handle(request)\n}\nclass Money <<utility>> {\n  +{static} parse(text) : cents or error\n  +{static} format(cents) : text\n}\nclass Ledger {\n  +addMember(name) : errors\n  +listMembers()\n  +addExpense(description, amountCents, payerId, date, participantIds) : errors\n  +deleteExpense(id)\n  +addRepayment(payerId, receiverId, amountCents, date) : errors\n  +deleteRepayment(id)\n  +listExpenses()\n  +listRepayments()\n  +totalSpent()\n  +currencySymbol()\n}\nclass ValidationError {\n  field\n  message\n}\nclass BalanceCalculator {\n  +balances()\n  +suggestPayments()\n}\nclass SettlementPlanner {\n  +plan(balances) : List<Payment>\n}\nclass Payment {\n  fromId\n  toId\n  amountCents\n}\nclass Store {\n  +loadAll()\n  +saveMember(member)\n  +saveExpense(expense)\n  +saveRepayment(repayment)\n  +delete(kind, id)\n}\nclass Member {\n  id : increasing, gives the order added\n  name\n}\nclass Expense {\n  id\n  description\n  amountCents\n  date\n  payerId\n  participantIds\n  +create(description, amountCents, payerId, date, participantIds)\n  +shares() : map memberId to cents\n}\nclass Repayment {\n  id\n  amountCents\n  date\n}\nnote right of Expense\n  shares() is derived on demand, not stored.\n  Participants sorted by Member id;\n  leftover cents go one each to the earliest.\nend note\nnote right of Ledger\n  currencySymbol() returns the one fixed symbol; not configurable.\nend note\nWebServer --> Money : parses amount text\nWebServer --> Ledger : calls\nWebServer --> BalanceCalculator : asks for balances and payments\nLedger ..> ValidationError : returns list of\nLedger ..> Expense : creates\nBalanceCalculator --> Ledger : reads members, expenses, repayments\nBalanceCalculator ..> Expense : shares()\nBalanceCalculator --> SettlementPlanner : delegates plan(balances)\nSettlementPlanner ..> Payment : returns\nLedger --> Store : persists via\nLedger \"1\" o-- \"*\" Member : members\nLedger \"1\" o-- \"*\" Expense : expenses\nLedger \"1\" o-- \"*\" Repayment : repayments\nExpense \"*\" --> \"1\" Member : paid by\nExpense \"*\" --> \"1..*\" Member : shared among\nRepayment \"*\" --> \"1\" Member : from\nRepayment \"*\" --> \"1\" Member : to\n@enduml\n",
+  "path": "refinement/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-020"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-28T10:17:18.907941Z"
+}

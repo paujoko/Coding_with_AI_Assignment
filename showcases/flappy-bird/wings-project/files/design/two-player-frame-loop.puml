@@ -1,0 +1,60 @@
+@startuml
+actor PlayerOne
+actor PlayerTwo
+participant "InputController" as InputController
+participant "Game" as Game
+participant "Bird" as Bird
+participant "PipeSpawner" as PipeSpawner
+participant "PipePair" as PipePair
+participant "CollisionDetector" as CollisionDetector
+participant "ScoreBoard" as ScoreBoard
+participant "Renderer" as Renderer
+
+== PLAYING: flap input is routed to one bird only (REQ-002, REQ-003, REQ-013, REQ-014) ==
+PlayerOne -> InputController : space / up arrow / left-half click
+PlayerTwo -> InputController : W key / right-half click
+InputController -> InputController : resolveFlapPlayer(event, mode)
+InputController -> Game : handleFlap(player)
+activate Game
+alt that player's bird is still alive
+  Game -> Bird : flap()
+  Bird --> Game : velocity set upward
+else that player's run has already ended
+  Game -> Bird : isAlive()
+  Bird --> Game : false
+  note right of Game : input ignored for the rest of the game
+end
+
+== PLAYING: one animation frame (REQ-004, REQ-005, REQ-006, REQ-010) ==
+loop every animation frame (about 16 ms)
+  Game -> Game : step(dt)
+  Game -> Bird : update(dt)
+  Game -> PipeSpawner : update(dt)
+  PipeSpawner -> PipeSpawner : spawn()
+  PipeSpawner -> PipePair : update(dt)
+  Game -> PipeSpawner : pipes()
+  PipeSpawner --> Game : active pipe pairs
+  loop for each bird still flying
+    Game -> PipePair : markScored()
+    PipePair --> Game : true on the first pass only
+    Game -> ScoreBoard : increment()
+  end
+  Game -> CollisionDetector : detect(bird, pipes, playfieldHeight)
+  CollisionDetector --> Game : CollisionOutcome
+  alt outcome is PIPE, GROUND or CEILING
+    Game -> Bird : die()
+    Bird --> Game : frozen at collision point
+    Game -> Game : endRun(player)
+  end
+end
+
+== PLAYING to OVER (REQ-005, REQ-007, REQ-013, REQ-014) ==
+alt every bird's run has ended
+  Game -> Game : endGame()
+  Game -> Game : winner()
+  Game -> Renderer : drawGameOver(scoreBoards, winner)
+else at least one bird is still flying
+  Game -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)
+end
+deactivate Game
+@enduml

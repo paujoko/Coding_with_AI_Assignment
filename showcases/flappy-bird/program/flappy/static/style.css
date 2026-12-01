@@ -1,0 +1,93 @@
+/* Page styling for the Flappy Bird playfield and the mode toolbar.
+   Design element: "Game page index.html + CSS" (component diagram).
+   Trace: REQ-010, REQ-011, REQ-012 */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1419;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 16px;
+  background: #0a1116;
+  border-bottom: 1px solid #1e2c36;
+}
+
+.brand {
+  margin-right: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+  color: #7ddb55;
+}
+
+.toolbar button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #2b3f4c;
+  background: #132029;
+  color: #d7e6ee;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toolbar button:hover,
+.toolbar button:focus-visible {
+  border-color: #7ddb55;
+  outline: none;
+}
+
+.toolbar button.active {
+  background: #7ddb55;
+  border-color: #7ddb55;
+  color: #0b1a0b;
+}
+
+.restart-button {
+  margin-left: 8px;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100vw;
+  min-height: 0;
+}
+
+canvas#playfield {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100vw;
+  border-radius: 8px;
+  box-shadow: 0 0 48px rgba(0, 0, 0, 0.65);
+  touch-action: manipulation;
+  cursor: pointer;
+}

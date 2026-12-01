@@ -1,0 +1,23 @@
+{
+  "id": "run-guide",
+  "kind": "run_guide",
+  "phase": "deployment",
+  "title": "Run it",
+  "revision": 1,
+  "content": {
+    "start_command": "python -m fairshare",
+    "url": "http://127.0.0.1:8765/",
+    "example_commands": [],
+    "stop_hint": "Ctrl+C",
+    "checked": true,
+    "derived": false,
+    "port_taken": 8765
+  },
+  "text": "# Run it\n\nFrom the project folder, with Python 3.12 and without Docker:\n\n```\npython -m fairshare\n```\n\nChecked by Wings: the smoke run of this program started and exited cleanly.\n\nThen open http://127.0.0.1:8765/ in the browser.\n\nPort 8765 was in use by another program when Wings checked. Stop that program first (or start this one on another port); otherwise the browser shows the other program.\n\nStop: Ctrl+C\n\nStart scripts and Docker: see DEPLOY.md.\n",
+  "path": "app/RUN.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-11-27T08:15:41.538221Z"
+}

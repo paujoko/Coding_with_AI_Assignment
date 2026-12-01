@@ -1,0 +1,186 @@
+{
+  "id": "consistency",
+  "kind": "drift_report",
+  "phase": "maintenance",
+  "title": "Consistency check",
+  "revision": 1,
+  "content": {
+    "diagram": "Domain classes",
+    "in_sync": false,
+    "drift": {
+      "missing_in_code": [],
+      "missing_in_diagram": [],
+      "operations_missing_in_code": [],
+      "operations_missing_in_diagram": [],
+      "inheritance_missing_in_code": [],
+      "inheritance_missing_in_diagram": [],
+      "attributes_missing_in_code": [],
+      "attributes_missing_in_diagram": [
+        "Payment.fromId",
+        "Payment.toId"
+      ],
+      "unparsable": []
+    },
+    "drift_lines": [
+      "Payment.fromId is in the code but not in the class diagram.",
+      "Payment.toId is in the code but not in the class diagram."
+    ],
+    "hand_edited": [],
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "title": "Run as a local web app",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-002",
+        "title": "Serve on the local machine only",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-003",
+        "title": "Add a group member",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-005",
+        "title": "Record an expense",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-006",
+        "title": "Validate expense and repayment amounts",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-007",
+        "title": "Split an expense equally",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-008",
+        "title": "List expenses",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-010",
+        "title": "Delete an expense",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-011",
+        "title": "Show each member's balance",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-012",
+        "title": "Suggest the fewest payments to settle up",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "not_met",
+        "verified": false
+      },
+      {
+        "id": "REQ-013",
+        "title": "Record a repayment",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-015",
+        "title": "List and delete repayments",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-016",
+        "title": "Use a single currency",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-017",
+        "title": "Keep data between sessions",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-018",
+        "title": "Respond quickly",
+        "design": true,
+        "code": false,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-019",
+        "title": "Show clear errors",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      }
+    ],
+    "verified": 9,
+    "total": 16,
+    "stale": []
+  },
+  "text": "# Consistency check\n\nComputed by code; no model was asked.\n\n## Design and code\n- Payment.fromId is in the code but not in the class diagram.\n- Payment.toId is in the code but not in the class diagram.\n\n## Requirements\n9 of 16 requirements are verified by passing tests.\n\n| Requirement | Design | Code | Tests | Result |\n|---|---|---|---|---|\n| REQ-001 Run as a local web app | yes | yes | yes | passed |\n| REQ-002 Serve on the local machine only | yes | yes | yes | passed |\n| REQ-003 Add a group member | yes | yes | yes | partial |\n| REQ-005 Record an expense | yes | yes | yes | passed |\n| REQ-006 Validate expense and repayment amounts | yes | yes | yes | passed |\n| REQ-007 Split an expense equally | yes | yes | yes | passed |\n| REQ-008 List expenses | yes | yes | yes | passed |\n| REQ-010 Delete an expense | yes | yes | yes | partial |\n| REQ-011 Show each member's balance | yes | yes | yes | passed |\n| REQ-012 Suggest the fewest payments to settle up | yes | yes | yes | not_met |\n| REQ-013 Record a repayment | yes | yes | yes | passed |\n| REQ-015 List and delete repayments | yes | yes | yes | partial |\n| REQ-016 Use a single currency | yes | yes | yes | partial |\n| REQ-017 Keep data between sessions | yes | yes | yes | passed |\n| REQ-018 Respond quickly | yes | no | no | not run |\n| REQ-019 Show clear errors | yes | yes | no | not run |",
+  "path": "reports/consistency.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-11-27T08:44:37.775517Z"
+}

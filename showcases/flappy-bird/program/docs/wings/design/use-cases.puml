@@ -1,0 +1,66 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Player 1\n(also the solo player)" as P1
+actor "Player 2" as P2
+
+rectangle "Flappy Bird (local game)" {
+  usecase "Start game server\n(python -m flappy)" as UC1
+  usecase "Open game page in browser" as UC2
+  usecase "Choose game mode\n(1 = solo, 2 = versus)" as UC3
+  usecase "Start playing with first flap" as UC4
+  usecase "Flap own bird\n(space/up/left click, W/right click)" as UC5
+  usecase "Dodge scrolling pipes" as UC6
+  usecase "Play two birds in one playfield\n(REQ-013 / REQ-014)" as UC13
+  usecase "See current score" as UC7
+  usecase "End one player's run on collision" as UC8
+  usecase "See final scores and winner or tie" as UC9
+  usecase "Restart after game over" as UC10
+  usecase "Read on-screen controls" as UC11
+  usecase "Play with keyboard only" as UC12
+}
+
+P1 --> UC1
+P1 --> UC2
+P1 --> UC3
+P1 --> UC4
+P1 --> UC5
+P1 --> UC7
+P1 --> UC9
+P1 --> UC10
+P1 --> UC11
+P1 --> UC12
+P2 --> UC2
+P2 --> UC5
+P2 --> UC7
+P2 --> UC9
+P2 --> UC10
+P2 --> UC11
+P2 --> UC12
+P1 --> UC13
+P2 --> UC13
+
+UC13 ..> UC6 : <<include>>
+UC5 ..> UC6 : <<include>>
+UC6 ..> UC7 : <<include>>
+UC6 ..> UC8 : <<extend>> : bird touches pipe, ground or ceiling
+UC8 ..> UC9 : <<include>> (when the last bird is down)
+UC4 ..> UC6 : <<include>>
+UC10 ..> UC4 : <<include>>
+UC12 ..> UC3 : <<include>>
+
+note right of UC13
+  REQ-013 and REQ-014 state the same goal;
+  one use case serves both: both players
+  are roles on the same page from the same
+  local server, each bird scores and
+  collides on its own.
+end note
+
+note bottom of UC12
+  Every goal is reachable with keys only:
+  mode (1 / 2), flap (space / up / W),
+  restart (Enter / Space).
+end note
+@enduml

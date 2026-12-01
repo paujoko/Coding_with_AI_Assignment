@@ -1,0 +1,27 @@
+{
+  "id": "diagram-domain-classes",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Domain classes",
+  "revision": 1,
+  "content": {
+    "kind": "class",
+    "rationale": "Two packages make the split explicit: Python classes exist only to start the server and hand out package assets (REQ-001, REQ-011), while the gameplay classes live in browser JavaScript because per-frame physics cannot cross an HTTP boundary smoothly (REQ-010, stated as an assumption). ScoreBoard is a separate class with only increment/reset/current so REQ-006 (once per pipe pair, guarded by PipePair.scored) and REQ-007 (no persistence) are structurally enforced; no Player, HighScore or repository class exists because the requirements forbid stored scores. PipePair keeps gapTop/gapHeight and a random gap position per spawn, matching REQ-004, and CollisionDetector returns an enum so pipe, ground and ceiling are all explicit for REQ-005. Rejected: putting physics in Python (too slow per frame), sprite/asset classes (shapes are drawn, not loaded), and a single Game god-class holding pipes, bird and score directly."
+  },
+  "text": "@startuml\nskinparam classAttributeIconSize 0\nskinparam shadowing false\n\npackage \"Server — Python 3.12, standard library only\" {\n  class AppConfig {\n    - host : str\n    - port : int\n    + parse(argv : list) : AppConfig\n    + defaultPort() : int\n  }\n\n  class GameServer {\n    - host : str\n    - port : int\n    - catalog : AssetCatalog\n    + __init__(config : AppConfig)\n    + start() : None\n    + serveForever() : None\n    + stop() : None\n    + url() : str\n  }\n\n  class GameRequestHandler {\n    - catalog : AssetCatalog\n    + do_GET() : None\n    + do_HEAD() : None\n    - sendAsset(path : str) : None\n  }\n\n  class AssetCatalog {\n    - root : Path\n    + resolve(path : str) : Asset\n    + contentType(path : str) : str\n  }\n\n  class Asset {\n    + body : bytes\n    + mediaType : str\n    + found : bool\n  }\n}\n\npackage \"Playfield — browser JavaScript, canvas\" {\n  class Game {\n    - state : GameState\n    - width : int\n    - height : int\n    + start() : None\n    + handleFlap() : None\n    + handleRestart() : None\n    + step(dt : float) : None\n    + reset() : None\n    + endGame() : None\n    + getState() : GameState\n    + isOver() : bool\n  }\n\n  class Bird {\n    - y : float\n    - velocity : float\n    - radius : float\n    + flap() : None\n    + update(dt : float) : None\n    + bounds() : Rect\n  }\n\n  class PipeSpawner {\n    - spawnTimer : float\n    - interval : float\n    - speed : float\n    - active : List\n    + update(dt : float) : None\n    + spawn() : PipePair\n    + pipes() : List\n    + reset() : None\n  }\n\n  class PipePair {\n    - x : float\n    - gapTop : float\n    - gapHeight : float\n    - scored : bool\n    + update(dt : float) : None\n    + bounds() : List\n    + isOffScreen() : bool\n    + markScored() : bool\n  }\n\n  class CollisionDetector {\n    + detect(bird : Bird, pipes : List, playfieldHeight : float) : CollisionOutcome\n  }\n\n  class ScoreBoard {\n    - score : int\n    + increment() : None\n    + reset() : None\n    + current() : int\n  }\n\n  class Renderer {\n    + draw(bird : Bird, pipes : List, scoreBoard : ScoreBoard, state : GameState) : None\n    + drawStartHint() : None\n    + drawGameOver(scoreBoard : ScoreBoard) : None\n    + drawControls() : None\n    + resize(scale : float) : None\n  }\n\n  class InputController {\n    + attach(target : Canvas) : None\n    + onFlap(handler : Callable) : None\n    + onRestart(handler : Callable) : None\n  }\n\n  enum GameState {\n    READY\n    PLAYING\n    OVER\n  }\n\n  enum CollisionOutcome {\n    NONE\n    PIPE\n    GROUND\n    CEILING\n  }\n}\n\nAppConfig ..> GameServer : configures\nGameServer *-- GameRequestHandler : instantiates per request\nGameServer o-- AssetCatalog\nGameRequestHandler --> AssetCatalog : resolves\nAssetCatalog ..> Asset : produces\n\nGame \"1\" *-- \"1\" Bird : moves\nGame \"1\" *-- \"1\" PipeSpawner : drives\nPipeSpawner \"1\" o-- \"0..*\" PipePair : owns\nGame \"1\" *-- \"1\" CollisionDetector : asks\nGame \"1\" *-- \"1\" ScoreBoard : owns\nGame \"1\" *-- \"1\" Renderer : draws through\nInputController --> Game : calls handleFlap / handleRestart\nGame --> GameState : state\nCollisionDetector ..> CollisionOutcome : returns\n\nnote bottom of Game\n  One Game instance per page load.\n  Never sends or stores anything:\n  the score lives only in ScoreBoard\n  for the current game.\nend note\n\nnote bottom of AssetCatalog\n  Serves package files only; no writes,\n  no network beyond localhost.\nend note\n@enduml\n",
+  "path": "design/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-009",
+    "REQ-011"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T11:51:36.542078Z"
+}

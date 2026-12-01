@@ -1,0 +1,942 @@
+{
+  "id": "change-1",
+  "kind": "change_request",
+  "phase": "maintenance",
+  "title": "Change 1: The developer wants a two-player mode so they can play against a friend instead of solo.",
+  "revision": 1,
+  "content": {
+    "number": 1,
+    "request": "can you do it multiplyer so that I can play it against my firend?",
+    "kind": "new_requirement",
+    "summary": "The developer wants a two-player mode so they can play against a friend instead of solo.",
+    "affected": [
+      "REQ-003",
+      "REQ-005",
+      "REQ-007",
+      "REQ-008",
+      "REQ-009",
+      "REQ-011",
+      "REQ-012"
+    ],
+    "unknown": [],
+    "impact": {
+      "REQ-003": [
+        {
+          "id": "diagram-frame-loop-and-restart",
+          "title": "Frame loop and restart",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-008",
+            "REQ-010"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-bird-js",
+          "title": "flappy/static/js/bird.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-game-js",
+          "title": "flappy/static/js/game.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-input-js",
+          "title": "flappy/static/js/input.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-008",
+            "REQ-012"
+          ]
+        }
+      ],
+      "REQ-005": [
+        {
+          "id": "diagram-domain-classes",
+          "title": "Domain classes",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "diagram-frame-loop-and-restart",
+          "title": "Frame loop and restart",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-008",
+            "REQ-010"
+          ]
+        },
+        {
+          "id": "diagram-game-lifecycle",
+          "title": "Game lifecycle",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-bird-js",
+          "title": "flappy/static/js/bird.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-collision-js",
+          "title": "flappy/static/js/collision.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-005"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-game-js",
+          "title": "flappy/static/js/game.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008"
+          ]
+        }
+      ],
+      "REQ-007": [
+        {
+          "id": "diagram-domain-classes",
+          "title": "Domain classes",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "diagram-game-lifecycle",
+          "title": "Game lifecycle",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-runtime-parts",
+          "title": "Runtime parts",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-game-js",
+          "title": "flappy/static/js/game.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-renderer-js",
+          "title": "flappy/static/js/renderer.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-scoreboard-js",
+          "title": "flappy/static/js/scoreboard.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-007"
+          ]
+        },
+        {
+          "id": "test-test-client-assets-py",
+          "title": "tests/test_client_assets.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        }
+      ],
+      "REQ-008": [
+        {
+          "id": "diagram-frame-loop-and-restart",
+          "title": "Frame loop and restart",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-008",
+            "REQ-010"
+          ]
+        },
+        {
+          "id": "diagram-game-lifecycle",
+          "title": "Game lifecycle",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-game-js",
+          "title": "flappy/static/js/game.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-input-js",
+          "title": "flappy/static/js/input.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-main-js",
+          "title": "flappy/static/js/main.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-008",
+            "REQ-010",
+            "REQ-012"
+          ]
+        }
+      ],
+      "REQ-009": [
+        {
+          "id": "diagram-domain-classes",
+          "title": "Domain classes",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "diagram-runtime-parts",
+          "title": "Runtime parts",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-index-html",
+          "title": "flappy/static/index.html",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-renderer-js",
+          "title": "flappy/static/js/renderer.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010"
+          ]
+        },
+        {
+          "id": "test-test-client-assets-py",
+          "title": "tests/test_client_assets.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        }
+      ],
+      "REQ-011": [
+        {
+          "id": "diagram-domain-classes",
+          "title": "Domain classes",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "diagram-runtime-parts",
+          "title": "Runtime parts",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-catalog-py",
+          "title": "flappy/catalog.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-config-py",
+          "title": "flappy/config.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-handler-py",
+          "title": "flappy/handler.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-init-py",
+          "title": "flappy/__init__.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-main-py",
+          "title": "flappy/__main__.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-server-py",
+          "title": "flappy/server.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-static-index-html",
+          "title": "flappy/static/index.html",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "source-flappy-static-style-css",
+          "title": "flappy/static/style.css",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-010",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "test-test-assets-py",
+          "title": "tests/test_assets.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "test-test-client-assets-py",
+          "title": "tests/test_client_assets.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-011"
+          ]
+        },
+        {
+          "id": "test-test-server-py",
+          "title": "tests/test_server.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-001",
+            "REQ-011"
+          ]
+        }
+      ],
+      "REQ-012": [
+        {
+          "id": "diagram-game-lifecycle",
+          "title": "Game lifecycle",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-005",
+            "REQ-007",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-runtime-parts",
+          "title": "Runtime parts",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "diagram-use-cases",
+          "title": "Use cases",
+          "phase": "design",
+          "kind": "diagram",
+          "covers": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-input-js",
+          "title": "flappy/static/js/input.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-008",
+            "REQ-012"
+          ]
+        },
+        {
+          "id": "source-flappy-static-js-main-js",
+          "title": "flappy/static/js/main.js",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-001",
+            "REQ-008",
+            "REQ-010",
+            "REQ-012"
+          ]
+        }
+      ]
+    },
+    "phases": [
+      "requirements",
+      "design",
+      "refinement",
+      "code",
+      "tests",
+      "deployment"
+    ],
+    "requirements_update": "Add a new requirement REQ-013 'Two-player versus mode (must)': the page offers a two-player mode in which two birds fly in the same playfield through the same pipe pairs, each bird flapping independently (player 1: spacebar/up arrow/click on the left half; player 2: W or click on the right half), each bird's collision ends only that player's run, and the game ends when both birds are down; the game-over screen shows both scores and which player won (or a tie). Both scores reset for every game, nothing is persisted. Amend REQ-003 to list the player-2 flap inputs, REQ-005 so collision ends a single player's run rather than the whole game, REQ-007 to show both current-game scores and no best score, REQ-008 so the first flap by either player starts play and the restart input resets both birds, both scores and the pipes, REQ-009 so the controls for both players and the restart control are visible, and REQ-012 so both players can start, play and restart using only the keyboard. Keep the existing single-player behaviour available, keep unrelated requirements unchanged, and keep REQ-011 intact: the two players are on the same page from the same local server, with no networking beyond localhost and no third-party code.",
+    "fix": "",
+    "steps": [
+      "requirements: add REQ-013 two-player versus mode; amend REQ-003, 005, 007, 008, 009, 012",
+      "design: update Domain classes, Game lifecycle, Frame loop and restart, Use cases and Runtime parts diagrams",
+      "refinement: adjust task breakdown for a second bird, split input and dual scoring",
+      "code: change flappy/static/js/bird.js, game.js, input.js, collision.js, scoreboard.js, renderer.js, main.js, constants.js, flappy/static/index.html",
+      "tests: extend tests/test_client_assets.py for two-player mode; update tests/support.py assets; server tests unchanged"
+    ],
+    "baseline": {
+      "code-gaps": {
+        "revision": 1,
+        "retired": false,
+        "digest": "869da066cbc06a2f"
+      },
+      "deploy-deploy-md": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3ef935ddcf511b92"
+      },
+      "deploy-dockerfile": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2dae0482f14171b8"
+      },
+      "deploy-run-ps1": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8ba532c60369cbad"
+      },
+      "deploy-run-sh": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4c48b79aa27e17ec"
+      },
+      "deployment-check": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4eef01a807e0954b"
+      },
+      "diagram-domain-classes": {
+        "revision": 1,
+        "retired": false,
+        "digest": "bacbd338d3684381"
+      },
+      "diagram-frame-loop-and-restart": {
+        "revision": 1,
+        "retired": false,
+        "digest": "577d1b9f02719c19"
+      },
+      "diagram-game-lifecycle": {
+        "revision": 1,
+        "retired": false,
+        "digest": "ba9e23f13590e6a3"
+      },
+      "diagram-runtime-parts": {
+        "revision": 1,
+        "retired": false,
+        "digest": "95c1a9db09b60c83"
+      },
+      "diagram-use-cases": {
+        "revision": 1,
+        "retired": false,
+        "digest": "20f530d170229d01"
+      },
+      "requirements": {
+        "revision": 1,
+        "retired": false,
+        "digest": "a0d13f2fbf5bd185"
+      },
+      "review": {
+        "revision": 1,
+        "retired": false,
+        "digest": "63ed3cd8bf86f59f"
+      },
+      "run-guide": {
+        "revision": 1,
+        "retired": false,
+        "digest": "9e98d2342b49fff1"
+      },
+      "source-flappy-catalog-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "03af75aafad208cb"
+      },
+      "source-flappy-config-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "1bc15af45cc22080"
+      },
+      "source-flappy-handler-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "c32cbaafded57299"
+      },
+      "source-flappy-init-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "e73048b1ff79f7f2"
+      },
+      "source-flappy-main-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b6c44e323b7113d2"
+      },
+      "source-flappy-server-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "61030fa5222c0de8"
+      },
+      "source-flappy-static-index-html": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8829b746c7f1ef2b"
+      },
+      "source-flappy-static-js-bird-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2204ceec002dd433"
+      },
+      "source-flappy-static-js-collision-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "be81d9f0eb145508"
+      },
+      "source-flappy-static-js-constants-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "81e577b26e31ba8b"
+      },
+      "source-flappy-static-js-game-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "aa82acecaae70784"
+      },
+      "source-flappy-static-js-input-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "14564ab05f822376"
+      },
+      "source-flappy-static-js-main-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "ca60696977ea5d66"
+      },
+      "source-flappy-static-js-pipes-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4c0d5dc70922702a"
+      },
+      "source-flappy-static-js-renderer-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b61ffa5d89ffec16"
+      },
+      "source-flappy-static-js-scoreboard-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "73b403e9d9365049"
+      },
+      "source-flappy-static-style-css": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b1e59a21a346aa8b"
+      },
+      "test-conftest-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "be06ddd5684f3379"
+      },
+      "test-gaps": {
+        "revision": 1,
+        "retired": false,
+        "digest": "0970b2d080c2fc28"
+      },
+      "test-report": {
+        "revision": 1,
+        "retired": false,
+        "digest": "765d51b1b5be3ded"
+      },
+      "test-support-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4112ab52ada1f7f7"
+      },
+      "test-test-assets-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8b493ff4f6557772"
+      },
+      "test-test-client-assets-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2f61ac9021a1a8ef"
+      },
+      "test-test-server-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "6d71e602a39018c3"
+      }
+    },
+    "first_step": {
+      "label": "Update the requirements",
+      "phase": "requirements",
+      "action": "revise",
+      "input": {
+        "feedback": "Add a new requirement REQ-013 'Two-player versus mode (must)': the page offers a two-player mode in which two birds fly in the same playfield through the same pipe pairs, each bird flapping independently (player 1: spacebar/up arrow/click on the left half; player 2: W or click on the right half), each bird's collision ends only that player's run, and the game ends when both birds are down; the game-over screen shows both scores and which player won (or a tie). Both scores reset for every game, nothing is persisted. Amend REQ-003 to list the player-2 flap inputs, REQ-005 so collision ends a single player's run rather than the whole game, REQ-007 to show both current-game scores and no best score, REQ-008 so the first flap by either player starts play and the restart input resets both birds, both scores and the pipes, REQ-009 so the controls for both players and the restart control are visible, and REQ-012 so both players can start, play and restart using only the keyboard. Keep the existing single-player behaviour available, keep unrelated requirements unchanged, and keep REQ-011 intact: the two players are on the same page from the same local server, with no networking beyond localhost and no third-party code."
+      }
+    }
+  },
+  "text": "# Change 1: The developer wants a two-player mode so they can play against a friend instead of solo.\n\nRequest: can you do it multiplyer so that I can play it against my firend?\n\nKind: New requirement\n\n## Affected requirements\n- REQ-003 Flap control by keyboard and mouse: Frame loop and restart, Use cases, flappy/static/js/bird.js, flappy/static/js/game.js, flappy/static/js/input.js. Latest test: not run.\n- REQ-005 Collision ends the game: Domain classes, Frame loop and restart, Game lifecycle, Use cases, flappy/static/js/bird.js, flappy/static/js/collision.js, flappy/static/js/game.js. Latest test: not run.\n- REQ-007 Score shown only for the current game: Domain classes, Game lifecycle, Runtime parts, Use cases, flappy/static/js/game.js, flappy/static/js/renderer.js, flappy/static/js/scoreboard.js, tests/test_client_assets.py. Latest test: passed.\n- REQ-008 Start and restart the game: Frame loop and restart, Game lifecycle, Use cases, flappy/static/js/game.js, flappy/static/js/input.js, flappy/static/js/main.js. Latest test: not run.\n- REQ-009 Controls are shown on screen: Domain classes, Runtime parts, Use cases, flappy/static/index.html, flappy/static/js/renderer.js, tests/test_client_assets.py. Latest test: passed.\n- REQ-011 Standard library only, no internet: Domain classes, Runtime parts, Use cases, flappy/catalog.py, flappy/config.py, flappy/handler.py, flappy/__init__.py, flappy/__main__.py, flappy/server.py, flappy/static/index.html, flappy/static/style.css, tests/test_assets.py, tests/test_client_assets.py, tests/test_server.py. Latest test: passed.\n- REQ-012 Keyboard-only playable: Game lifecycle, Runtime parts, Use cases, flappy/static/js/input.js, flappy/static/js/main.js. Latest test: not run.\n\n## Requirements update\nAdd a new requirement REQ-013 'Two-player versus mode (must)': the page offers a two-player mode in which two birds fly in the same playfield through the same pipe pairs, each bird flapping independently (player 1: spacebar/up arrow/click on the left half; player 2: W or click on the right half), each bird's collision ends only that player's run, and the game ends when both birds are down; the game-over screen shows both scores and which player won (or a tie). Both scores reset for every game, nothing is persisted. Amend REQ-003 to list the player-2 flap inputs, REQ-005 so collision ends a single player's run rather than the whole game, REQ-007 to show both current-game scores and no best score, REQ-008 so the first flap by either player starts play and the restart input resets both birds, both scores and the pipes, REQ-009 so the controls for both players and the restart control are visible, and REQ-012 so both players can start, play and restart using only the keyboard. Keep the existing single-player behaviour available, keep unrelated requirements unchanged, and keep REQ-011 intact: the two players are on the same page from the same local server, with no networking beyond localhost and no third-party code.\n\n## Plan\n1. requirements: add REQ-013 two-player versus mode; amend REQ-003, 005, 007, 008, 009, 012\n2. design: update Domain classes, Game lifecycle, Frame loop and restart, Use cases and Runtime parts diagrams\n3. refinement: adjust task breakdown for a second bird, split input and dual scoring\n4. code: change flappy/static/js/bird.js, game.js, input.js, collision.js, scoreboard.js, renderer.js, main.js, constants.js, flappy/static/index.html\n5. tests: extend tests/test_client_assets.py for two-player mode; update tests/support.py assets; server tests unchanged",
+  "path": "maintenance/change-1.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:impact_analyst",
+  "retired": false,
+  "created_at": "2026-11-23T12:08:16.943860Z"
+}

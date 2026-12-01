@@ -1,0 +1,27 @@
+{
+  "id": "source-flappy-main-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/__main__.py",
+  "revision": 2,
+  "content": {
+    "path": "flappy/__main__.py",
+    "purpose": "Entry point python -m flappy: starts the local server, prints the URL, and runs the --check smoke test that also verifies the playfield rules.",
+    "language": "python"
+  },
+  "text": "\"\"\"Entry point: ``python -m flappy`` starts the local game server.\n\nDesign elements: flappy.__main__ (component \"entry point + port argument\");\nthe --check path exercises the Playfield class mirror once.\nTrace: REQ-001, REQ-002, REQ-003, REQ-005, REQ-006, REQ-011, REQ-013\n\"\"\"\n\nfrom __future__ import annotations\n\nimport sys\nimport threading\nimport urllib.error\nimport urllib.request\n\nfrom .config import AppConfig\nfrom .constants import PLAYFIELD_HEIGHT\nfrom .game import Game, GameMode, GameState, MatchResult\nfrom .pipes import PipePair\nfrom .server import GameServer\n\n\ndef main(argv: list[str] | None = None) -> int:\n    config = AppConfig.parse(list(sys.argv[1:]) if argv is None else argv)\n    server = GameServer(config)\n    if config.check:\n        return _smoke_test(server)\n    server.start()\n    print(f\"Flappy Bird is running at {server.url()}\")\n    print(\"Open that URL in a browser. Press Ctrl+C to stop.\")\n    try:\n        server.serveForever()\n    except KeyboardInterrupt:\n        print(\"\\nStopping server.\")\n    finally:\n        server.stop()\n    return 0\n\n\ndef _smoke_test(server: GameServer) -> int:\n    \"\"\"--check: verify the playfield rules, then request the game page once.\"\"\"\n    rules_ok = _verify_rules()\n    print(f\"playfield rules: {'ok' if rules_ok else 'FAILED'}\")\n    server.start()\n    worker = threading.Thread(target=server.serveForever, name=\"flappy-check\", daemon=True)\n    worker.start()\n    url = server.url()\n    status = 0\n    try:\n        with urllib.request.urlopen(url, timeout=5) as response:\n            status = int(response.status)\n            body = response.read()\n        print(f\"GET {url} -> {status} ({len(body)} bytes)\")\n    except (urllib.error.URLError, OSError) as exc:\n        print(f\"GET {url} failed: {exc}\")\n    finally:\n        server.stop()\n        worker.join(timeout=5)\n    return 0 if status == 200 and rules_ok else 1\n\n\ndef _verify_rules() -> bool:\n    \"\"\"In-process check of the mirrored playfield rules (mode, flap routing, scoring).\"\"\"\n    try:\n        versus = Game()\n        versus.selectMode(GameMode.VERSUS)\n        assert versus.activePlayerCount() == 2\n        versus.handleFlap(1)\n        assert versus.getState() is GameState.PLAYING\n        assert versus.birds[1].velocity < 0\n        assert versus.birds[0].velocity == 0\n\n        single = Game()\n        single.handleFlap(0)\n        assert single.getState() is GameState.PLAYING\n        single.birds[0].y = PLAYFIELD_HEIGHT * 2\n        single.step(1 / 60)\n        assert single.isOver()\n        assert single.winner() is MatchResult.NONE\n\n        versus.birds[0].die()\n        versus.endRun(0)\n        assert versus.getState() is GameState.PLAYING\n        versus.birds[1].die()\n        versus.endRun(1)\n        assert versus.isOver()\n\n        pipe = PipePair(0.0, 100.0)\n        assert pipe.markScored(0) is True\n        assert pipe.markScored(0) is False\n        assert pipe.markScored(1) is True\n    except AssertionError:\n        return False\n    return True\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+  "path": "app/flappy/__main__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-011",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883241Z"
+}

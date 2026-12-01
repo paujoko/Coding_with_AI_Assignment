@@ -1,0 +1,19 @@
+{
+  "id": "deploy-run-ps1",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "run.ps1",
+  "revision": 1,
+  "content": {
+    "path": "run.ps1",
+    "purpose": "Start Fairshare on Windows PowerShell",
+    "language": "text"
+  },
+  "text": "# Start Fairshare. Optional: $env:PORT (default 8765), $env:FAIRSHARE_DATA (data file path).\n$ErrorActionPreference = \"Stop\"\nSet-Location $PSScriptRoot\n\n$port = if ($env:PORT) { $env:PORT } else { \"8765\" }\n$data = if ($env:FAIRSHARE_DATA) { $env:FAIRSHARE_DATA } else { Join-Path $PSScriptRoot \"fairshare_data.json\" }\n\nif (Get-Command python -ErrorAction SilentlyContinue) {\n    & python -m fairshare --port $port --data $data @args\n} elseif (Get-Command py -ErrorAction SilentlyContinue) {\n    & py -3 -m fairshare --port $port --data $data @args\n} else {\n    Write-Error \"Python 3.12 or newer is required but was not found.\"\n    exit 1\n}\nexit $LASTEXITCODE\n",
+  "path": "app/run.ps1",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-27T08:15:40.469165Z"
+}

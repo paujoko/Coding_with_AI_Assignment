@@ -1,0 +1,25 @@
+{
+  "id": "diagram-start-mode-choice-and-restart",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Start, mode choice and restart",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Mode choice and the first flap are shown together because both are 'before play' inputs on the same page, and the first flap by either player has to start both birds. selectMode(mode) resets everything so a mode switch can never carry a stale score or bird across; the alternative, separate start screens per mode, was rejected because single-player must stay the default and unchanged. Restart resets birds, both scoreBoards and the pipe spawner explicitly, which is how 'no earlier or best score is shown' is guaranteed: no score object survives a reset and nothing is written anywhere. Keyboard paths (1/2, Enter/Space) appear next to the click paths so REQ-012 is visible at the same place as the mouse behaviour."
+  },
+  "text": "@startuml\nactor PlayerOne\nactor PlayerTwo\nparticipant \"InputController\" as InputController\nparticipant \"Game\" as Game\nparticipant \"Bird\" as Bird\nparticipant \"PipeSpawner\" as PipeSpawner\nparticipant \"ScoreBoard\" as ScoreBoard\nparticipant \"Renderer\" as Renderer\n\n== READY: choose the mode (REQ-009, REQ-012, REQ-013) ==\nPlayerOne -> InputController : 1 or 2 key / mode button click\nInputController -> Game : selectMode(mode)\nactivate Game\nGame -> Game : reset()\nGame -> Renderer : drawControls(mode)\nGame -> Renderer : drawStartHint()\n\n== READY: the first flap by either player starts play (REQ-008, REQ-013) ==\nalt player two flaps first\n  PlayerTwo -> InputController : W key / right-half click\nelse player one flaps first\n  PlayerOne -> InputController : space / up arrow / left-half click\nend\nInputController -> InputController : resolveFlapPlayer(event, mode)\nInputController -> Game : handleFlap(player)\nGame -> Game : start()\nGame -> ScoreBoard : reset()\nGame -> PipeSpawner : reset()\nGame -> Bird : flap()\nGame -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)\n\n== OVER: restart resets both birds, both scores and the pipes (REQ-007, REQ-008) ==\nPlayerOne -> InputController : Enter / Space / restart click\nInputController -> Game : handleRestart()\nGame -> Game : reset()\nGame -> ScoreBoard : reset()\nGame -> PipeSpawner : reset()\nGame -> Bird : flap()\nGame -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)\ndeactivate Game\n@enduml\n",
+  "path": "design/start-mode-choice-and-restart.puml",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-012",
+    "REQ-013"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:10:26.835238Z"
+}

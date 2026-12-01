@@ -1,0 +1,33 @@
+@startuml
+actor User
+participant WebServer
+participant Money
+participant Ledger
+participant Expense
+participant Store
+participant BalanceCalculator
+User -> WebServer : submit expense form (POST /api/expenses)
+WebServer -> Money : parse(amountText)
+Money --> WebServer : amountCents or error
+WebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)
+alt Ledger finds errors
+  Ledger --> WebServer : list of (field, message)
+  WebServer --> User : 400 messages, form keeps typed values
+else input valid
+  Ledger -> Expense : create(description, amountCents, payerId, date, participantIds)
+  Ledger -> Store : saveExpense(expense)
+  Ledger --> WebServer : expense
+  WebServer -> BalanceCalculator : balances()
+  BalanceCalculator -> Ledger : listMembers()
+  BalanceCalculator -> Ledger : listExpenses()
+  BalanceCalculator -> Ledger : listRepayments()
+  loop each expense
+    BalanceCalculator -> Expense : shares()
+    Expense --> BalanceCalculator : map memberId to cents
+  end
+  BalanceCalculator --> WebServer : balance per member
+  WebServer -> Ledger : totalSpent()
+  Ledger --> WebServer : total in cents
+  WebServer --> User : expense list, balances and total at top of page
+end
+@enduml

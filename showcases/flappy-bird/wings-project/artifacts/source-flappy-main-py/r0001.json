@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-main-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/__main__.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/__main__.py",
+    "purpose": "Entry point: reads AppConfig, starts GameServer, prints the URL, supports --check smoke test.",
+    "language": "python"
+  },
+  "text": "\"\"\"Entry point: ``python -m flappy`` starts the local game server.\n\nDesign element: flappy.__main__ (component \"entry point + port argument\").\nTrace: REQ-001, REQ-011\n\"\"\"\n\nfrom __future__ import annotations\n\nimport sys\nimport threading\nimport urllib.error\nimport urllib.request\n\nfrom .config import AppConfig\nfrom .server import GameServer\n\n\ndef main(argv: list[str] | None = None) -> int:\n    config = AppConfig.parse(list(sys.argv[1:]) if argv is None else argv)\n    server = GameServer(config)\n    if config.check:\n        return _smoke_test(server)\n    server.start()\n    print(f\"Flappy Bird is running at {server.url()}\")\n    print(\"Open that URL in a browser. Press Ctrl+C to stop.\")\n    try:\n        server.serveForever()\n    except KeyboardInterrupt:\n        print(\"\\nStopping server.\")\n    finally:\n        server.stop()\n    return 0\n\n\ndef _smoke_test(server: GameServer) -> int:\n    \"\"\"--check: bind a free port, request the game page once, print the status, exit.\"\"\"\n    server.start()\n    worker = threading.Thread(target=server.serveForever, name=\"flappy-check\", daemon=True)\n    worker.start()\n    url = server.url()\n    status = 0\n    try:\n        with urllib.request.urlopen(url, timeout=5) as response:\n            status = int(response.status)\n            body = response.read()\n        print(f\"GET {url} -> {status} ({len(body)} bytes)\")\n    except (urllib.error.URLError, OSError) as exc:\n        print(f\"GET {url} failed: {exc}\")\n    finally:\n        server.stop()\n        worker.join(timeout=5)\n    return 0 if status == 200 else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+  "path": "app/flappy/__main__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254765Z"
+}

@@ -1,0 +1,46 @@
+@startuml
+skinparam shadowing false
+
+[*] --> Ready : page loaded\n(server served index.html)
+
+state Ready {
+  [*] --> ModeChosen
+  ModeChosen : mode = SINGLE (default) or VERSUS
+  ModeChosen : all scores 0, no pipes
+  ModeChosen : controls for both players visible
+}
+
+Ready --> Playing : first flap by either player\n(P1: space / up / click left; P2: W / click right)
+Playing --> Over : no bird is left flying
+
+state Playing {
+  [*] --> Flying
+  Flying : gravity + flap, pipes scroll, score per bird
+  Flying --> Down : collision with pipe, ground or ceiling
+  Down : frozen at collision point, drawn dimmed
+  Down : that player's flap input ignored
+  Down --> [*] : only when it is the last bird flying
+}
+
+state Over {
+  [*] --> Results
+  Results : current-game scores shown\n(one score in SINGLE, both in VERSUS)
+  Results : winner = higher score, otherwise a tie
+}
+
+Over --> Playing : restart input (Enter / Space)\nresets birds, scores and pipes in the same mode
+Over --> Ready : mode button
+
+note right of Playing
+  In SINGLE mode Playing holds one bird,
+  so its collision goes straight to Over.
+  In VERSUS (REQ-013/014) one bird can be Down
+  while the other keeps flying (REQ-005).
+end note
+
+note bottom of Over
+  Scores are shown, never persisted: a page
+  reload returns to Ready with score 0
+  and no best score (REQ-007).
+end note
+@enduml

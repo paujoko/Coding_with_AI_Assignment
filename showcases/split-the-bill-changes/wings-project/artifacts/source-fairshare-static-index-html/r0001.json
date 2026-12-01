@@ -1,0 +1,30 @@
+{
+  "id": "source-fairshare-static-index-html",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/static/index.html",
+  "revision": 1,
+  "content": {
+    "path": "fairshare/static/index.html",
+    "purpose": "Main page of the web app (HTML)",
+    "language": "text"
+  },
+  "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fairshare</title>\n<link rel=\"stylesheet\" href=\"/static/style.css\">\n</head>\n<body>\n<h1>Shared expenses</h1>\n<nav><a href=\"#members\">Members</a> <a href=\"#expenses\">Expenses</a> <a href=\"#balances\">Balances</a> <a href=\"#settle\">Settle up</a> <a href=\"#repayments\">Repayments</a></nav>\n\n<section id=\"members\">\n<h2>Members</h2>\n<form id=\"member-form\" novalidate>\n<label>Name <input name=\"name\" type=\"text\" autocomplete=\"off\"></label>\n<button type=\"submit\">Add member</button>\n<div class=\"error\" data-field=\"name\"></div>\n<div class=\"error\" data-field=\"_\"></div>\n</form>\n<ul id=\"member-list\"></ul>\n</section>\n\n<section id=\"expenses\">\n<h2>Record an expense</h2>\n<form id=\"expense-form\" novalidate>\n<div><label>Description <input name=\"description\" type=\"text\" autocomplete=\"off\"></label><span class=\"error\" data-field=\"description\"></span></div>\n<div><label>Amount <input name=\"amount\" type=\"text\" inputmode=\"decimal\" placeholder=\"0.00\" autocomplete=\"off\"></label><span class=\"error\" data-field=\"amount\"></span></div>\n<div><label>Paid by <select name=\"payer\"></select></label><span class=\"error\" data-field=\"payer\"></span></div>\n<div><label>Date <input name=\"date\" type=\"date\"></label><span class=\"error\" data-field=\"date\"></span></div>\n<fieldset><legend>Shared among</legend><div id=\"expense-participants\"></div><span class=\"error\" data-field=\"participants\"></span></fieldset>\n<button type=\"submit\">Add expense</button>\n<div class=\"error\" data-field=\"_\"></div>\n</form>\n<h2>Expenses</h2>\n<table id=\"expense-table\"><thead><tr><th>Description</th><th>Amount</th><th>Paid by</th><th>Date</th><th>Shared among</th><th></th></tr></thead><tbody></tbody></table>\n</section>\n\n<section id=\"balances\">\n<h2>Balances</h2>\n<p class=\"hint\">Positive: the group owes them. Negative: they owe the group.</p>\n<ul id=\"balance-list\"></ul>\n</section>\n\n<section id=\"settle\">\n<h2>Settle up</h2>\n<p id=\"settle-empty\">Nothing is owed.</p>\n<ul id=\"settle-list\"></ul>\n<p class=\"hint\">Suggestions only. Record a repayment below once someone has paid.</p>\n</section>\n\n<section id=\"repayments\">\n<h2>Record a repayment</h2>\n<form id=\"repayment-form\" novalidate>\n<div><label>From <select name=\"payer\"></select></label><span class=\"error\" data-field=\"payer\"></span></div>\n<div><label>To <select name=\"receiver\"></select></label><span class=\"error\" data-field=\"receiver\"></span></div>\n<div><label>Amount <input name=\"amount\" type=\"text\" inputmode=\"decimal\" placeholder=\"0.00\" autocomplete=\"off\"></label><span class=\"error\" data-field=\"amount\"></span></div>\n<div><label>Date <input name=\"date\" type=\"date\"></label><span class=\"error\" data-field=\"date\"></span></div>\n<button type=\"submit\">Add repayment</button>\n<div class=\"error\" data-field=\"_\"></div>\n</form>\n<h2>Repayments</h2>\n<table id=\"repayment-table\"><thead><tr><th>From</th><th>To</th><th>Amount</th><th>Date</th><th></th></tr></thead><tbody></tbody></table>\n</section>\n\n<script src=\"/static/app.js\"></script>\n</body>\n</html>\n",
+  "path": "app/fairshare/static/index.html",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-003",
+    "REQ-005",
+    "REQ-008",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-016",
+    "REQ-019"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-26T17:16:15.900432Z"
+}

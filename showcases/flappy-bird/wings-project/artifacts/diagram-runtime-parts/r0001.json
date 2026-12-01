@@ -1,0 +1,25 @@
+{
+  "id": "diagram-runtime-parts",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Runtime parts",
+  "revision": 1,
+  "content": {
+    "kind": "component",
+    "rationale": "Two runtime parts plus a storage node: the Python process only serves static assets over localhost and the browser owns the game, which keeps REQ-011 honest (no CDN, no outbound calls) and REQ-010 achievable. Storage is deliberately a read-only package directory rather than SQLite, because REQ-007 forbids storing scores; the controls hint is static markup served with the page (REQ-009), and keyboard input lives in the browser so REQ-012 needs no server help. Rejected: a JSON API or server-side game state (latency would break smooth play), and bundling the port in a config file instead of an argument, since the assumptions fix a default of 8000 with a command-line override."
+  },
+  "text": "@startuml\nskinparam componentStyle rectangle\nskinparam shadowing false\n\nactor \"Player\" as Player\n\nnode \"Player's machine (localhost, no internet)\" {\n  node \"Browser\" as Browser {\n    component \"Game page\\nindex.html + CSS\" as Page\n    component \"Game client\\nflappy.js: game loop, canvas rendering\" as Client\n    component \"Input handling\\nkeydown / click\" as Input\n  }\n\n  node \"Python process: python -m flappy\" as PyProc {\n    component \"flappy.__main__\\nentry point + port argument\" as Entry\n    component \"GameServer\\nhttp.server HTTPServer\" as Server\n    component \"GameRequestHandler\\nGET/HEAD for package assets\" as Handler\n    component \"AssetCatalog\\npath safety + MIME types\" as Catalog\n  }\n\n  database \"Package assets (read-only)\\nstatic/ html, css, js\" as Files\n}\n\nPlayer --> Page : opens printed URL\nInput --> Client : flap / restart events\nPage --> Client : loads\nClient --> Server : HTTP GET /  /static/*  (localhost)\nServer --> Handler : one per request\nHandler --> Catalog : resolve(path)\nCatalog --> Files : read bytes\nEntry --> Server : start(config)\nServer --> Entry : prints local URL\n\nnote right of Files\n  No database, no writes, no cookies:\n  score exists only in browser memory\n  for the current game (REQ-007, REQ-011).\nend note\n\nnote bottom of Client\n  All physics, spawning, collision and\n  scoring run client-side per frame,\n  so play has no per-frame round trip\n  to Python (REQ-010).\nend note\n@enduml\n",
+  "path": "design/runtime-parts.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-007",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T11:51:36.542099Z"
+}

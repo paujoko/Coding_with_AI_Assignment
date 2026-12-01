@@ -1,0 +1,26 @@
+{
+  "id": "refined-record-expense",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Record expense",
+  "revision": 3,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Shows the amount text parsed by Money, then Ledger validating and creating the Expense and saving it. Shares are not stored; balances() calls shares() on demand. The total is returned with the balances for the top of the page.",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Money\nparticipant Ledger\nparticipant Expense\nparticipant Store\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Money : parseCents(amountText)\nalt amount text not a valid amount\n  Money --> WebServer : parse error\n  WebServer --> User : 400 (amount, message), form keeps typed values\nelse amount parsed\n  WebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\n  Ledger -> Ledger : validateExpense(description, amountCents, payerId, participantIds)\n  alt input invalid\n    Ledger --> WebServer : list of (field, message)\n    WebServer --> User : 400 messages, form keeps typed values\n  else input valid\n    create Expense\n    Ledger -> Expense : create(description, amountCents, payerId, date, participantIds)\n    Ledger -> Store : saveExpense(expense)\n    Ledger --> WebServer : expense\n    WebServer -> Ledger : balances()\n    loop each expense\n      Ledger -> Expense : shares()\n      Expense --> Ledger : map memberId to cents\n    end\n    Ledger --> WebServer : balance per member\n    WebServer -> Ledger : totalSpent()\n    Ledger --> WebServer : total in cents\n    WebServer --> User : expense list, balances and total at top of page\n  end\nend\n@enduml\n",
+  "path": "refinement/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-019",
+    "REQ-020"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-28T10:05:36.887317Z"
+}

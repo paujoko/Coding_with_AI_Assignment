@@ -1,0 +1,26 @@
+{
+  "id": "refined-record-expense",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Record expense",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Shows where amount parsing happens, that all field errors come back together, where the Expense is created, and that balances() derives shares on demand.",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Money\nparticipant Ledger\nparticipant Expense\nparticipant Store\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Money : parse(amountText)\nMoney --> WebServer : cents, or amount error kept for later\nWebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\nnote right of Ledger : Ledger checks every field (amount > 0, description, payer, participants) and collects all errors\nalt any errors (Ledger errors plus parse error)\n  Ledger --> WebServer : list of errors (field, message)\n  WebServer --> User : 400 all messages, form keeps typed values\nelse input valid\n  create Expense\n  Ledger -> Expense : new Expense(id, description, amountCents, date, payer, participants)\n  Ledger -> Store : saveExpense(expense)\n  note right of Store : only integer cents are stored, shares are not\n  Ledger --> WebServer : expense\n  WebServer -> Ledger : balances()\n  loop each expense\n    Ledger -> Expense : shares()\n  end\n  Ledger --> WebServer : balance per member\n  WebServer --> User : expense list and balances\nend\n@enduml\n",
+  "path": "refinement/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-017",
+    "REQ-019"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-26T17:12:19.534569Z"
+}

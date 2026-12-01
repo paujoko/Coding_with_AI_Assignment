@@ -1,0 +1,23 @@
+{
+  "id": "source-flappy-scoreboard-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/scoreboard.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/scoreboard.py",
+    "purpose": "ScoreBoard: one player's current-game score with a player label, never persisted.",
+    "language": "python"
+  },
+  "text": "\"\"\"ScoreBoard: the current game's score for one player, never persisted.\n\nDesign element: class ScoreBoard (package \"Playfield\"), mirrored by\nstatic/js/scoreboard.js.\nTrace: REQ-006, REQ-007, REQ-013\n\"\"\"\n\nfrom __future__ import annotations\n\n\nclass ScoreBoard:\n    \"\"\"One player's score; one instance per bird.\"\"\"\n\n    def __init__(self, playerIndex: int = 0) -> None:\n        self.playerIndex = playerIndex\n        self.score = 0\n\n    def increment(self) -> None:\n        self.score += 1\n\n    def reset(self) -> None:\n        self.score = 0\n\n    def current(self) -> int:\n        return self.score\n\n    def label(self) -> str:\n        return \"P1\" if self.playerIndex == 0 else \"P2\"\n",
+  "path": "app/flappy/scoreboard.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883348Z"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "review",
+  "kind": "review",
+  "phase": "refinement",
+  "title": "Design review",
+  "revision": 2,
+  "content": {
+    "summary": "Applied F1, F2, F3 and F4 to the design. 2 findings are still open.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "medium",
+        "diagram": "Record expense",
+        "finding": "Validation is ambiguous. The sequence passes `amountCents` to Ledger, so parsing text like '10.005' or 'abc' into cents must happen in WebServer. Only Ledger is shown returning errors. Ledger also returns a single `error (field, message)`, but REQ-005 and REQ-019 need every missing or invalid field reported at once.",
+        "suggestion": "State where text-to-cents parsing and amount rules live (for example a small `Money` parse function used by WebServer, with Ledger enforcing > 0). Have Ledger return a list of (field, message) errors.",
+        "source": "reviewer",
+        "status": "applied"
+      },
+      {
+        "id": "F2",
+        "severity": "medium",
+        "diagram": "Class diagram",
+        "finding": "`suggestPayments()` and `balances()` sit on Ledger, and the settle-up algorithm (exact partition search plus greedy matching) is its own piece of logic. Ledger already handles validation, state, persistence and queries. The return types, such as a suggested payment, are not modelled.",
+        "suggestion": "Extract a `SettlementPlanner` (or `Settlement`) class with `plan(balances)`, returning `Payment(from, to, amountCents)` items. Ledger delegates to it. This can then be tested on its own against the REQ-012 examples.",
+        "source": "reviewer",
+        "status": "applied"
+      },
+      {
+        "id": "F3",
+        "severity": "medium",
+        "diagram": "Class diagram",
+        "finding": "REQ-007 gives leftover cents to participants in the order members were added. `Expense.shares()` is the only place that applies the rule, but Member has no order attribute and Expense has no stated way to know the order. Participants are associations only.",
+        "suggestion": "Add an ordering key to Member (for example a monotonically increasing `id` or `position`). Note that `shares()` sorts participants by it. Say what `shares()` returns, for example a map of memberId to cents.",
+        "source": "reviewer",
+        "status": "applied"
+      },
+      {
+        "id": "F4",
+        "severity": "medium",
+        "diagram": "Record expense",
+        "finding": "The sequence calls `Expense.shares()` on an Expense that is never created, and saving does not need the shares unless they are persisted. It is unclear whether shares are stored or recomputed when balances are calculated. Balances are what actually use them.",
+        "suggestion": "Add the step where Ledger creates the Expense. Say whether shares are derived on demand (the simpler choice, with only integer cents stored) and have `balances()` call `shares()`. Otherwise show them being saved.",
+        "source": "reviewer",
+        "status": "applied"
+      },
+      {
+        "id": "F5",
+        "severity": "low",
+        "diagram": "Class diagram",
+        "finding": "Startup and persistence responsibilities are unclear. Nothing shows who calls `Store.loadAll()` to restore the Ledger (REQ-017), or how WebServer is bound to 127.0.0.1 (REQ-002). `delete(kind, id)` takes a stringly-typed kind. Ledger depends directly on a concrete Store, which makes it hard to test without a disk.",
+        "suggestion": "Add a `Ledger.load()` or a constructor that takes the Store. Give `start()` a host/port parameter that defaults to 127.0.0.1. Replace `delete(kind, id)` with `deleteExpense` and `deleteRepayment`, or an enum. Let tests inject an in-memory Store.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F6",
+        "severity": "low",
+        "diagram": "Record expense",
+        "finding": "Failure handling is only shown for invalid input. If `saveExpense` fails (REQ-019, 'an action fails'), the expense may already be in Ledger's in-memory list. The memory state and the disk then disagree. A threaded standard-library server also shares one Ledger between requests.",
+        "suggestion": "Save first and update memory only on success, or roll back. Return a plain-language error to the user. Guard Ledger with a lock if the server is threaded.",
+        "source": "reviewer",
+        "status": "open"
+      }
+    ],
+    "reviewed": "design",
+    "review_summary": "The design is small and consistent: the tools found no mismatched names and all requirements are covered. The main gaps are that the validation and error contract is vague, the settle-up logic has no home, and the cent-split rule has no stated ordering source."
+  },
+  "text": "# Design review\n\nApplied F1, F2, F3 and F4 to the design. 2 findings are still open.\n\nThe reviewer's summary before applying: The design is small and consistent: the tools found no mismatched names and all requirements are covered. The main gaps are that the validation and error contract is vague, the settle-up logic has no home, and the cent-split rule has no stated ordering source.\n\n## F1 [medium] Record expense (applied)\n\nValidation is ambiguous. The sequence passes `amountCents` to Ledger, so parsing text like '10.005' or 'abc' into cents must happen in WebServer. Only Ledger is shown returning errors. Ledger also returns a single `error (field, message)`, but REQ-005 and REQ-019 need every missing or invalid field reported at once.\n\nSuggestion: State where text-to-cents parsing and amount rules live (for example a small `Money` parse function used by WebServer, with Ledger enforcing > 0). Have Ledger return a list of (field, message) errors.\n\n## F2 [medium] Class diagram (applied)\n\n`suggestPayments()` and `balances()` sit on Ledger, and the settle-up algorithm (exact partition search plus greedy matching) is its own piece of logic. Ledger already handles validation, state, persistence and queries. The return types, such as a suggested payment, are not modelled.\n\nSuggestion: Extract a `SettlementPlanner` (or `Settlement`) class with `plan(balances)`, returning `Payment(from, to, amountCents)` items. Ledger delegates to it. This can then be tested on its own against the REQ-012 examples.\n\n## F3 [medium] Class diagram (applied)\n\nREQ-007 gives leftover cents to participants in the order members were added. `Expense.shares()` is the only place that applies the rule, but Member has no order attribute and Expense has no stated way to know the order. Participants are associations only.\n\nSuggestion: Add an ordering key to Member (for example a monotonically increasing `id` or `position`). Note that `shares()` sorts participants by it. Say what `shares()` returns, for example a map of memberId to cents.\n\n## F4 [medium] Record expense (applied)\n\nThe sequence calls `Expense.shares()` on an Expense that is never created, and saving does not need the shares unless they are persisted. It is unclear whether shares are stored or recomputed when balances are calculated. Balances are what actually use them.\n\nSuggestion: Add the step where Ledger creates the Expense. Say whether shares are derived on demand (the simpler choice, with only integer cents stored) and have `balances()` call `shares()`. Otherwise show them being saved.\n\n## F5 [low] Class diagram\n\nStartup and persistence responsibilities are unclear. Nothing shows who calls `Store.loadAll()` to restore the Ledger (REQ-017), or how WebServer is bound to 127.0.0.1 (REQ-002). `delete(kind, id)` takes a stringly-typed kind. Ledger depends directly on a concrete Store, which makes it hard to test without a disk.\n\nSuggestion: Add a `Ledger.load()` or a constructor that takes the Store. Give `start()` a host/port parameter that defaults to 127.0.0.1. Replace `delete(kind, id)` with `deleteExpense` and `deleteRepayment`, or an enum. Let tests inject an in-memory Store.\n\n## F6 [low] Record expense\n\nFailure handling is only shown for invalid input. If `saveExpense` fails (REQ-019, 'an action fails'), the expense may already be in Ledger's in-memory list. The memory state and the disk then disagree. A threaded standard-library server also shares one Ledger between requests.\n\nSuggestion: Save first and update memory only on success, or roll back. Return a plain-language error to the user. Guard Ledger with a lock if the server is threaded.\n",
+  "path": "refinement/review.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:reviewer",
+  "retired": false,
+  "created_at": "2026-11-26T17:12:19.542010Z"
+}

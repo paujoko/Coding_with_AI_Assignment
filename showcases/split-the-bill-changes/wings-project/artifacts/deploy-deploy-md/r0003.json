@@ -1,0 +1,19 @@
+{
+  "id": "deploy-deploy-md",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "DEPLOY.md",
+  "revision": 3,
+  "content": {
+    "path": "DEPLOY.md",
+    "purpose": "How to build, run and where the data lives",
+    "language": "text"
+  },
+  "text": "# Deploying Fairshare\n\nFairshare is a small web app for one friend group. It needs only Python 3.12 or newer, with no extra packages.\n\n## Run without Docker\n\n1. macOS / Linux: `./run.sh` (run `chmod +x run.sh` once if needed).\n   Windows PowerShell: `./run.ps1`\n2. Open the address the program prints (`Running at http://127.0.0.1:...`). Usually this is http://127.0.0.1:8000/.\n3. Stop with Ctrl+C.\n\n## Run with Docker\n\n1. Build: `docker build -t fairshare .`\n2. Run: `docker run --rm --network host -v fairshare-data:/data fairshare`\n3. Open the address the program prints and stop with Ctrl+C.\n\nThe server listens on 127.0.0.1 only, so a published port (`-p`) cannot reach it. Use `--network host`, which works on Linux. On macOS and Windows, use the start scripts instead.\n\n## Port\n\nThe default port is 8000. The server never shares a port. If 8000 is taken, it moves to the next free one of ten (8000 to 8009) and prints the address to open. If all ten are taken, it stops with the message `Ports 8000 to 8009 are in use`.\n\nA port given with `--port` is used exactly: if it is taken, the program stops with a message `Port N is in use` and does not move to another. With the start scripts, set the `PORT` environment variable for the same effect (for example `PORT=9000 ./run.sh`). Without `PORT` the scripts leave the choice to the program.\n\n## Where the data lives\n\n- Start scripts: `fairshare_data.json` in the project folder. Set `FAIRSHARE_DATA` to use another file.\n- Docker: `/data/fairshare_data.json` inside the `fairshare-data` volume, so the data survives container restarts.\n\nTo back up, copy the JSON file.\n\n## Quick check\n\n`python -m fairshare --check` starts the server on a free port, requests the main page and exits.\n",
+  "path": "app/DEPLOY.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-28T10:09:33.128006Z"
+}

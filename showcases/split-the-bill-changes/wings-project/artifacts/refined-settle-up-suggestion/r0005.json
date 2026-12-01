@@ -1,0 +1,21 @@
+{
+  "id": "refined-settle-up-suggestion",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Settle-up suggestion",
+  "revision": 5,
+  "content": {
+    "kind": "activity",
+    "rationale": "Unchanged: the settle-up logic is not affected by the currency symbol.",
+    "level": "simple"
+  },
+  "text": "@startuml\nstart\n:BalanceCalculator computes net balance of every member (sum of Expense.shares() and repayments);\n:SettlementPlanner.plan(balances) keeps members with non-zero balance;\nif (Any non-zero balance?) then (no)\n  :Show \"nothing is owed\";\n  stop\nelse (yes)\n  if (10 members or fewer?) then (yes)\n    :Split into the most groups whose balances sum to zero (exact search);\n  else (no)\n    :Treat all non-zero members as one group;\n  endif\n  :In each group repeatedly match the largest debtor with the largest creditor;\n  :Each payment settles at least one member;\n  :Return Payment(from, to, amountCents) items;\n  :Show suggested payments (payer, receiver, amount);\nendif\nstop\n@enduml\n",
+  "path": "refinement/settle-up-suggestion.puml",
+  "defines": [],
+  "covers": [
+    "REQ-012"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-28T10:17:18.907962Z"
+}

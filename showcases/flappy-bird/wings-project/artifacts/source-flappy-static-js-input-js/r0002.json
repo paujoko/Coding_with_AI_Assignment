@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-static-js-input-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/input.js",
+  "revision": 2,
+  "content": {
+    "path": "flappy/static/js/input.js",
+    "purpose": "InputController: keys, half-clicks and mode keys routed to the right player; restart and mode select handlers.",
+    "language": "text"
+  },
+  "text": "/**\n * InputController: turns keyboard and pointer events into per-player flap,\n * restart and mode-select calls.\n * Design element: class InputController (package \"Playfield\").\n * Trace: REQ-003, REQ-008, REQ-012, REQ-013\n */\n\nimport { GameMode } from \"./game.js\";\n\nconst P1_KEYS = new Set([\"Space\", \"ArrowUp\", \"Up\"]);\nconst P2_KEYS = new Set([\"KeyW\"]);\nconst SOLO_KEYS = new Set([\"Digit1\", \"Numpad1\"]);\nconst VERSUS_KEYS = new Set([\"Digit2\", \"Numpad2\"]);\n\nexport class InputController {\n  constructor() {\n    this.target = null;\n    this.mode = GameMode.SINGLE;\n    this.flapHandler = null;\n    this.restartHandler = null;\n    this.modeSelectHandler = null;\n  }\n\n  attach(target) {\n    this.target = target;\n    window.addEventListener(\"keydown\", (event) => this._onKeyDown(event));\n    target.addEventListener(\"pointerdown\", (event) => {\n      event.preventDefault();\n      this._onPointerDown(event);\n    });\n    target.addEventListener(\"contextmenu\", (event) => event.preventDefault());\n  }\n\n  onFlap(handler) {\n    this.flapHandler = handler;\n  }\n\n  onRestart(handler) {\n    this.restartHandler = handler;\n  }\n\n  onModeSelect(handler) {\n    this.modeSelectHandler = handler;\n  }\n\n  resolveFlapPlayer(event, mode) {\n    if (event.type === \"pointerdown\") {\n      if (mode !== GameMode.VERSUS) {\n        return 0; // solo: a click anywhere flaps\n      }\n      return event.ratio < 0.5 ? 0 : 1;\n    }\n    const code = event.code || event.key || \"\";\n    if (P1_KEYS.has(code) || code === \" \") {\n      return 0;\n    }\n    if (P2_KEYS.has(code)) {\n      return mode === GameMode.VERSUS ? 1 : -1;\n    }\n    return -1;\n  }\n\n  _onKeyDown(event) {\n    if (event.repeat) {\n      return; // one flap per key press\n    }\n    const code = event.code || \"\";\n    if (SOLO_KEYS.has(code) || event.key === \"1\") {\n      event.preventDefault();\n      this._selectMode(GameMode.SINGLE);\n      return;\n    }\n    if (VERSUS_KEYS.has(code) || event.key === \"2\") {\n      event.preventDefault();\n      this._selectMode(GameMode.VERSUS);\n      return;\n    }\n    if (code === \"Enter\") {\n      event.preventDefault();\n      if (this.restartHandler) {\n        this.restartHandler();\n      }\n      return;\n    }\n    const player = this.resolveFlapPlayer(\n      { type: \"keydown\", code, key: event.key },\n      this.mode,\n    );\n    if (player < 0) {\n      return;\n    }\n    event.preventDefault();\n    if (this.flapHandler) {\n      this.flapHandler(player);\n    }\n  }\n\n  _onPointerDown(event) {\n    const rect = this.target.getBoundingClientRect();\n    const ratio = rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0;\n    const player = this.resolveFlapPlayer({ type: \"pointerdown\", ratio }, this.mode);\n    if (player >= 0 && this.flapHandler) {\n      this.flapHandler(player);\n    }\n  }\n\n  _selectMode(mode) {\n    this.mode = mode;\n    if (this.modeSelectHandler) {\n      this.modeSelectHandler(mode);\n    }\n  }\n}\n",
+  "path": "app/flappy/static/js/input.js",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-008",
+    "REQ-012",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883514Z"
+}

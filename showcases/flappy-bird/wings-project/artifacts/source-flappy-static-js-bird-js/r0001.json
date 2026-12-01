@@ -1,0 +1,23 @@
+{
+  "id": "source-flappy-static-js-bird-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/bird.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/bird.js",
+    "purpose": "Bird class: gravity-driven vertical motion, flap impulse and bounding rectangle.",
+    "language": "text"
+  },
+  "text": "/**\n * Bird: gravity-driven vertical motion and flap impulse.\n * Design element: class Bird (package \"Playfield\", browser JavaScript).\n * Trace: REQ-002, REQ-003, REQ-005\n */\n\nimport {\n  BIRD_RADIUS,\n  BIRD_X,\n  FLAP_SPEED,\n  GRAVITY,\n  MAX_FALL_SPEED,\n  PLAYFIELD_HEIGHT,\n} from \"./constants.js\";\n\nexport class Bird {\n  constructor() {\n    this.y = PLAYFIELD_HEIGHT * 0.45;\n    this.velocity = 0;\n    this.radius = BIRD_RADIUS;\n  }\n\n  flap() {\n    this.velocity = -FLAP_SPEED;\n  }\n\n  update(dt) {\n    this.velocity = Math.min(this.velocity + GRAVITY * dt, MAX_FALL_SPEED);\n    this.y += this.velocity * dt;\n  }\n\n  bounds() {\n    return {\n      x: BIRD_X - this.radius,\n      y: this.y - this.radius,\n      w: this.radius * 2,\n      h: this.radius * 2,\n    };\n  }\n}\n",
+  "path": "app/flappy/static/js/bird.js",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-005"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254799Z"
+}

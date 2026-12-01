@@ -1,0 +1,21 @@
+{
+  "id": "source-flappy-collision-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/collision.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/collision.py",
+    "purpose": "CollisionDetector and CollisionOutcome: decides whether a bird touches a pipe, the ground or the ceiling.",
+    "language": "python"
+  },
+  "text": "\"\"\"CollisionDetector and CollisionOutcome: what ends one bird's run.\n\nDesign elements: class CollisionDetector, enum CollisionOutcome (package \"Playfield\"),\nmirrored by static/js/collision.js.\nTrace: REQ-005\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom enum import Enum\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:  # pragma: no cover - typing only\n    from .bird import Bird\n    from .pipes import PipePair\n\n\nclass CollisionOutcome(Enum):\n    \"\"\"Result of one collision query.\"\"\"\n\n    NONE = \"NONE\"\n    PIPE = \"PIPE\"\n    GROUND = \"GROUND\"\n    CEILING = \"CEILING\"\n\n\nclass CollisionDetector:\n    \"\"\"Decides whether a bird touches a pipe, the ground or the ceiling.\"\"\"\n\n    def detect(\n        self,\n        bird: \"Bird\",\n        pipes: list[\"PipePair\"],\n        playfieldHeight: float,\n    ) -> CollisionOutcome:\n        box = bird.bounds()\n        if box[\"y\"] <= 0:\n            return CollisionOutcome.CEILING\n        if box[\"y\"] + box[\"h\"] >= playfieldHeight:\n            return CollisionOutcome.GROUND\n        for pipe in pipes:\n            for rect in pipe.bounds():\n                if _overlaps(box, rect):\n                    return CollisionOutcome.PIPE\n        return CollisionOutcome.NONE\n\n\ndef _overlaps(a: dict[str, float], b: dict[str, float]) -> bool:\n    return (\n        a[\"x\"] < b[\"x\"] + b[\"w\"]\n        and a[\"x\"] + a[\"w\"] > b[\"x\"]\n        and a[\"y\"] < b[\"y\"] + b[\"h\"]\n        and a[\"y\"] + a[\"h\"] > b[\"y\"]\n    )\n",
+  "path": "app/flappy/collision.py",
+  "defines": [],
+  "covers": [
+    "REQ-005"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883322Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "diagram-record-expense",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Record expense",
+  "revision": 3,
+  "content": {
+    "kind": "sequence",
+    "rationale": "After saving an expense the server also asks for totalSpent(), so the total at the top of the page updates at once. Only the main flow is drawn, as the simple level asks, so the delete flow gets no separate diagram.",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Ledger\nparticipant Expense\nparticipant Store\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\nalt input invalid\n  Ledger --> WebServer : error (field, message)\n  WebServer --> User : 400 message, form keeps typed values\nelse input valid\n  Ledger -> Expense : shares()\n  Ledger -> Store : saveExpense(expense)\n  Ledger --> WebServer : expense\n  WebServer -> Ledger : balances()\n  Ledger --> WebServer : balance per member\n  WebServer -> Ledger : totalSpent()\n  Ledger --> WebServer : total in cents\n  WebServer --> User : expense list, balances and total at top of page\nend\n@enduml\n",
+  "path": "design/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-019",
+    "REQ-020"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-28T10:04:38.134800Z"
+}

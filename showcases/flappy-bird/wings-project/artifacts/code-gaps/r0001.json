@@ -1,0 +1,22 @@
+{
+  "id": "code-gaps",
+  "kind": "known_gaps",
+  "phase": "codegen",
+  "title": "Requirements the code does not meet",
+  "revision": 1,
+  "content": {
+    "gaps": [
+      {
+        "requirement": "REQ-010",
+        "reason": "The design's Playfield classes (Game, Bird, PipeSpawner, PipePair, CollisionDetector, ScoreBoard, Renderer, InputController) are implemented in JavaScript under flappy/static/js/ exactly as the design's browser package states, so a Python-only design comparison lists them as missing from the Python sources."
+      }
+    ]
+  },
+  "text": "# Requirements the code does not meet\n\n- REQ-010: The design's Playfield classes (Game, Bird, PipeSpawner, PipePair, CollisionDetector, ScoreBoard, Renderer, InputController) are implemented in JavaScript under flappy/static/js/ exactly as the design's browser package states, so a Python-only design comparison lists them as missing from the Python sources.",
+  "path": "reports/code-gaps.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.258540Z"
+}

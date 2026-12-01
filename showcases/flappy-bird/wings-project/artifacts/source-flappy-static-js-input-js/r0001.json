@@ -1,0 +1,23 @@
+{
+  "id": "source-flappy-static-js-input-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/input.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/input.js",
+    "purpose": "InputController class: keyboard (Space, Up, Enter) and pointer flap/restart events.",
+    "language": "text"
+  },
+  "text": "/**\n * InputController: turns keyboard and pointer events into flap and restart calls.\n * Design element: class InputController (package \"Playfield\").\n * Trace: REQ-003, REQ-008, REQ-012\n */\n\nexport class InputController {\n  constructor() {\n    this.target = null;\n    this.flapHandler = null;\n    this.restartHandler = null;\n  }\n\n  attach(target) {\n    this.target = target;\n    window.addEventListener(\"keydown\", (event) => this._onKeyDown(event));\n    target.addEventListener(\"pointerdown\", (event) => {\n      event.preventDefault();\n      this._flap();\n    });\n    target.addEventListener(\"contextmenu\", (event) => event.preventDefault());\n  }\n\n  onFlap(handler) {\n    this.flapHandler = handler;\n  }\n\n  onRestart(handler) {\n    this.restartHandler = handler;\n  }\n\n  _flap() {\n    if (this.flapHandler) {\n      this.flapHandler();\n    }\n  }\n\n  _onKeyDown(event) {\n    if (event.key === \"Enter\") {\n      event.preventDefault();\n      if (this.restartHandler) {\n        this.restartHandler();\n      }\n      return;\n    }\n    const isFlapKey =\n      event.code === \"Space\" || event.key === \" \" || event.key === \"ArrowUp\" || event.key === \"Up\";\n    if (!isFlapKey) {\n      return;\n    }\n    event.preventDefault();\n    if (event.repeat) {\n      return; // one flap per key press\n    }\n    this._flap();\n  }\n}\n",
+  "path": "app/flappy/static/js/input.js",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-008",
+    "REQ-012"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254841Z"
+}

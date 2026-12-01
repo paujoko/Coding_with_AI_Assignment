@@ -1,0 +1,19 @@
+{
+  "id": "deploy-dockerfile",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "Dockerfile",
+  "revision": 4,
+  "content": {
+    "path": "Dockerfile",
+    "purpose": "Container image for the web app, data in a volume",
+    "language": "text"
+  },
+  "text": "FROM python:3.12-slim\n\nENV PYTHONUNBUFFERED=1 \\\n    PYTHONDONTWRITEBYTECODE=1\n\nWORKDIR /app\n\n# Only the program (code and static web files); no other dependencies are needed.\nCOPY fairshare ./fairshare\n\n# The data file is kept outside the image, in a volume.\nVOLUME /data\n\n# The server listens on 127.0.0.1 only. Without --port it tries port 8000, then the\n# next nine, and prints the address it uses. It stops if all ten are taken.\nCMD [\"python\", \"-m\", \"fairshare\", \"--data\", \"/data/fairshare_data.json\"]\n",
+  "path": "app/Dockerfile",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-28T10:16:22.951884Z"
+}

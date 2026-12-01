@@ -1,0 +1,25 @@
+{
+  "id": "deployment-check",
+  "kind": "deployment_check",
+  "phase": "deployment",
+  "title": "Deployment check",
+  "revision": 1,
+  "content": {
+    "command": "python -m flappy --check",
+    "input": "",
+    "start_command": "python -m flappy",
+    "passed": true,
+    "problems": [],
+    "ran": true,
+    "exit_code": 0,
+    "output": "127.0.0.1 - - [23/Nov/2026 13:03:49] \"GET / HTTP/1.1\" 200 -\r\nGET http://127.0.0.1:52958/ -> 200 (462 bytes)\r\n",
+    "seconds": 0.56
+  },
+  "text": "# Deployment check\n\n- Smoke run `python -m flappy --check`: started and exited cleanly.\n- Static checks: Dockerfile and scripts copy and start only what exists.\n- Docker itself was not run; build the image with the commands in DEPLOY.md.",
+  "path": "reports/deployment-check.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:49.531221Z"
+}

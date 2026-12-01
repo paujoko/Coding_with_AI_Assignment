@@ -1,0 +1,23 @@
+{
+  "id": "source-fairshare-main-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/__main__.py",
+  "revision": 5,
+  "content": {
+    "path": "fairshare/__main__.py",
+    "purpose": "Entry point for python -m fairshare",
+    "language": "python"
+  },
+  "text": "\"\"\"Entry point: python -m fairshare.\n\nTrace: REQ-001, REQ-002, REQ-017\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nfrom pathlib import Path\n\nfrom .ledger import Ledger\nfrom .server import WebServer\nfrom .store import Store\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(prog=\"fairshare\", description=\"Shared expenses for a friend group\")\n    parser.add_argument(\"--port\", default=None, help=\"use exactly this port on 127.0.0.1 (default: try 8000 to 8009)\")\n    parser.add_argument(\"--data\", default=str(Path.cwd() / \"fairshare_data.json\"), help=\"data file\")\n    parser.add_argument(\"--check\", action=\"store_true\", help=\"start on a free port, request the main page, exit\")\n    args = parser.parse_args()\n    ledger = Ledger(Store(args.data))\n    WebServer(ledger, args.check).start(args.port)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "path": "app/fairshare/__main__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-017"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-28T10:14:06.080766Z"
+}

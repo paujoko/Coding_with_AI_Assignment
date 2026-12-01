@@ -1,0 +1,21 @@
+{
+  "id": "source-flappy-static-js-collision-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/collision.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/collision.js",
+    "purpose": "CollisionDetector class and CollisionOutcome enum: pipe, ground and ceiling detection.",
+    "language": "text"
+  },
+  "text": "/**\n * CollisionDetector and CollisionOutcome: decides whether a frame ends the game.\n * Design elements: class CollisionDetector, enum CollisionOutcome (package \"Playfield\").\n * Trace: REQ-005\n */\n\nexport const CollisionOutcome = Object.freeze({\n  NONE: \"NONE\",\n  PIPE: \"PIPE\",\n  GROUND: \"GROUND\",\n  CEILING: \"CEILING\",\n});\n\nexport class CollisionDetector {\n  detect(bird, pipes, playfieldHeight) {\n    const box = bird.bounds();\n    if (box.y <= 0) {\n      return CollisionOutcome.CEILING;\n    }\n    if (box.y + box.h >= playfieldHeight) {\n      return CollisionOutcome.GROUND;\n    }\n    for (const pipe of pipes) {\n      for (const rect of pipe.bounds()) {\n        if (_overlaps(box, rect)) {\n          return CollisionOutcome.PIPE;\n        }\n      }\n    }\n    return CollisionOutcome.NONE;\n  }\n}\n\nfunction _overlaps(a, b) {\n  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;\n}\n",
+  "path": "app/flappy/static/js/collision.js",
+  "defines": [],
+  "covers": [
+    "REQ-005"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254816Z"
+}

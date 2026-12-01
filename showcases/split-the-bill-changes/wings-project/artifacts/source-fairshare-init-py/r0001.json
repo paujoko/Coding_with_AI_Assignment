@@ -1,0 +1,21 @@
+{
+  "id": "source-fairshare-init-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/__init__.py",
+  "revision": 1,
+  "content": {
+    "path": "fairshare/__init__.py",
+    "purpose": "Package marker for the product package",
+    "language": "python"
+  },
+  "text": "\"\"\"Fairshare: shared expense tracker for one friend group.\n\nImplements the package of the approved design.\nTrace: REQ-001\n\"\"\"\n",
+  "path": "app/fairshare/__init__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-26T17:16:15.900272Z"
+}

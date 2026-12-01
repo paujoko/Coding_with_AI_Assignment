@@ -1,0 +1,19 @@
+{
+  "id": "deploy-dockerignore",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": ".dockerignore",
+  "revision": 5,
+  "content": {
+    "path": ".dockerignore",
+    "purpose": "Keep caches, data and git history out of the image",
+    "language": "text"
+  },
+  "text": "__pycache__/\n*.pyc\nfairshare_data.json\nfairshare_data.json.tmp\n.git/\n",
+  "path": "app/.dockerignore",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-28T10:33:08.401679Z"
+}

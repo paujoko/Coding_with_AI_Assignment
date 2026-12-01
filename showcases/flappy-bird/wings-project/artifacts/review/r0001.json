@@ -1,0 +1,83 @@
+{
+  "id": "review",
+  "kind": "review",
+  "phase": "refinement",
+  "title": "Design review",
+  "revision": 1,
+  "content": {
+    "summary": "The design is coherent and well separated across views — tool checks found no syntax, consistency or coverage gaps. The main gaps are client-side: nothing in the class model owns the requestAnimationFrame loop and bootstrap wiring, and input/state handling (Space as flap, start and restart) plus the scoring predicate are under-specified.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "high",
+        "diagram": "all",
+        "finding": "The frame loop is drawn in the sequence diagram but no class owns it: nobody calls Game.step(dt), no code computes dt via requestAnimationFrame, and no bootstrap wires InputController.attach, the canvas and Renderer.resize. So READY cannot even be rendered before the first flap.",
+        "suggestion": "Add a GameLoop (or Bootstrap/GameApp) class with start()/tick(timestamp) that computes clamped dt, calls Game.step and Renderer.draw per frame, and add a short startup sequence showing page load → InputController.attach → GameLoop.start → READY render.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F2",
+        "severity": "high",
+        "diagram": "Frame loop and restart",
+        "finding": "Input routing is ambiguous: one Space key must flap in PLAYING, start in READY and restart in OVER, yet InputController calls handleFlap/handleRestart without knowing the state, and key auto-repeat is not addressed, so REQ-003 ('exactly once per press') and REQ-012 can break.",
+        "suggestion": "Replace the two callbacks with a single Game.handleInput(event) that switches on GameState, have InputController ignore repeated keydowns (event.repeat) and record which key started the game, and state this explicitly in the sequence.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F3",
+        "severity": "medium",
+        "diagram": "Game lifecycle",
+        "finding": "The state diagram says Over --ready--> Ready on restart, while the restart section of the sequence resets and draws straight as PLAYING; the two views disagree about what restart does (REQ-008).",
+        "suggestion": "Pick one: either restart goes to READY and needs another flap to play, or Over --> Playing directly; then update the other diagram and the note so both match.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F4",
+        "severity": "medium",
+        "diagram": "Frame loop and restart",
+        "finding": "The scoring step is not decidable from the classes: Game must detect that a pipe pair was 'just cleared', but PipePair exposes no x position or passed-check, only markScored(), and the sequence does not say which pipe pair is targeted.",
+        "suggestion": "Give PipePair a readable x/hasPassed(birdX) or let PipeSpawner.collectPassed(birdX) return newly passed pairs, and show the idempotent markScored() in the returned result — this also makes REQ-006 unit-testable without a frame loop.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F5",
+        "severity": "medium",
+        "diagram": "Runtime parts",
+        "finding": "There is no sequence for the server side of REQ-001: startup/port parsing, printing the URL, and one GET with 404 and path-traversal rejection are only asserted by a component picture. The arrow 'Server --> Entry : prints local URL' also contradicts the class design, where GameServer.url() returns a string for __main__ to print.",
+        "suggestion": "Add a sequence 'Startup and first request' (__main__ → AppConfig.parse → GameServer.start/serveForever → print url, then Browser GET / → Handler → AssetCatalog.resolve → 200 or 404) and move the printing responsibility to __main__ in the component view.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F6",
+        "severity": "medium",
+        "diagram": "Frame loop and restart",
+        "finding": "REQ-009 is only on paper: drawControls() and drawStartHint() exist but no sequence ever calls them, and Renderer.draw takes a state parameter that duplicates the decision of which overlay to show.",
+        "suggestion": "Show the controls and start hint in the READY step (and the restart hint in drawGameOver), or fold overlays into one Renderer.draw(scene) driven by GameState so there is a single place that decides.",
+        "source": "reviewer",
+        "status": "open"
+      },
+      {
+        "id": "F7",
+        "severity": "low",
+        "diagram": "Domain classes",
+        "finding": "Bird has y, velocity and radius but no x, while pipe passing and horizontal collision depend on the bird's position; CollisionDetector.detect also receives no bird x. Types Rect, List, Canvas and Callable are undeclared.",
+        "suggestion": "Add bird x (or a documented fixed BIRD_X constant used by the pass check) and declare the small value types (Rect/Point, PipeList, Canvas) so the signatures are unambiguous.",
+        "source": "reviewer",
+        "status": "open"
+      }
+    ],
+    "reviewed": "design"
+  },
+  "text": "# Design review\n\nThe design is coherent and well separated across views — tool checks found no syntax, consistency or coverage gaps. The main gaps are client-side: nothing in the class model owns the requestAnimationFrame loop and bootstrap wiring, and input/state handling (Space as flap, start and restart) plus the scoring predicate are under-specified.\n\n## F1 [high] all\n\nThe frame loop is drawn in the sequence diagram but no class owns it: nobody calls Game.step(dt), no code computes dt via requestAnimationFrame, and no bootstrap wires InputController.attach, the canvas and Renderer.resize. So READY cannot even be rendered before the first flap.\n\nSuggestion: Add a GameLoop (or Bootstrap/GameApp) class with start()/tick(timestamp) that computes clamped dt, calls Game.step and Renderer.draw per frame, and add a short startup sequence showing page load → InputController.attach → GameLoop.start → READY render.\n\n## F2 [high] Frame loop and restart\n\nInput routing is ambiguous: one Space key must flap in PLAYING, start in READY and restart in OVER, yet InputController calls handleFlap/handleRestart without knowing the state, and key auto-repeat is not addressed, so REQ-003 ('exactly once per press') and REQ-012 can break.\n\nSuggestion: Replace the two callbacks with a single Game.handleInput(event) that switches on GameState, have InputController ignore repeated keydowns (event.repeat) and record which key started the game, and state this explicitly in the sequence.\n\n## F3 [medium] Game lifecycle\n\nThe state diagram says Over --ready--> Ready on restart, while the restart section of the sequence resets and draws straight as PLAYING; the two views disagree about what restart does (REQ-008).\n\nSuggestion: Pick one: either restart goes to READY and needs another flap to play, or Over --> Playing directly; then update the other diagram and the note so both match.\n\n## F4 [medium] Frame loop and restart\n\nThe scoring step is not decidable from the classes: Game must detect that a pipe pair was 'just cleared', but PipePair exposes no x position or passed-check, only markScored(), and the sequence does not say which pipe pair is targeted.\n\nSuggestion: Give PipePair a readable x/hasPassed(birdX) or let PipeSpawner.collectPassed(birdX) return newly passed pairs, and show the idempotent markScored() in the returned result — this also makes REQ-006 unit-testable without a frame loop.\n\n## F5 [medium] Runtime parts\n\nThere is no sequence for the server side of REQ-001: startup/port parsing, printing the URL, and one GET with 404 and path-traversal rejection are only asserted by a component picture. The arrow 'Server --> Entry : prints local URL' also contradicts the class design, where GameServer.url() returns a string for __main__ to print.\n\nSuggestion: Add a sequence 'Startup and first request' (__main__ → AppConfig.parse → GameServer.start/serveForever → print url, then Browser GET / → Handler → AssetCatalog.resolve → 200 or 404) and move the printing responsibility to __main__ in the component view.\n\n## F6 [medium] Frame loop and restart\n\nREQ-009 is only on paper: drawControls() and drawStartHint() exist but no sequence ever calls them, and Renderer.draw takes a state parameter that duplicates the decision of which overlay to show.\n\nSuggestion: Show the controls and start hint in the READY step (and the restart hint in drawGameOver), or fold overlays into one Renderer.draw(scene) driven by GameState so there is a single place that decides.\n\n## F7 [low] Domain classes\n\nBird has y, velocity and radius but no x, while pipe passing and horizontal collision depend on the bird's position; CollisionDetector.detect also receives no bird x. Types Rect, List, Canvas and Callable are undeclared.\n\nSuggestion: Add bird x (or a documented fixed BIRD_X constant used by the pass check) and declare the small value types (Rect/Point, PipeList, Canvas) so the signatures are unambiguous.\n",
+  "path": "refinement/review.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:reviewer",
+  "retired": false,
+  "created_at": "2026-11-23T11:52:57.397469Z"
+}

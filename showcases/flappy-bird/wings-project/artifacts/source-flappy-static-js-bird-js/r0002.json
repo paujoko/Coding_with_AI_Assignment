@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-static-js-bird-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/bird.js",
+  "revision": 2,
+  "content": {
+    "path": "flappy/static/js/bird.js",
+    "purpose": "Bird: gravity-driven motion, flap impulse and per-player life state (frozen and dimmed once down).",
+    "language": "text"
+  },
+  "text": "/**\n * Bird: gravity-driven vertical motion, flap impulse and per-player life state.\n * Design element: class Bird (package \"Playfield\").\n * Trace: REQ-002, REQ-003, REQ-005, REQ-013\n */\n\nimport {\n  BIRD_RADIUS,\n  BIRD_X,\n  FLAP_SPEED,\n  GRAVITY,\n  MAX_FALL_SPEED,\n  PLAYFIELD_HEIGHT,\n} from \"./constants.js\";\n\nexport class Bird {\n  constructor(playerIndex = 0) {\n    this.playerIndex = playerIndex;\n    this.y = PLAYFIELD_HEIGHT * 0.45;\n    this.velocity = 0;\n    this.radius = BIRD_RADIUS;\n    this.alive = true;\n  }\n\n  flap() {\n    if (!this.alive) {\n      return;\n    }\n    this.velocity = -FLAP_SPEED;\n  }\n\n  update(dt) {\n    if (!this.alive) {\n      return;\n    }\n    this.velocity = Math.min(this.velocity + GRAVITY * dt, MAX_FALL_SPEED);\n    this.y += this.velocity * dt;\n  }\n\n  bounds() {\n    return {\n      x: BIRD_X - this.radius,\n      y: this.y - this.radius,\n      w: this.radius * 2,\n      h: this.radius * 2,\n    };\n  }\n\n  die() {\n    this.alive = false;\n    this.velocity = 0;\n  }\n\n  isAlive() {\n    return this.alive;\n  }\n}\n",
+  "path": "app/flappy/static/js/bird.js",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883452Z"
+}

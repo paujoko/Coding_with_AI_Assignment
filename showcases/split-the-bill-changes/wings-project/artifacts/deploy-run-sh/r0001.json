@@ -1,0 +1,19 @@
+{
+  "id": "deploy-run-sh",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "run.sh",
+  "revision": 1,
+  "content": {
+    "path": "run.sh",
+    "purpose": "Start Fairshare on macOS and Linux",
+    "language": "text"
+  },
+  "text": "#!/usr/bin/env sh\n# Start Fairshare. Optional: PORT (default 8765), FAIRSHARE_DATA (data file path).\nset -e\ncd \"$(dirname \"$0\")\"\n\nif command -v python3 >/dev/null 2>&1; then\n  PY=python3\nelif command -v python >/dev/null 2>&1; then\n  PY=python\nelse\n  echo \"Python 3.12 or newer is required but was not found.\" >&2\n  exit 1\nfi\n\nexec \"$PY\" -m fairshare --port \"${PORT:-8765}\" --data \"${FAIRSHARE_DATA:-$(pwd)/fairshare_data.json}\" \"$@\"\n",
+  "path": "app/run.sh",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-27T08:15:40.469156Z"
+}

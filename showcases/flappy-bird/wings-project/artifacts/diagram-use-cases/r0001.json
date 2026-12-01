@@ -1,0 +1,31 @@
+{
+  "id": "diagram-use-cases",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Use cases",
+  "revision": 1,
+  "content": {
+    "kind": "use_case",
+    "rationale": "One human actor, the Player, because the game is single-player and local; the server is not an actor since the player starts it themselves. Goals are verb phrases and keep 'see score' separate from 'see final score' so REQ-006 and REQ-007 stay distinguishable, and 'play with keyboard only' is a use case rather than a job title so REQ-012 is visibly a goal. Rejected: modelling the browser or HTTP server as actors (they are internal parts, shown in the component diagram) and a separate 'play' use case (flap + dodge already compose it)."
+  },
+  "text": "@startuml\nleft to right direction\nskinparam packageStyle rectangle\n\nactor \"Player\" as Player\n\nrectangle \"Flappy Bird (local game)\" {\n  usecase \"Start game server\\n(python -m flappy)\" as UC1\n  usecase \"Open game page in browser\" as UC2\n  usecase \"Flap the bird\" as UC3\n  usecase \"Dodge scrolling pipes\" as UC4\n  usecase \"See current score\" as UC5\n  usecase \"End game on collision\" as UC6\n  usecase \"See final score\" as UC7\n  usecase \"Start playing with first flap\" as UC8\n  usecase \"Restart after game over\" as UC9\n  usecase \"Read on-screen controls\" as UC10\n  usecase \"Play with keyboard only\" as UC11\n}\n\nPlayer --> UC1\nPlayer --> UC2\nPlayer --> UC3\nPlayer --> UC4\nPlayer --> UC5\nPlayer --> UC7\nPlayer --> UC8\nPlayer --> UC9\nPlayer --> UC10\nPlayer --> UC11\n\nUC3 ..> UC4 : <<include>>\nUC4 ..> UC6 : <<extend>> : bird touches pipe, ground or ceiling\nUC6 ..> UC7 : <<include>>\nUC4 ..> UC5 : <<include>>\nUC8 ..> UC4 : <<include>>\nUC9 ..> UC8 : <<include>>\n\nnote right of UC11\n  Every player goal is reachable\n  with keys only: flap, first flap,\n  restart (Enter / Space).\nend note\n@enduml\n",
+  "path": "design/use-cases.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T11:51:36.542049Z"
+}

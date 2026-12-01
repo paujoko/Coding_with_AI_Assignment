@@ -1,0 +1,30 @@
+{
+  "id": "diagram-use-cases",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Use cases",
+  "revision": 2,
+  "content": {
+    "kind": "use_case",
+    "rationale": "Two actors appear because two people now play, but only one player goal is new - 'Play two birds in one playfield' - and both actors reach it, so the model stays small and shows that versus mode is the same page and the same server, not a second system. Player 1 is labelled as also the solo player because single-player behaviour must remain; the alternative, a separate 'Two players' actor, was rejected as it would hide that the same person plays solo. Collision is an extending use case that now ends one run (REQ-005) and only leads to the results use case when the last bird is down; keyboard-only is an include of mode choice, keeping REQ-012 traceable to the new mode button. Pipes, scoring and physics stay as included goals, unchanged for both modes."
+  },
+  "text": "@startuml\nleft to right direction\nskinparam packageStyle rectangle\n\nactor \"Player 1\\n(also the solo player)\" as P1\nactor \"Player 2\" as P2\n\nrectangle \"Flappy Bird (local game)\" {\n  usecase \"Start game server\\n(python -m flappy)\" as UC1\n  usecase \"Open game page in browser\" as UC2\n  usecase \"Choose game mode\\n(1 = solo, 2 = versus)\" as UC3\n  usecase \"Start playing with first flap\" as UC4\n  usecase \"Flap own bird\\n(space/up/left click, W/right click)\" as UC5\n  usecase \"Dodge scrolling pipes\" as UC6\n  usecase \"Play two birds in one playfield\" as UC13\n  usecase \"See current score\" as UC7\n  usecase \"End one player's run on collision\" as UC8\n  usecase \"See final scores and winner or tie\" as UC9\n  usecase \"Restart after game over\" as UC10\n  usecase \"Read on-screen controls\" as UC11\n  usecase \"Play with keyboard only\" as UC12\n}\n\nP1 --> UC1\nP1 --> UC2\nP1 --> UC3\nP1 --> UC4\nP1 --> UC5\nP1 --> UC7\nP1 --> UC9\nP1 --> UC10\nP1 --> UC11\nP1 --> UC12\nP2 --> UC2\nP2 --> UC5\nP2 --> UC7\nP2 --> UC9\nP2 --> UC10\nP2 --> UC11\nP2 --> UC12\nP1 --> UC13\nP2 --> UC13\n\nUC13 ..> UC6 : <<include>>\nUC5 ..> UC6 : <<include>>\nUC6 ..> UC7 : <<include>>\nUC6 ..> UC8 : <<extend>> : bird touches pipe, ground or ceiling\nUC8 ..> UC9 : <<include>> (when the last bird is down)\nUC4 ..> UC6 : <<include>>\nUC10 ..> UC4 : <<include>>\nUC12 ..> UC3 : <<include>>\n\nnote right of UC13\n  Both players are roles on the same page\n  from the same local server; each bird\n  scores and collides on its own.\nend note\n\nnote bottom of UC12\n  Every goal is reachable with keys only:\n  mode (1 / 2), flap (space / up / W),\n  restart (Enter / Space).\nend note\n@enduml\n",
+  "path": "design/use-cases.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-012",
+    "REQ-013"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:10:26.835264Z"
+}
