@@ -1,0 +1,275 @@
+{
+  "id": "requirements",
+  "kind": "requirements",
+  "phase": "requirements",
+  "title": "Requirements",
+  "revision": 1,
+  "content": {
+    "summary": "A local web app where one person records a single friend group's shared expenses, split equally among chosen people. It shows each person's balance, suggests the fewest payments to settle up, and records repayments.",
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "title": "Run as a local web app",
+        "description": "The app is started with `python -m <package>` and serves its pages (HTML, CSS, JavaScript) from a Python standard-library HTTP server. The user uses it in a browser on the same computer.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given Python 3.12 with no extra packages installed, when the user runs `python -m <package>`, then a server starts and prints the local address.",
+          "Given the server is running, when the user opens that address in a browser, then the app's main page loads."
+        ]
+      },
+      {
+        "id": "REQ-002",
+        "title": "Serve on the local machine only",
+        "description": "The server listens only on the loopback address so that it is not reachable from other computers.",
+        "type": "non_functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given the server is running, when its listening address is inspected, then it is bound to 127.0.0.1 (localhost) and not to all interfaces."
+        ]
+      },
+      {
+        "id": "REQ-003",
+        "title": "Add a group member",
+        "description": "The user can add a friend to the group by entering a name. Members have no accounts or login; they are just names.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given the members page, when the user enters the name 'Ana' and submits, then 'Ana' appears in the member list.",
+          "Given the member 'Ana' exists, when the user adds 'ana' (same name ignoring case and surrounding spaces) or an empty name, then the app rejects it with a clear message and the list is unchanged."
+        ]
+      },
+      {
+        "id": "REQ-004",
+        "title": "Remove an unused member",
+        "description": "The user can remove a member only if that member is not involved in any expense or repayment.",
+        "type": "functional",
+        "priority": "could",
+        "acceptance_criteria": [
+          "Given a member who appears in no expense or repayment, when the user removes them, then they disappear from the member list.",
+          "Given a member who is the payer or a participant of an expense, or part of a repayment, when the user tries to remove them, then the app refuses and explains why."
+        ]
+      },
+      {
+        "id": "REQ-005",
+        "title": "Record an expense",
+        "description": "The user can record an expense with a description, a total amount, the member who paid, a date, and the members it is shared among (at least one). The payer may or may not be among those sharing it.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given members Ana, Ben and Cy, when the user records 'Dinner', 30.00, paid by Ana, shared among Ana, Ben and Cy, dated today, then the expense appears in the expense list with those details.",
+          "Given the expense form, when the user selects no participants, leaves the description empty, or selects no payer, then the app rejects the expense and shows what is missing."
+        ]
+      },
+      {
+        "id": "REQ-006",
+        "title": "Validate expense and repayment amounts",
+        "description": "Amounts must be greater than zero and have at most two decimal places. They are handled internally as whole cents to avoid floating-point errors.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given the expense form, when the user enters 0, a negative number, text, or a number like 10.005, then the app rejects it with a clear message and nothing is saved.",
+          "Given the user enters 0.10 and then 0.20 as two expenses paid by the same person, when the totals are computed, then they add up to exactly 0.30."
+        ]
+      },
+      {
+        "id": "REQ-007",
+        "title": "Split an expense equally",
+        "description": "Each expense is divided equally among its chosen participants. When the amount does not divide evenly into cents, the leftover cents are given one each to participants in the order the members were added, so the shares always add up exactly to the total.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given a 30.00 expense shared among 3 members, when it is saved, then each share is 10.00.",
+          "Given a 10.00 expense shared among 3 members, when it is saved, then the shares are 3.34, 3.33 and 3.33 (extra cent to the earliest-added member) and sum to 10.00."
+        ]
+      },
+      {
+        "id": "REQ-008",
+        "title": "List expenses",
+        "description": "The user can see all recorded expenses, newest date first, showing description, amount, payer, date and participants.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given three saved expenses with different dates, when the user opens the expense list, then all three are shown ordered from the most recent date to the oldest."
+        ]
+      },
+      {
+        "id": "REQ-009",
+        "title": "Edit an expense",
+        "description": "The user can change any field of an existing expense; balances are recalculated.",
+        "type": "functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given a saved expense of 30.00 shared among 3, when the user changes the amount to 60.00, then the list shows 60.00 and each share and balance reflects 20.00 per person."
+        ]
+      },
+      {
+        "id": "REQ-010",
+        "title": "Delete an expense",
+        "description": "The user can delete an expense after confirming; balances are recalculated.",
+        "type": "functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given a saved expense, when the user deletes it and confirms, then it no longer appears in the list and balances no longer include it.",
+          "Given the user starts deleting an expense, when they cancel the confirmation, then the expense remains."
+        ]
+      },
+      {
+        "id": "REQ-011",
+        "title": "Show each member's balance",
+        "description": "The app shows for every member their net balance: what they paid (including repayments they made) minus their shares (including repayments they received). Positive means the group owes them; negative means they owe the group. All balances add up to zero.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given Ana paid a 30.00 expense shared equally among Ana, Ben and Cy, when the balances are shown, then Ana is +20.00, Ben is -10.00 and Cy is -10.00.",
+          "Given any set of expenses and repayments, when the balances are shown, then their sum is exactly 0.00."
+        ]
+      },
+      {
+        "id": "REQ-012",
+        "title": "Suggest the fewest payments to settle up",
+        "description": "The app proposes a list of payments (who pays whom, how much) that brings every balance to zero using the smallest possible number of payments. For groups of up to 10 members with a non-zero balance the number is guaranteed minimal; for larger groups it is at most one fewer than the number of members with a non-zero balance.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given balances Ana +20.00, Ben -10.00, Cy -10.00, when the user opens the settle-up view, then it suggests exactly two payments: Ben pays Ana 10.00 and Cy pays Ana 10.00.",
+          "Given balances Ana +10, Ben -10, Cy +5, Dan -5, when the suggestion is shown, then it contains exactly 2 payments, and applying them makes every balance 0.00.",
+          "Given all balances are 0.00, when the user opens the settle-up view, then it says nothing is owed and suggests no payments."
+        ]
+      },
+      {
+        "id": "REQ-013",
+        "title": "Record a repayment",
+        "description": "The user can record that one member paid another a given amount on a given date. A repayment changes the balances (the payer's balance goes up, the receiver's goes down) but is not an expense and is not split.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given Ben owes Ana 10.00, when the user records a repayment of 10.00 from Ben to Ana, then Ben's and Ana's balances from that debt become 0.00.",
+          "Given the repayment form, when the user picks the same member as payer and receiver, or enters an invalid amount, then the app rejects it with a clear message."
+        ]
+      },
+      {
+        "id": "REQ-014",
+        "title": "Record a suggested payment as a repayment in one step",
+        "description": "From the settle-up view, the user can record a suggested payment as a repayment with one action.",
+        "type": "functional",
+        "priority": "could",
+        "acceptance_criteria": [
+          "Given the suggestion 'Ben pays Ana 10.00', when the user clicks its record action, then a repayment of 10.00 from Ben to Ana dated today is saved and the suggestion disappears."
+        ]
+      },
+      {
+        "id": "REQ-015",
+        "title": "List and delete repayments",
+        "description": "The user can see all recorded repayments and delete one after confirming, which recalculates balances.",
+        "type": "functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given a recorded repayment, when the user opens the repayment list, then it shows payer, receiver, amount and date.",
+          "Given a recorded repayment, when the user deletes it and confirms, then it is removed and balances are recalculated."
+        ]
+      },
+      {
+        "id": "REQ-016",
+        "title": "Use a single currency",
+        "description": "All amounts are in one currency, shown with exactly two decimals. No currency choice or conversion is offered.",
+        "type": "functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given any amount shown in the app, when the page is displayed, then it has exactly two decimal places and no currency conversion options exist."
+        ]
+      },
+      {
+        "id": "REQ-017",
+        "title": "Keep data between sessions",
+        "description": "Members, expenses and repayments are stored on disk (SQLite or a JSON file) by the Python server and are still there after the server is stopped and restarted.",
+        "type": "non_functional",
+        "priority": "must",
+        "acceptance_criteria": [
+          "Given saved members, expenses and repayments, when the server is stopped and started again, then all of them and the resulting balances are shown unchanged."
+        ]
+      },
+      {
+        "id": "REQ-018",
+        "title": "Respond quickly",
+        "description": "Pages and actions respond fast for a normal group size.",
+        "type": "non_functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given 20 members and 1000 expenses, when the user opens the balances or settle-up view, then the result is displayed within 1 second on an ordinary computer."
+        ]
+      },
+      {
+        "id": "REQ-019",
+        "title": "Show clear errors",
+        "description": "When input is invalid or an action fails, the app shows a plain-language message next to the form and keeps what the user typed.",
+        "type": "non_functional",
+        "priority": "should",
+        "acceptance_criteria": [
+          "Given the user submits an invalid expense, when the error appears, then the message names the problem field and the other entered values are still in the form."
+        ]
+      }
+    ],
+    "assumptions": [
+      "There is a single user (the person running the app) and no login, passwords or permissions; anyone who can open the local address can use the app.",
+      "There is exactly one group, with no group creation or switching.",
+      "Only equal splitting among chosen participants is supported; no percentages, exact amounts or shares.",
+      "One currency with two decimal places; amounts are stored as integer cents, and the currency symbol is not configurable.",
+      "Leftover cents from uneven splits go one each to participants in the order the members were added.",
+      "Member names are unique ignoring case and surrounding spaces; renaming a member is not required.",
+      "Expense dates default to today and can be changed; future dates are allowed.",
+      "A repayment is not an expense: it is not split and only moves balances between two members.",
+      "Suggested payments are advice only; nothing is recorded until the user records a repayment.",
+      "Data is stored in a local file in the app's working or data directory; no export, import, or multi-user sync is included.",
+      "The app is built for a modern desktop browser with JavaScript enabled; mobile layout is not a requirement."
+    ],
+    "issued_ids": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-009",
+      "REQ-010",
+      "REQ-011",
+      "REQ-012",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016",
+      "REQ-017",
+      "REQ-018",
+      "REQ-019"
+    ]
+  },
+  "text": "# Requirements\n\nA local web app where one person records a single friend group's shared expenses, split equally among chosen people. It shows each person's balance, suggests the fewest payments to settle up, and records repayments.\n\n## Functional requirements\n\n### REQ-001 Run as a local web app (must)\n\nThe app is started with `python -m <package>` and serves its pages (HTML, CSS, JavaScript) from a Python standard-library HTTP server. The user uses it in a browser on the same computer.\n\n- Given Python 3.12 with no extra packages installed, when the user runs `python -m <package>`, then a server starts and prints the local address.\n- Given the server is running, when the user opens that address in a browser, then the app's main page loads.\n\n### REQ-003 Add a group member (must)\n\nThe user can add a friend to the group by entering a name. Members have no accounts or login; they are just names.\n\n- Given the members page, when the user enters the name 'Ana' and submits, then 'Ana' appears in the member list.\n- Given the member 'Ana' exists, when the user adds 'ana' (same name ignoring case and surrounding spaces) or an empty name, then the app rejects it with a clear message and the list is unchanged.\n\n### REQ-004 Remove an unused member (could)\n\nThe user can remove a member only if that member is not involved in any expense or repayment.\n\n- Given a member who appears in no expense or repayment, when the user removes them, then they disappear from the member list.\n- Given a member who is the payer or a participant of an expense, or part of a repayment, when the user tries to remove them, then the app refuses and explains why.\n\n### REQ-005 Record an expense (must)\n\nThe user can record an expense with a description, a total amount, the member who paid, a date, and the members it is shared among (at least one). The payer may or may not be among those sharing it.\n\n- Given members Ana, Ben and Cy, when the user records 'Dinner', 30.00, paid by Ana, shared among Ana, Ben and Cy, dated today, then the expense appears in the expense list with those details.\n- Given the expense form, when the user selects no participants, leaves the description empty, or selects no payer, then the app rejects the expense and shows what is missing.\n\n### REQ-006 Validate expense and repayment amounts (must)\n\nAmounts must be greater than zero and have at most two decimal places. They are handled internally as whole cents to avoid floating-point errors.\n\n- Given the expense form, when the user enters 0, a negative number, text, or a number like 10.005, then the app rejects it with a clear message and nothing is saved.\n- Given the user enters 0.10 and then 0.20 as two expenses paid by the same person, when the totals are computed, then they add up to exactly 0.30.\n\n### REQ-007 Split an expense equally (must)\n\nEach expense is divided equally among its chosen participants. When the amount does not divide evenly into cents, the leftover cents are given one each to participants in the order the members were added, so the shares always add up exactly to the total.\n\n- Given a 30.00 expense shared among 3 members, when it is saved, then each share is 10.00.\n- Given a 10.00 expense shared among 3 members, when it is saved, then the shares are 3.34, 3.33 and 3.33 (extra cent to the earliest-added member) and sum to 10.00.\n\n### REQ-008 List expenses (must)\n\nThe user can see all recorded expenses, newest date first, showing description, amount, payer, date and participants.\n\n- Given three saved expenses with different dates, when the user opens the expense list, then all three are shown ordered from the most recent date to the oldest.\n\n### REQ-009 Edit an expense (should)\n\nThe user can change any field of an existing expense; balances are recalculated.\n\n- Given a saved expense of 30.00 shared among 3, when the user changes the amount to 60.00, then the list shows 60.00 and each share and balance reflects 20.00 per person.\n\n### REQ-010 Delete an expense (should)\n\nThe user can delete an expense after confirming; balances are recalculated.\n\n- Given a saved expense, when the user deletes it and confirms, then it no longer appears in the list and balances no longer include it.\n- Given the user starts deleting an expense, when they cancel the confirmation, then the expense remains.\n\n### REQ-011 Show each member's balance (must)\n\nThe app shows for every member their net balance: what they paid (including repayments they made) minus their shares (including repayments they received). Positive means the group owes them; negative means they owe the group. All balances add up to zero.\n\n- Given Ana paid a 30.00 expense shared equally among Ana, Ben and Cy, when the balances are shown, then Ana is +20.00, Ben is -10.00 and Cy is -10.00.\n- Given any set of expenses and repayments, when the balances are shown, then their sum is exactly 0.00.\n\n### REQ-012 Suggest the fewest payments to settle up (must)\n\nThe app proposes a list of payments (who pays whom, how much) that brings every balance to zero using the smallest possible number of payments. For groups of up to 10 members with a non-zero balance the number is guaranteed minimal; for larger groups it is at most one fewer than the number of members with a non-zero balance.\n\n- Given balances Ana +20.00, Ben -10.00, Cy -10.00, when the user opens the settle-up view, then it suggests exactly two payments: Ben pays Ana 10.00 and Cy pays Ana 10.00.\n- Given balances Ana +10, Ben -10, Cy +5, Dan -5, when the suggestion is shown, then it contains exactly 2 payments, and applying them makes every balance 0.00.\n- Given all balances are 0.00, when the user opens the settle-up view, then it says nothing is owed and suggests no payments.\n\n### REQ-013 Record a repayment (must)\n\nThe user can record that one member paid another a given amount on a given date. A repayment changes the balances (the payer's balance goes up, the receiver's goes down) but is not an expense and is not split.\n\n- Given Ben owes Ana 10.00, when the user records a repayment of 10.00 from Ben to Ana, then Ben's and Ana's balances from that debt become 0.00.\n- Given the repayment form, when the user picks the same member as payer and receiver, or enters an invalid amount, then the app rejects it with a clear message.\n\n### REQ-014 Record a suggested payment as a repayment in one step (could)\n\nFrom the settle-up view, the user can record a suggested payment as a repayment with one action.\n\n- Given the suggestion 'Ben pays Ana 10.00', when the user clicks its record action, then a repayment of 10.00 from Ben to Ana dated today is saved and the suggestion disappears.\n\n### REQ-015 List and delete repayments (should)\n\nThe user can see all recorded repayments and delete one after confirming, which recalculates balances.\n\n- Given a recorded repayment, when the user opens the repayment list, then it shows payer, receiver, amount and date.\n- Given a recorded repayment, when the user deletes it and confirms, then it is removed and balances are recalculated.\n\n### REQ-016 Use a single currency (must)\n\nAll amounts are in one currency, shown with exactly two decimals. No currency choice or conversion is offered.\n\n- Given any amount shown in the app, when the page is displayed, then it has exactly two decimal places and no currency conversion options exist.\n\n## Non-functional requirements\n\n### REQ-002 Serve on the local machine only (should)\n\nThe server listens only on the loopback address so that it is not reachable from other computers.\n\n- Given the server is running, when its listening address is inspected, then it is bound to 127.0.0.1 (localhost) and not to all interfaces.\n\n### REQ-017 Keep data between sessions (must)\n\nMembers, expenses and repayments are stored on disk (SQLite or a JSON file) by the Python server and are still there after the server is stopped and restarted.\n\n- Given saved members, expenses and repayments, when the server is stopped and started again, then all of them and the resulting balances are shown unchanged.\n\n### REQ-018 Respond quickly (should)\n\nPages and actions respond fast for a normal group size.\n\n- Given 20 members and 1000 expenses, when the user opens the balances or settle-up view, then the result is displayed within 1 second on an ordinary computer.\n\n### REQ-019 Show clear errors (should)\n\nWhen input is invalid or an action fails, the app shows a plain-language message next to the form and keeps what the user typed.\n\n- Given the user submits an invalid expense, when the error appears, then the message names the problem field and the other entered values are still in the form.\n\n## Assumptions\n\n- There is a single user (the person running the app) and no login, passwords or permissions; anyone who can open the local address can use the app.\n- There is exactly one group, with no group creation or switching.\n- Only equal splitting among chosen participants is supported; no percentages, exact amounts or shares.\n- One currency with two decimal places; amounts are stored as integer cents, and the currency symbol is not configurable.\n- Leftover cents from uneven splits go one each to participants in the order the members were added.\n- Member names are unique ignoring case and surrounding spaces; renaming a member is not required.\n- Expense dates default to today and can be changed; future dates are allowed.\n- A repayment is not an expense: it is not split and only moves balances between two members.\n- Suggested payments are advice only; nothing is recorded until the user records a repayment.\n- Data is stored in a local file in the app's working or data directory; no export, import, or multi-user sync is included.\n- The app is built for a modern desktop browser with JavaScript enabled; mobile layout is not a requirement.\n",
+  "path": "requirements.md",
+  "defines": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-018",
+    "REQ-019"
+  ],
+  "covers": [],
+  "author": "agent:analyst",
+  "retired": false,
+  "created_at": "2026-11-26T17:08:29.083900Z"
+}

@@ -1,0 +1,93 @@
+@startuml
+class WebServer {
+  host = 127.0.0.1
+  defaultPort = 8000
+  portsToTry = 10
+  +start(explicitPort)
+  +bindFirstFreePort(explicitPort)
+  +handle(request)
+}
+class Money <<utility>> {
+  +{static} parse(text) : cents or error
+  +{static} format(cents) : text
+}
+class Ledger {
+  +addMember(name) : errors
+  +listMembers()
+  +addExpense(description, amountCents, payerId, date, participantIds) : errors
+  +deleteExpense(id)
+  +addRepayment(payerId, receiverId, amountCents, date) : errors
+  +deleteRepayment(id)
+  +listExpenses()
+  +listRepayments()
+  +totalSpent()
+  +currencySymbol()
+}
+class ValidationError {
+  field
+  message
+}
+class BalanceCalculator {
+  +balances()
+  +suggestPayments()
+}
+class SettlementPlanner {
+  +plan(balances) : List<Payment>
+}
+class Payment {
+  fromId
+  toId
+  amountCents
+}
+class Store {
+  +loadAll()
+  +saveMember(member)
+  +saveExpense(expense)
+  +saveRepayment(repayment)
+  +delete(kind, id)
+}
+class Member {
+  id : increasing, gives the order added
+  name
+}
+class Expense {
+  id
+  description
+  amountCents
+  date
+  payerId
+  participantIds
+  +create(description, amountCents, payerId, date, participantIds)
+  +shares() : map memberId to cents
+}
+class Repayment {
+  id
+  amountCents
+  date
+}
+note right of Expense
+  shares() is derived on demand, not stored.
+  Participants sorted by Member id;
+  leftover cents go one each to the earliest.
+end note
+note right of Ledger
+  currencySymbol() returns the one fixed symbol; not configurable.
+end note
+WebServer --> Money : parses amount text
+WebServer --> Ledger : calls
+WebServer --> BalanceCalculator : asks for balances and payments
+Ledger ..> ValidationError : returns list of
+Ledger ..> Expense : creates
+BalanceCalculator --> Ledger : reads members, expenses, repayments
+BalanceCalculator ..> Expense : shares()
+BalanceCalculator --> SettlementPlanner : delegates plan(balances)
+SettlementPlanner ..> Payment : returns
+Ledger --> Store : persists via
+Ledger "1" o-- "*" Member : members
+Ledger "1" o-- "*" Expense : expenses
+Ledger "1" o-- "*" Repayment : repayments
+Expense "*" --> "1" Member : paid by
+Expense "*" --> "1..*" Member : shared among
+Repayment "*" --> "1" Member : from
+Repayment "*" --> "1" Member : to
+@enduml

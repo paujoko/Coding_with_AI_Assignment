@@ -1,0 +1,286 @@
+{
+  "id": "test-report",
+  "kind": "test_report",
+  "phase": "testing",
+  "title": "Test results",
+  "revision": 5,
+  "content": {
+    "tests": [
+      {
+        "name": "test_req_001_default_port_busy_falls_back_to_next_ports",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_all_ten_ports_busy_exits_nonzero",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_explicit_busy_port_does_not_fall_back",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_invalid_port_rejected_and_main_page_served",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_002_bound_to_loopback_only",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-002"
+      },
+      {
+        "name": "test_req_003_add_member_and_reject_duplicates_and_empty",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-003"
+      },
+      {
+        "name": "test_req_005_record_expense_and_reject_missing_fields",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-005"
+      },
+      {
+        "name": "test_req_006_invalid_amounts_rejected_and_cents_exact",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-006"
+      },
+      {
+        "name": "test_req_007_equal_split_and_leftover_cents",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-007"
+      },
+      {
+        "name": "test_req_008_expenses_listed_newest_date_first",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-008"
+      },
+      {
+        "name": "test_req_010_delete_expense_recalculates",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-010"
+      },
+      {
+        "name": "test_req_011_balances_and_sum_zero",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_012_settle_up_suggestions",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-012"
+      },
+      {
+        "name": "test_req_012_large_group_at_most_n_minus_one_payments",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-012"
+      },
+      {
+        "name": "test_req_013_repayment_changes_balances_and_validates",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-013"
+      },
+      {
+        "name": "test_req_015_list_and_delete_repayment",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-015"
+      },
+      {
+        "name": "test_req_016_amounts_have_two_decimals",
+        "classname": "tests.test_fairshare",
+        "outcome": "failed",
+        "message": "AssertionError: assert ('+8.33' == '+8.34'\n  \n  - +8.34\n  ?     ^\n  + +8.33\n  ?     ^ or False)\n +  where False = <built-in method endswith of str object at 0x000001CC26D039F0>('.34')\n +    where <built-in method endswith of str object at 0x000001CC26D039F0> = '+8.33'.endswith",
+        "path": "tests/test_fairshare.py",
+        "where": [
+          {
+            "path": "tests/test_fairshare.py",
+            "line": 277,
+            "code": "assert state[\"balances\"][0][\"amount\"] == \"+8.34\" or state[\"balances\"][0][\"amount\"].endswith(\".34\")"
+          }
+        ],
+        "runner": "pytest",
+        "requirement": "REQ-016"
+      },
+      {
+        "name": "test_req_020_total_spent_add_delete_and_ignores_repayments",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-020"
+      },
+      {
+        "name": "test_req_017_data_survives_restart",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-017"
+      },
+      {
+        "name": "test_req_019_error_names_the_problem_field",
+        "classname": "tests.test_fairshare",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_fairshare.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-019"
+      }
+    ],
+    "passed": 19,
+    "failed": 1,
+    "errors": 0,
+    "green": false,
+    "verified": {
+      "REQ-001": "passed",
+      "REQ-002": "passed",
+      "REQ-003": "partial",
+      "REQ-005": "passed",
+      "REQ-006": "passed",
+      "REQ-007": "passed",
+      "REQ-008": "passed",
+      "REQ-010": "partial",
+      "REQ-011": "passed",
+      "REQ-012": "passed",
+      "REQ-013": "passed",
+      "REQ-015": "partial",
+      "REQ-016": "failed",
+      "REQ-020": "passed",
+      "REQ-017": "passed",
+      "REQ-019": "partial"
+    },
+    "verification": {
+      "total": 17,
+      "verified": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-017",
+        "REQ-020"
+      ],
+      "partial": [
+        "REQ-003",
+        "REQ-010",
+        "REQ-015",
+        "REQ-019"
+      ],
+      "not_met": [],
+      "failing": [
+        "REQ-016"
+      ],
+      "skipped": [],
+      "no_result": [
+        "REQ-018"
+      ],
+      "summary": "11 of 17 requirements verified by a passing test; 1 without a test result; 4 only partly tested; 1 with failing tests."
+    },
+    "node": {
+      "ran": false,
+      "files": 0,
+      "reason": null,
+      "seconds": 0.0
+    },
+    "exit_code": 1,
+    "seconds": 1.63,
+    "output": "................F...                                                     [100%]\r\n================================== FAILURES ===================================\r\n___________________ test_req_016_amounts_have_two_decimals ____________________\r\n\r\ntmp_path = WindowsPath('C:/Users/paulk/AppData/Local/Temp/pytest-of-unknown/pytest-5031/test_req_016_amounts_have_two_0')\r\n\r\n    def test_req_016_amounts_have_two_decimals(tmp_path):\r\n        assert Money.format(5) == \"0.05\"\r\n        assert Money.format(1000) == \"10.00\"\r\n        assert Money.format(-1050) == \"-10.50\"\r\n        ws = WebServer(make(tmp_path))\r\n        api(ws, \"POST\", \"/api/expenses\", expense_body(amount=\"12.5\"))\r\n        state = api(ws, \"GET\", \"/api/state\")[1]\r\n        assert state[\"expenses\"][0][\"amount\"] == \"12.50\"\r\n        assert state[\"total\"] == \"12.50\"\r\n>       assert state[\"balances\"][0][\"amount\"] == \"+8.34\" or state[\"balances\"][0][\"amount\"].endswith(\".34\")\r\nE       AssertionError: assert ('+8.33' == '+8.34'\r\nE         \r\nE         - +8.34\r\nE         ?     ^\r\nE         + +8.33\r\nE         ?     ^ or False)\r\nE        +  where False = <built-in method endswith of str object at 0x000001CC26D039F0>('.34')\r\nE        +    where <built-in method endswith of str object at 0x000001CC26D039F0> = '+8.33'.endswith\r\n\r\ntests\\test_fairshare.py:277: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_fairshare.py::test_req_016_amounts_have_two_decimals - Asse...\r\n1 failed, 19 passed in 0.61s\r\n"
+  },
+  "text": "# Test results\n\n19 passed, 1 failed, 0 errors (1.6 s).\n\n11 of 17 requirements verified by a passing test; 1 without a test result; 4 only partly tested; 1 with failing tests.\n\n- PASSED test_req_001_default_port_busy_falls_back_to_next_ports\n- PASSED test_req_001_all_ten_ports_busy_exits_nonzero\n- PASSED test_req_001_explicit_busy_port_does_not_fall_back\n- PASSED test_req_001_invalid_port_rejected_and_main_page_served\n- PASSED test_req_002_bound_to_loopback_only\n- PASSED test_req_003_add_member_and_reject_duplicates_and_empty\n- PASSED test_req_005_record_expense_and_reject_missing_fields\n- PASSED test_req_006_invalid_amounts_rejected_and_cents_exact\n- PASSED test_req_007_equal_split_and_leftover_cents\n- PASSED test_req_008_expenses_listed_newest_date_first\n- PASSED test_req_010_delete_expense_recalculates\n- PASSED test_req_011_balances_and_sum_zero\n- PASSED test_req_012_settle_up_suggestions\n- PASSED test_req_012_large_group_at_most_n_minus_one_payments\n- PASSED test_req_013_repayment_changes_balances_and_validates\n- PASSED test_req_015_list_and_delete_repayment\n- FAILED test_req_016_amounts_have_two_decimals: AssertionError: assert ('+8.33' == '+8.34'\n- PASSED test_req_020_total_spent_add_delete_and_ignores_repayments\n- PASSED test_req_017_data_survives_restart\n- PASSED test_req_019_error_names_the_problem_field",
+  "path": "reports/test-results.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:pytest",
+  "retired": false,
+  "created_at": "2026-11-28T10:20:45.963655Z"
+}

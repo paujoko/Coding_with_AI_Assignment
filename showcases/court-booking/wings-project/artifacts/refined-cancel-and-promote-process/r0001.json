@@ -1,0 +1,24 @@
+{
+  "id": "refined-cancel-and-promote-process",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Cancel and promote process",
+  "revision": 1,
+  "content": {
+    "kind": "activity",
+    "rationale": "Aligned with the sequence diagram: the transaction comes first, the refusals are separate, the cancel is conditional on the booking still being active, and an insert conflict is handled.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nstart\n:Receive cancel request;\n:Begin transaction;\nif (Booking exists and is mine?) then (no)\n  :Refuse request (403);\n  stop\nendif\nif (Booking is active and in the future?) then (no)\n  :Refuse request (409);\n  stop\nendif\nif (Start is at least cutoff hours from now?) then (no)\n  :Refuse with cutoff message (409);\n  stop\nendif\n:Mark booking cancelled (member), only if still active;\nif (Row updated?) then (no)\n  :Refuse, already cancelled (409);\n  stop\nendif\n:Load waiting list of the slot in order;\nwhile (Another waiting member?) is (yes)\n  :Take next member;\n  if (Active bookings in the slot's week < weekly limit?) then (yes)\n    :Create booking for member;\n    if (Insert conflicts?) then (yes)\n      :Stop promotion, slot stays as is;\n      stop\n    endif\n    :Remove member from waiting list;\n    :Store promotion notice;\n    :Return success, slot held by promoted member;\n    stop\n  else (no)\n    :Skip member, keep place on list;\n  endif\nendwhile (no)\n:Slot becomes free;\n:Return success;\nstop\n@enduml\n",
+  "path": "refinement/cancel-and-promote-process.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-020",
+    "REQ-021"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

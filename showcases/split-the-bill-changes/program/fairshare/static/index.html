@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairshare</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="app-header">
+<div class="header-inner">
+<h1>Fairshare</h1>
+<div class="header-total">Total spent <strong id="total-spent">0.00</strong></div>
+<nav><a href="#members">Members</a><a href="#expenses">Expenses</a><a href="#balances">Balances</a><a href="#settle">Settle up</a><a href="#repayments">Repayments</a></nav>
+</div>
+</header>
+
+<main>
+<section id="members" class="card">
+<h2>Members</h2>
+<form id="member-form" novalidate>
+<label>Name <input name="name" type="text" autocomplete="off"></label>
+<div class="error" data-field="name"></div>
+<div class="error" data-field="_"></div>
+<button type="submit">Add member</button>
+</form>
+<ul id="member-list"></ul>
+</section>
+
+<section id="expenses" class="card">
+<h2>Record an expense</h2>
+<form id="expense-form" novalidate>
+<div><label>Description <input name="description" type="text" autocomplete="off"></label><span class="error" data-field="description"></span></div>
+<div><label>Amount <input name="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><span class="error" data-field="amount"></span></div>
+<div><label>Paid by <select name="payer"></select></label><span class="error" data-field="payer"></span></div>
+<div><label>Date <input name="date" type="date"></label><span class="error" data-field="date"></span></div>
+<fieldset><legend>Shared among</legend><div id="expense-participants"></div><span class="error" data-field="participants"></span></fieldset>
+<div class="error" data-field="_"></div>
+<button type="submit">Add expense</button>
+</form>
+<h2 class="sub">Expenses</h2>
+<div class="table-wrap">
+<table id="expense-table"><thead><tr><th>Description</th><th class="num">Amount</th><th>Paid by</th><th>Date</th><th>Shared among</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<section id="balances" class="card">
+<h2>Balances</h2>
+<p class="hint">Positive: the group owes them. Negative: they owe the group.</p>
+<ul id="balance-list"></ul>
+</section>
+
+<section id="settle" class="card">
+<h2>Settle up</h2>
+<p id="settle-empty" class="empty-note">Nothing is owed.</p>
+<ul id="settle-list"></ul>
+<p class="hint">Suggestions only. Record a repayment below once someone has paid.</p>
+</section>
+
+<section id="repayments" class="card">
+<h2>Record a repayment</h2>
+<form id="repayment-form" novalidate>
+<div><label>From <select name="payer"></select></label><span class="error" data-field="payer"></span></div>
+<div><label>To <select name="receiver"></select></label><span class="error" data-field="receiver"></span></div>
+<div><label>Amount <input name="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><span class="error" data-field="amount"></span></div>
+<div><label>Date <input name="date" type="date"></label><span class="error" data-field="date"></span></div>
+<div class="error" data-field="_"></div>
+<button type="submit">Add repayment</button>
+</form>
+<h2 class="sub">Repayments</h2>
+<div class="table-wrap">
+<table id="repayment-table"><thead><tr><th>From</th><th>To</th><th class="num">Amount</th><th>Date</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

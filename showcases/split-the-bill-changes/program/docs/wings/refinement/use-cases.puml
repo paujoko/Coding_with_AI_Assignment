@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor User
+rectangle "Expense sharing app" {
+  usecase "Add group member" as UC1
+  usecase "Record expense" as UC2
+  usecase "List expenses" as UC3
+  usecase "Delete expense" as UC4
+  usecase "View balances" as UC5
+  usecase "View settle-up suggestion" as UC6
+  usecase "Record repayment" as UC7
+  usecase "List repayments" as UC8
+  usecase "Delete repayment" as UC9
+  usecase "View total group spending" as UC10
+}
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+@enduml

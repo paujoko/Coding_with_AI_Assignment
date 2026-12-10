@@ -1,0 +1,22 @@
+{
+  "id": "code-gaps",
+  "kind": "known_gaps",
+  "phase": "codegen",
+  "title": "Requirements the code does not meet",
+  "revision": 2,
+  "content": {
+    "gaps": [
+      {
+        "requirement": "REQ-019",
+        "reason": "The limit is a single constant now set to 3 and enforced for booking and promotion; the message reads 'At most 3 bookings per week are allowed.'"
+      }
+    ]
+  },
+  "text": "# Requirements the code does not meet\n\n- REQ-019: The limit is a single constant now set to 3 and enforced for booking and promotion; the message reads 'At most 3 bookings per week are allowed.'",
+  "path": "reports/code-gaps.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.844146Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "source-courtbooking-notice-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/notice_service.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/notice_service.py",
+    "purpose": "NoticeService",
+    "language": "python"
+  },
+  "text": "\"\"\"Promotion notices.\n\nImplements: NoticeService.\nTrace: REQ-022, REQ-023, REQ-017\n\"\"\"\nfrom typing import Any\n\nfrom . import timeutil\nfrom .config import court_name\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import Booking, PromotionNotice, User\n\n\nclass NoticeService:\n    \"\"\"Create, list and dismiss promotion notices.\"\"\"\n\n    def __init__(self, db: Database) -> None:\n        self.db = db\n\n    def createNotice(self, userId: int, booking: Booking) -> PromotionNotice:\n        return self.db.insertNotice(userId, booking.id)\n\n    def listUndismissed(self, user: User) -> list[dict[str, Any]]:\n        result: list[dict[str, Any]] = []\n        for notice in self.db.listNotices(user.id):\n            if notice.dismissed:\n                continue\n            booking = self.db.findBooking(notice.bookingId)\n            if booking is None:\n                continue\n            result.append({\"id\": notice.id, \"bookingId\": booking.id, \"courtId\": booking.courtId,\n                           \"courtName\": court_name(booking.courtId) or f\"Court {booking.courtId}\",\n                           \"start\": timeutil.iso(booking.start)})\n        return result\n\n    def dismiss(self, user: User, noticeId: int) -> None:\n        if not self.db.markDismissed(noticeId, user.id):\n            refuse(404, \"No such notice.\")\n",
+  "path": "app/courtbooking/notice_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-022",
+    "REQ-023",
+    "REQ-017"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.227161Z"
+}

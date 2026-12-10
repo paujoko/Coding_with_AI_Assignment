@@ -1,0 +1,25 @@
+{
+  "id": "refined-cancel-and-promote",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Cancel and promote",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The transaction opens first, so every check and the promotion run inside it. markCancelled only updates active rows, so a concurrent second cancel is refused. The 403 and 409 refusals are named, and a promotion insert conflict is handled.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : DELETE /api/bookings/id\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> BookingService : cancel(user, bookingId)\nBookingService -> Database : transaction()\nBookingService -> Database : findBooking(bookingId)\nBookingService -> BookingPolicy : checkCutoff(start)\nalt booking not found or not owned by user\n  BookingService --> ApiHandler : refused (not owner)\n  ApiHandler --> Member : 403 message\nelse already cancelled or already started\n  BookingService --> ApiHandler : refused (not active or started)\n  ApiHandler --> Member : 409 message\nelse after cutoff\n  BookingService --> ApiHandler : refused (cutoff message)\n  ApiHandler --> Member : 409 message\nelse allowed\n  BookingService -> Database : markCancelled(bookingId, \"member\", null)\n  note right: only updates a row with status = active;\\nreturns false for a second caller\n  alt markCancelled returned false (cancelled meanwhile)\n    BookingService --> ApiHandler : refused (already cancelled)\n    ApiHandler --> Member : 409 message\n  else cancelled\n    BookingService -> WaitingListService : promoteFirstEligible(courtId, start)\n    WaitingListService -> Database : listWaiting(courtId, start)\n    loop each waiting entry in order until one is promoted\n      WaitingListService -> BookingPolicy : checkWeeklyLimit(entryUserId, start)\n      opt within weekly limit\n        WaitingListService -> Database : insertBooking(entryUserId, courtId, start)\n        alt conflict (partial unique index)\n          Database --> WaitingListService : conflict, stop promotion\n        else inserted\n          WaitingListService -> Database : deleteWaiting(entryId)\n          WaitingListService -> NoticeService : createNotice(entryUserId, booking)\n          NoticeService -> Database : insertNotice(userId, bookingId)\n        end\n      end\n    end\n    BookingService --> ApiHandler : cancelled\n    ApiHandler --> Member : 200 OK\n  end\nend\n@enduml\n",
+  "path": "refinement/cancel-and-promote.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

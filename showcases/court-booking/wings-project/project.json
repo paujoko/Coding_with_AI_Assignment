@@ -1,0 +1,398 @@
+{
+  "id": "build-a-court-booking",
+  "name": "Build a court booking",
+  "created_at": "2026-12-01T13:57:45.659541Z",
+  "phases": {
+    "requirements": {
+      "status": "approved",
+      "requires": [],
+      "updated_at": "2026-12-10T12:57:37.620731Z",
+      "stale_cause": null
+    },
+    "design": {
+      "status": "approved",
+      "requires": [
+        "requirements"
+      ],
+      "updated_at": "2026-12-10T12:58:56.801640Z",
+      "stale_cause": null
+    },
+    "refinement": {
+      "status": "approved",
+      "requires": [
+        "design"
+      ],
+      "updated_at": "2026-12-10T13:02:46.510429Z",
+      "stale_cause": null
+    },
+    "codegen": {
+      "status": "approved",
+      "requires": [
+        "refinement"
+      ],
+      "updated_at": "2026-12-10T13:12:55.139645Z",
+      "stale_cause": null
+    },
+    "testing": {
+      "status": "approved",
+      "requires": [
+        "codegen"
+      ],
+      "updated_at": "2026-12-10T13:15:19.597590Z",
+      "stale_cause": null
+    },
+    "deployment": {
+      "status": "approved",
+      "requires": [
+        "testing"
+      ],
+      "updated_at": "2026-12-10T13:15:43.835332Z",
+      "stale_cause": null
+    },
+    "maintenance": {
+      "status": "stale",
+      "requires": [
+        "deployment"
+      ],
+      "updated_at": "2026-12-10T12:55:51.337917Z",
+      "stale_cause": "requirements"
+    }
+  },
+  "version": 35,
+  "folder": {
+    "path": "C:\\Users\\benma\\WingsProjects\\build-a-court-booking",
+    "files": {
+      "DEPLOY.md": {
+        "artifact_id": "deploy-deploy-md",
+        "revision": 2,
+        "sha256": "f74a0a7c2622005a826aaedcb39d589a8530f1d5c3f829b170da440f2690f017"
+      },
+      "Dockerfile": {
+        "artifact_id": "deploy-dockerfile",
+        "revision": 2,
+        "sha256": "83c8c13d02c23873eba9ff6b17c9f9d3c307a54e8dec2a09257a734bb772dccd"
+      },
+      "RUN.md": {
+        "artifact_id": "run-guide",
+        "revision": 2,
+        "sha256": "7c33e1992f5945b3120224b418b05a7f28ad1b0e182cfb0f4cafe06c3b46eb54"
+      },
+      "courtbooking/__init__.py": {
+        "artifact_id": "source-courtbooking-init-py",
+        "revision": 3,
+        "sha256": "fb2d0c13c4d7e38b47007df614014f5c35bb2d65c01268d34d17c7b549e8db83"
+      },
+      "courtbooking/__main__.py": {
+        "artifact_id": "source-courtbooking-main-py",
+        "revision": 3,
+        "sha256": "9d3b6e22785548aea4e089e3ec9a6597995fb2a122d40fd8e148b97459e7a398"
+      },
+      "courtbooking/api.py": {
+        "artifact_id": "source-courtbooking-api-py",
+        "revision": 3,
+        "sha256": "480303c2793cddc81899d629866a0ce54c59b6616e6721033bb91570165228ee"
+      },
+      "courtbooking/app.py": {
+        "artifact_id": "source-courtbooking-app-py",
+        "revision": 3,
+        "sha256": "133ed153a3381563d2cd4a30248b17a4f342f74c832b099a73d9f9ea187d9241"
+      },
+      "courtbooking/auth.py": {
+        "artifact_id": "source-courtbooking-auth-py",
+        "revision": 3,
+        "sha256": "eb20d333f479dcc33477247b5d9bc208b8f4c975efd882a1b5eb98537a515447"
+      },
+      "courtbooking/availability_service.py": {
+        "artifact_id": "source-courtbooking-availability-service-py",
+        "revision": 3,
+        "sha256": "abfcf3511fd777e226ea80b700f9bc67edd4628ce677ad441ed3cc0696af8f4c"
+      },
+      "courtbooking/block_service.py": {
+        "artifact_id": "source-courtbooking-block-service-py",
+        "revision": 3,
+        "sha256": "175fcb02adc66506b9a4d4996088bf63b21948fdd99176561d374f74fa311b55"
+      },
+      "courtbooking/booking_service.py": {
+        "artifact_id": "source-courtbooking-booking-service-py",
+        "revision": 3,
+        "sha256": "3a1cc5d3a736f7af988fdf4571af3ac1e07224cde048dcec08749e926920e58e"
+      },
+      "courtbooking/config.py": {
+        "artifact_id": "source-courtbooking-config-py",
+        "revision": 3,
+        "sha256": "ac827056593041dc4fc999868189c8f45c49495e714b66f53728501353d9eba6"
+      },
+      "courtbooking/database.py": {
+        "artifact_id": "source-courtbooking-database-py",
+        "revision": 3,
+        "sha256": "7ea33a8e2b799fccb5c5abad50565785ed448491142a9b6133e62a3eae9dd167"
+      },
+      "courtbooking/errors.py": {
+        "artifact_id": "source-courtbooking-errors-py",
+        "revision": 3,
+        "sha256": "38fba9bddc3b5622be95ab0bc032d5e02c9c2c78928cbaea84c311b3b745c301"
+      },
+      "courtbooking/httpserver.py": {
+        "artifact_id": "source-courtbooking-httpserver-py",
+        "revision": 3,
+        "sha256": "8c56b7fa983499fb9017bc2648e839c54d15b0880949ec10c603e3a67dceca38"
+      },
+      "courtbooking/models.py": {
+        "artifact_id": "source-courtbooking-models-py",
+        "revision": 3,
+        "sha256": "ac2e9d78cfc4388a27cca7c7fe186207691f72475264029dfb06542fc42307f9"
+      },
+      "courtbooking/notice_service.py": {
+        "artifact_id": "source-courtbooking-notice-service-py",
+        "revision": 3,
+        "sha256": "5fc5c08175c6e80f12fef8485c219f6263fb80d65b49e6e1382457d6dfcfa766"
+      },
+      "courtbooking/policies.py": {
+        "artifact_id": "source-courtbooking-policies-py",
+        "revision": 3,
+        "sha256": "13fdf8cb74a071ffd53c5717592197bdc123f495894fb540895bdcecb7675ab0"
+      },
+      "courtbooking/report_service.py": {
+        "artifact_id": "source-courtbooking-report-service-py",
+        "revision": 3,
+        "sha256": "2fccc85f09b0a1f5133de519be264bf9d2f81d518d08b7eed05925ea5f26737e"
+      },
+      "courtbooking/static/app.html": {
+        "artifact_id": "source-courtbooking-static-app-html",
+        "revision": 3,
+        "sha256": "cc2a72af5da4e0f867c92274331b1c88ef4cdb49be7ae0fb912f236059a9ad59"
+      },
+      "courtbooking/static/app.js": {
+        "artifact_id": "source-courtbooking-static-app-js",
+        "revision": 3,
+        "sha256": "c70cb3e1d7f42c264dffad1c9f8c400dff8097fabffbd6efcff8b5cc2b7de0d6"
+      },
+      "courtbooking/static/cellrules.js": {
+        "artifact_id": "source-courtbooking-static-cellrules-js",
+        "revision": 3,
+        "sha256": "bc51a98aef0a9370cd13ede68e176613659ea73a3142611e3947a0952b677695"
+      },
+      "courtbooking/static/index.html": {
+        "artifact_id": "source-courtbooking-static-index-html",
+        "revision": 3,
+        "sha256": "d45f3e2e017b8e44445756356ce3847b4168ab5ca935621141125fe1645aebf9"
+      },
+      "courtbooking/static/signin.js": {
+        "artifact_id": "source-courtbooking-static-signin-js",
+        "revision": 3,
+        "sha256": "ffd172e6ca07ea0b60b3cecbbcde515727b318244e1683c275a48662e157c3cd"
+      },
+      "courtbooking/static/style.css": {
+        "artifact_id": "source-courtbooking-static-style-css",
+        "revision": 3,
+        "sha256": "cdc97072e584d8f5299c3525cd525b7627327611a7ad006249793f338cd22592"
+      },
+      "courtbooking/timeutil.py": {
+        "artifact_id": "source-courtbooking-timeutil-py",
+        "revision": 3,
+        "sha256": "9d1062cc21f34c00643339095f7f39d16aabfc59a851e49ce96344310d334a46"
+      },
+      "courtbooking/waiting_service.py": {
+        "artifact_id": "source-courtbooking-waiting-service-py",
+        "revision": 3,
+        "sha256": "ee670c21e0e6f58d9b10fe2cb4e69ddc49c9f36d007663d35316496086fd4aea"
+      },
+      "docker_entry.py": {
+        "artifact_id": "deploy-docker-entry-py",
+        "revision": 2,
+        "sha256": "889a3fe4c093c985e2f7d50b2bb85fc0053a16dc5f604e169b1059f6931cef02"
+      },
+      "docs/wings/design/admin-blocks-a-court.puml": {
+        "artifact_id": "diagram-admin-blocks-a-court",
+        "revision": 2,
+        "sha256": "1e002b09440859f143667023cf5b9b7a9376a3802c7dbb02b2241980d38f30bf"
+      },
+      "docs/wings/design/book-a-slot.puml": {
+        "artifact_id": "diagram-book-a-slot",
+        "revision": 2,
+        "sha256": "b645cff4628dcfae9b3ace454d54af10b38fe06c06e2a1e7a6b6de11a6514c0d"
+      },
+      "docs/wings/design/booking-lifecycle.puml": {
+        "artifact_id": "diagram-booking-lifecycle",
+        "revision": 2,
+        "sha256": "98c25c24c79646b4f9f45d6ff195cd6cdf952da292f763d7d6091ec40e2fb16c"
+      },
+      "docs/wings/design/cancel-and-promote-process.puml": {
+        "artifact_id": "diagram-cancel-and-promote-process",
+        "revision": 2,
+        "sha256": "fe9a560ba74e9b8b539c2e4b89ee1f3015d23350449fbc2be74cad1114b7abec"
+      },
+      "docs/wings/design/cancel-and-promote.puml": {
+        "artifact_id": "diagram-cancel-and-promote",
+        "revision": 2,
+        "sha256": "374b7f2d7e8cc7ef705d70a8637e232f46ba23b97362870602bd9fd5a21bf70f"
+      },
+      "docs/wings/design/domain-classes.puml": {
+        "artifact_id": "diagram-domain-classes",
+        "revision": 2,
+        "sha256": "34932fceb5abd5603adf94b957477e021070848957afdbe90c629557ed4bd2db"
+      },
+      "docs/wings/design/poll-availability.puml": {
+        "artifact_id": "diagram-poll-availability",
+        "revision": 2,
+        "sha256": "7e39965b8c7d8a4e6b28d7199ee44c25d6b20ca5f36642c3032d97ebb12b2115"
+      },
+      "docs/wings/design/promotion-notices.puml": {
+        "artifact_id": "diagram-promotion-notices",
+        "revision": 2,
+        "sha256": "6242072df7dd15abb420888ad9456451f703da15747c5b284b5207d66104f8f9"
+      },
+      "docs/wings/design/runtime-components.puml": {
+        "artifact_id": "diagram-runtime-components",
+        "revision": 2,
+        "sha256": "be80ab1f83d98531cb4098a3588040615f5279991a83df4574348bf801005626"
+      },
+      "docs/wings/design/server-start-up.puml": {
+        "artifact_id": "diagram-server-start-up",
+        "revision": 2,
+        "sha256": "18eb72d2d0517eaf402cea0fe6bf11e59f9c9c2ee5a1be1593c283941b72efbd"
+      },
+      "docs/wings/design/use-cases.puml": {
+        "artifact_id": "diagram-use-cases",
+        "revision": 2,
+        "sha256": "1249e578930902ab35b86326daed25d05ff475ea95ce6848a59d4f4b4d54c139"
+      },
+      "docs/wings/maintenance/change-1.md": {
+        "artifact_id": "change-1",
+        "revision": 2,
+        "sha256": "b6992d324b48f6f3992015275746dd31c85ed24392660bf6bcd576cf1d69a1f5"
+      },
+      "docs/wings/refinement/admin-blocks-a-court.puml": {
+        "artifact_id": "refined-admin-blocks-a-court",
+        "revision": 2,
+        "sha256": "aa650be2ac56cd8c128713916e9731455f7b21e90ec75aa62bae8b83f13511eb"
+      },
+      "docs/wings/refinement/book-a-slot.puml": {
+        "artifact_id": "refined-book-a-slot",
+        "revision": 2,
+        "sha256": "4a72de6c2f5a69539aa0b0abdbbd9c36359299576e02f95a44a75ecc7bb14365"
+      },
+      "docs/wings/refinement/booking-lifecycle.puml": {
+        "artifact_id": "refined-booking-lifecycle",
+        "revision": 2,
+        "sha256": "1db064f7fc66385f53ac607a6ea84082eac1ab7e630754b98074f30fe97a1359"
+      },
+      "docs/wings/refinement/cancel-and-promote-process-2.puml": {
+        "artifact_id": "refined-cancel-and-promote-process-2",
+        "revision": 1,
+        "sha256": "5d1df11d521a6f6195bf9bb3649720fe90e7089bf2f6d6120ee68bb3d5e57406"
+      },
+      "docs/wings/refinement/cancel-and-promote-process.puml": {
+        "artifact_id": "refined-cancel-and-promote-process",
+        "revision": 2,
+        "sha256": "050d994c0fc35e31e3127b265161871a899fb02baaffc09217eb931b51f24992"
+      },
+      "docs/wings/refinement/cancel-and-promote.puml": {
+        "artifact_id": "refined-cancel-and-promote",
+        "revision": 2,
+        "sha256": "6b422383b15235f6bc56fd3b08b6824258822134f5404fd1c4128f094fcbfa8c"
+      },
+      "docs/wings/refinement/domain-classes.puml": {
+        "artifact_id": "refined-domain-classes",
+        "revision": 2,
+        "sha256": "76d566cd2a44c1f1fb7e89eca33a8da83ee6c407f79b476560f3a74515f88220"
+      },
+      "docs/wings/refinement/join-waiting-list.puml": {
+        "artifact_id": "refined-join-waiting-list",
+        "revision": 2,
+        "sha256": "3da8a2db1cd2f293a63547c4c90c75116e96e4eee8893578ca2f4a65e6e3923b"
+      },
+      "docs/wings/refinement/poll-availability.puml": {
+        "artifact_id": "refined-poll-availability",
+        "revision": 2,
+        "sha256": "14f545a58abe88bb4e3d5de70ef604c0bd0870e7c94926f2a02b5f54e6f6d163"
+      },
+      "docs/wings/refinement/promotion-notices.puml": {
+        "artifact_id": "refined-promotion-notices",
+        "revision": 2,
+        "sha256": "c7eda4d8e6ff6b95d668932e9f525a6cf85dc4e70196cf8a9079a9c5e02f2107"
+      },
+      "docs/wings/refinement/review.md": {
+        "artifact_id": "review",
+        "revision": 2,
+        "sha256": "6459958062fbc1ccb4dbdaab7bbfc759dd06dc280120f310fe8b6a0d94d1f255"
+      },
+      "docs/wings/refinement/runtime-components.puml": {
+        "artifact_id": "refined-runtime-components",
+        "revision": 2,
+        "sha256": "6685eba60eaa157d592744189819af994050c56cd45cc82ef9941a0d0dc799ef"
+      },
+      "docs/wings/refinement/server-start-up.puml": {
+        "artifact_id": "refined-server-start-up",
+        "revision": 2,
+        "sha256": "458f2acd92745859cfc6df7cd3d2f1730fbece51e0ec2897545bd6ada2a3c676"
+      },
+      "docs/wings/refinement/sign-in-and-authentication.puml": {
+        "artifact_id": "refined-sign-in-and-authentication",
+        "revision": 1,
+        "sha256": "4ffe3634a590e6f3ab3af13d58a7ee1b6c86ce5f24dcad4efc6b4a36e3f63552"
+      },
+      "docs/wings/refinement/usage-report.puml": {
+        "artifact_id": "refined-usage-report",
+        "revision": 2,
+        "sha256": "8616af13c1764a787acc9067c5f7027cdb47a12e4b7e89cb8cecccf664479070"
+      },
+      "docs/wings/refinement/use-cases.puml": {
+        "artifact_id": "refined-use-cases",
+        "revision": 2,
+        "sha256": "49b766e1211536e97c00ffbb8da3bcead1fea6cef6fcd3d7967089f43ab0dcf6"
+      },
+      "docs/wings/reports/code-gaps.md": {
+        "artifact_id": "code-gaps",
+        "revision": 3,
+        "sha256": "e1b405b441e826942df01e4ea0245c5563a984e35d1b85623cd5882c42abc8d1"
+      },
+      "docs/wings/reports/deployment-check.md": {
+        "artifact_id": "deployment-check",
+        "revision": 2,
+        "sha256": "eb6cc9d6fda97807158ff7e2878d7d365796a9a21ebe6686e9bf6df22fb66775"
+      },
+      "docs/wings/reports/test-gaps.md": {
+        "artifact_id": "test-gaps",
+        "revision": 2,
+        "sha256": "2c3397966856f52bd31778932ba09599d4a299d51caedd5feebabd58fcd911f5"
+      },
+      "docs/wings/reports/test-results.md": {
+        "artifact_id": "test-report",
+        "revision": 3,
+        "sha256": "c710bd0c04da746facf87953083202fb89003bcbd3decfceaef8cca48c6a7163"
+      },
+      "docs/wings/reports/test-strength.md": {
+        "artifact_id": "test-strength",
+        "revision": 1,
+        "sha256": "9177852bf260f66f4859eb571790d50369fb24eb6dee4e5bc78461788eb9edef"
+      },
+      "docs/wings/requirements.md": {
+        "artifact_id": "requirements",
+        "revision": 3,
+        "sha256": "f594b57a48a6246a2340bdbdd3c6aca732669e3be2ba2605744bd46da9b92781"
+      },
+      "run.ps1": {
+        "artifact_id": "deploy-run-ps1",
+        "revision": 2,
+        "sha256": "e1a399c2a4779168c1a6e86a878d4f8099a91af02bb7da7557cd2989e56fe66a"
+      },
+      "run.sh": {
+        "artifact_id": "deploy-run-sh",
+        "revision": 2,
+        "sha256": "8dd766ffc55fe21f13e7ae3d012878c3c44b15e768ce357145576fdb46a2ae4c"
+      },
+      "tests/cellrules.test.js": {
+        "artifact_id": "test-cellrules-test-js",
+        "revision": 2,
+        "sha256": "72398de8b981ea0f5fab61aa58ea0a71baf2567411305cdcf6cc62d32d76b950"
+      },
+      "tests/test_courtbooking.py": {
+        "artifact_id": "test-test-courtbooking-py",
+        "revision": 3,
+        "sha256": "f2120e8f71f559ab97d7b42f5f2d01c218b35bea186ab04eb8e2cdc97eec80ed"
+      }
+    },
+    "synced_at": "2026-12-10T13:15:43.953846Z"
+  }
+}

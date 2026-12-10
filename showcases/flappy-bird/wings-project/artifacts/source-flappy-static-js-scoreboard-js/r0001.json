@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-static-js-scoreboard-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/scoreboard.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/scoreboard.js",
+    "purpose": "ScoreBoard class: the per-game score counter, never persisted.",
+    "language": "text"
+  },
+  "text": "/**\n * ScoreBoard: the score of the current game only.\n * Design element: class ScoreBoard (package \"Playfield\").\n * Trace: REQ-006, REQ-007\n */\n\nexport class ScoreBoard {\n  constructor() {\n    this.score = 0;\n  }\n\n  increment() {\n    this.score += 1;\n  }\n\n  reset() {\n    this.score = 0;\n  }\n\n  current() {\n    return this.score;\n  }\n}\n",
+  "path": "app/flappy/static/js/scoreboard.js",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254824Z"
+}

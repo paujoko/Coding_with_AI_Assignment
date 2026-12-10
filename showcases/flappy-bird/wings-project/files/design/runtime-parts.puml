@@ -1,0 +1,48 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Player 1" as P1
+actor "Player 2" as P2
+
+node "One machine (localhost, no internet)" {
+  node "Browser (one shared page)" as Browser {
+    component "Game page\nindex.html + style.css" as Page
+    component "Game client\nflappy.js: loop, physics, pipes, collision, score" as Client
+    component "Input routing\nP1: space/up/left click  P2: W/right click" as Input
+  }
+
+  node "Python process: python -m flappy" as PyProc {
+    component "flappy.__main__\nentry point + port argument" as Entry
+    component "GameServer\nhttp.server HTTPServer" as Server
+    component "GameRequestHandler\nGET/HEAD for package assets" as Handler
+    component "AssetCatalog\npath safety + MIME types" as Catalog
+  }
+
+  database "Package assets (read-only)\nstatic/ html, css, js" as Files
+}
+
+P1 --> Page : opens printed URL
+P2 --> Page : same URL, same page
+Input --> Client : flap / restart / mode events per player
+Page --> Client : loads
+Client --> Server : HTTP GET / and /static/* (localhost)
+Server --> Handler : one per request
+Handler --> Catalog : resolve(path)
+Catalog --> Files : read bytes
+Entry --> Server : start(config)
+Server --> Entry : prints local URL
+
+note right of Files
+  No database, no writes, no cookies, nothing
+  sent between machines: scores live only in
+  browser memory for the current game
+  (REQ-007, REQ-011).
+end note
+
+note bottom of Client
+  Both players share this one game loop and the
+  same pipe pairs; every frame is local, so play
+  has no round trip to Python (REQ-010, REQ-013/014).
+end note
+@enduml

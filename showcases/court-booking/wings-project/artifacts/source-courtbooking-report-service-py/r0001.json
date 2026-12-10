@@ -1,0 +1,21 @@
+{
+  "id": "source-courtbooking-report-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/report_service.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/report_service.py",
+    "purpose": "ReportService",
+    "language": "python"
+  },
+  "text": "\"\"\"Court usage report.\n\nImplements: ReportService (usage, bookableHours).\nTrace: REQ-015\n\"\"\"\nfrom datetime import date\nfrom typing import Any\n\nfrom .auth import AuthService\nfrom .config import Config\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import User\n\n\nclass ReportService:\n    \"\"\"Booked hours, bookable hours and utilisation per court; admin only.\"\"\"\n\n    def __init__(self, db: Database, auth: AuthService) -> None:\n        self.db = db\n        self.auth = auth\n\n    def usage(self, user: User, fromDate: date, toDate: date) -> list[dict[str, Any]]:\n        self.auth.requireAdmin(user)\n        if toDate < fromDate:\n            refuse(400, \"The end date must not be before the start date.\")\n        rows: list[dict[str, Any]] = []\n        for court in Config.COURTS:\n            booked = self.db.countBookedHours(court.id, fromDate, toDate)\n            blocked = self.db.countBlockedHours(court.id, fromDate, toDate)\n            bookable = self.bookableHours(fromDate, toDate, blocked)\n            utilisation = round(booked * 100 / bookable, 1) if bookable > 0 else 0.0\n            rows.append({\"courtId\": court.id, \"court\": court.name, \"bookedHours\": booked,\n                         \"bookableHours\": bookable, \"utilisation\": utilisation})\n        return rows\n\n    def bookableHours(self, fromDate: date, toDate: date, blockedHours: int) -> int:\n        days = (toDate - fromDate).days + 1\n        return max(0, days * (Config.CLOSE_HOUR - Config.OPEN_HOUR) - blockedHours)\n",
+  "path": "app/courtbooking/report_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-015"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.227161Z"
+}

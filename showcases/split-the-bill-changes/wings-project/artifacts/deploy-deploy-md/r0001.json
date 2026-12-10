@@ -1,0 +1,19 @@
+{
+  "id": "deploy-deploy-md",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "DEPLOY.md",
+  "revision": 1,
+  "content": {
+    "path": "DEPLOY.md",
+    "purpose": "How to build, run and where the data lives",
+    "language": "text"
+  },
+  "text": "# Deploying Fairshare\n\nFairshare is a small web app for one friend group. It needs only Python 3.12 or newer, with no extra packages.\n\n## Run without Docker\n\n1. macOS / Linux: `./run.sh` (run `chmod +x run.sh` once if needed).\n   Windows PowerShell: `./run.ps1`\n2. Open http://127.0.0.1:8765/ in your browser.\n3. Stop with Ctrl+C.\n\n## Run with Docker\n\n1. Build: `docker build -t fairshare .`\n2. Run: `docker run --rm --network host -v fairshare-data:/data fairshare`\n3. Open http://127.0.0.1:8765/ and stop with Ctrl+C.\n\nThe server listens on 127.0.0.1 only, so a published port (`-p`) cannot reach it. Use `--network host`, which works on Linux. On macOS and Windows, use the start scripts instead.\n\n## Port\n\nThe app uses port 8765 and never shares it. If another program already uses the port, the start stops with the message `Port 8765 is in use`. The scripts accept another port through the `PORT` environment variable (for example `PORT=9000 ./run.sh`).\n\n## Where the data lives\n\n- Start scripts: `fairshare_data.json` in the project folder. Set `FAIRSHARE_DATA` to use another file.\n- Docker: `/data/fairshare_data.json` inside the `fairshare-data` volume, so the data survives container restarts.\n\nTo back up, copy the JSON file.\n\n## Quick check\n\n`python -m fairshare --check` starts the server on a free port, requests the main page and exits.\n",
+  "path": "app/DEPLOY.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-27T08:15:40.469174Z"
+}

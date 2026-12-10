@@ -1,0 +1,22 @@
+{
+  "id": "refined-start-server",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Start server",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Shows the three startup outcomes: first free port among ten, all ten busy, and an exact --port that is busy with no fallback. Invalid --port values are rejected before any bind.",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nUser -> WebServer : python -m package [--port N]\nWebServer -> WebServer : start(explicitPort)\nWebServer -> WebServer : parsePort(text)\nalt --port not a whole number 1 to 65535\n  WebServer --> User : message, exit code non-zero\nelse valid or no --port\n  WebServer -> WebServer : candidatePorts(explicitPort)\n  note right: no --port: 8000 to 8009. With --port: only that port.\n  WebServer -> WebServer : bindFirstFreePort(explicitPort)\n  note right: each try binds 127.0.0.1 only\n  alt a port was bound\n    WebServer --> User : prints http://127.0.0.1:port (port actually bound)\n  else no --port and all ten ports busy\n    WebServer --> User : message all ten ports taken, exit code non-zero\n  else --port busy\n    WebServer --> User : message port N is busy, no fallback, exit code non-zero\n  end\nend\n@enduml\n",
+  "path": "refinement/start-server.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002"
+  ],
+  "author": "agent:refiner",
+  "retired": true,
+  "created_at": "2026-11-27T08:40:21.725157Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-static-js-main-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/main.js",
+  "revision": 1,
+  "content": {
+    "path": "flappy/static/js/main.js",
+    "purpose": "Bootstrap: wires Renderer, Game and InputController together and runs the frame loop.",
+    "language": "text"
+  },
+  "text": "/**\n * main: bootstraps the client and runs the animation frame loop.\n * Design element: component \"Game client flappy.js: game loop, canvas rendering\".\n * Trace: REQ-001, REQ-008, REQ-010, REQ-012\n */\n\nimport { Game } from \"./game.js\";\nimport { Renderer } from \"./renderer.js\";\nimport { InputController } from \"./input.js\";\n\nconst canvas = document.getElementById(\"playfield\");\nconst renderer = new Renderer(canvas);\nconst game = new Game(renderer);\nconst input = new InputController();\n\ninput.onFlap(() => game.handleFlap());\ninput.onRestart(() => game.handleRestart());\ninput.attach(canvas);\n\nlet lastTime = performance.now();\n\nfunction frame(now) {\n  const dt = Math.min((now - lastTime) / 1000, 0.05);\n  lastTime = now;\n  game.step(dt);\n  requestAnimationFrame(frame);\n}\n\nrequestAnimationFrame(frame);\n",
+  "path": "app/flappy/static/js/main.js",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-008",
+    "REQ-010",
+    "REQ-012"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254857Z"
+}

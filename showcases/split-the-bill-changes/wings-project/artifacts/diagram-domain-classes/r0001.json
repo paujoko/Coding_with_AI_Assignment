@@ -1,0 +1,36 @@
+{
+  "id": "diagram-domain-classes",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Domain classes",
+  "revision": 1,
+  "content": {
+    "kind": "class",
+    "rationale": "WebServer is the HTTP layer. It binds to 127.0.0.1 and serves the pages and the JSON API. Ledger holds all the rules, including validation, amounts in whole cents, the equal split, balances and settle-up. Store handles the SQLite persistence. I did not add a separate class for balances or for settlement. Repayment is kept apart from Expense because it is not split. Single-currency formatting is a display rule in the pages.",
+    "level": "simple"
+  },
+  "text": "@startuml\nclass WebServer {\n  +start()\n  +handle(request)\n}\nclass Ledger {\n  +addMember(name)\n  +addExpense(description, amountCents, payerId, date, participantIds)\n  +deleteExpense(id)\n  +addRepayment(payerId, receiverId, amountCents, date)\n  +deleteRepayment(id)\n  +listExpenses()\n  +listRepayments()\n  +balances()\n  +suggestPayments()\n}\nclass Store {\n  +loadAll()\n  +saveMember(member)\n  +saveExpense(expense)\n  +saveRepayment(repayment)\n  +delete(kind, id)\n}\nclass Member {\n  id\n  name\n}\nclass Expense {\n  id\n  description\n  amountCents\n  date\n  +shares()\n}\nclass Repayment {\n  id\n  amountCents\n  date\n}\nWebServer --> Ledger : calls\nLedger --> Store : persists via\nLedger \"1\" o-- \"*\" Member : members\nLedger \"1\" o-- \"*\" Expense : expenses\nLedger \"1\" o-- \"*\" Repayment : repayments\nExpense \"*\" --> \"1\" Member : paid by\nExpense \"*\" --> \"1..*\" Member : shared among\nRepayment \"*\" --> \"1\" Member : from\nRepayment \"*\" --> \"1\" Member : to\n@enduml\n",
+  "path": "design/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-018",
+    "REQ-019"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-26T17:09:44.232077Z"
+}

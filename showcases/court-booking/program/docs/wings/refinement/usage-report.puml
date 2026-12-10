@@ -1,0 +1,26 @@
+@startuml
+actor Admin
+Admin -> ApiHandler : handle(GET /api/report?from=&to=)
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> ReportService : usage(user, fromDate, toDate)
+ReportService -> AuthService : requireAdmin(user)
+alt not admin
+  ReportService --> ApiHandler : refused
+  ApiHandler --> Admin : 403
+else admin
+  ReportService -> Config : courts()
+  Config --> ReportService : court list
+  ReportService -> Config : openingHours()
+  Config --> ReportService : open and close hour
+  loop each court
+    ReportService -> Database : countBookedHours(courtId, fromDate, toDate)
+    Database --> ReportService : bookedHours
+    ReportService -> Database : countBlockedHours(courtId, fromDate, toDate)
+    Database --> ReportService : blockedHours
+    ReportService -> ReportService : bookableHours(openingHoursInRange, blockedHours)
+    ReportService -> ReportService : utilisation(bookedHours, bookableHours)
+  end
+  ReportService --> ApiHandler : rows with court, booked, bookable, percent
+  ApiHandler --> Admin : 200 JSON report
+end
+@enduml

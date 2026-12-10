@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-init-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/__init__.py",
+  "revision": 2,
+  "content": {
+    "path": "flappy/__init__.py",
+    "purpose": "Package root of the Flappy Bird clone; documents the python -m entry point.",
+    "language": "python"
+  },
+  "text": "\"\"\"Flappy Bird clone, served locally by a standard-library HTTP server.\n\nDesign element: package root (component \"python -m flappy\").\nTrace: REQ-001, REQ-011\n\"\"\"\n\nfrom __future__ import annotations\n\n__version__ = \"2.0.0\"\n",
+  "path": "app/flappy/__init__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883219Z"
+}

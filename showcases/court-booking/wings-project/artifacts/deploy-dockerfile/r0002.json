@@ -1,0 +1,19 @@
+{
+  "id": "deploy-dockerfile",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "Dockerfile",
+  "revision": 2,
+  "content": {
+    "path": "Dockerfile",
+    "purpose": "Container image for the court booking server with the SQLite file on a volume",
+    "language": "text"
+  },
+  "text": "FROM python:3.12-slim\n\nENV PYTHONUNBUFFERED=1 \\\n    PYTHONDONTWRITEBYTECODE=1\n\nWORKDIR /app\n\nCOPY courtbooking/ ./courtbooking/\nCOPY docker_entry.py ./docker_entry.py\n\n# The SQLite file lives here; mount a volume on it to keep the data.\nVOLUME [\"/data\"]\n\nEXPOSE 8000\n\n# Fixed port inside the container; publish it with -p. Extra arguments (for example\n# --admin-user and --admin-password) can be appended to `docker run`.\nENTRYPOINT [\"python\", \"docker_entry.py\", \"--port\", \"8000\", \"--db\", \"/data/courtbooking.db\"]\n",
+  "path": "app/Dockerfile",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-12-10T13:15:30.097690Z"
+}

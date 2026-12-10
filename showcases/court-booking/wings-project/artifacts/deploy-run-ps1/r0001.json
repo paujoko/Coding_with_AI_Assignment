@@ -1,0 +1,19 @@
+{
+  "id": "deploy-run-ps1",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "run.ps1",
+  "revision": 1,
+  "content": {
+    "path": "run.ps1",
+    "purpose": "Start the program on Windows PowerShell",
+    "language": "text"
+  },
+  "text": "# Starts the court booking server. Extra arguments are passed on, e.g. .\\run.ps1 --port 8080\nSet-Location -Path $PSScriptRoot\n\n$py = Get-Command python -ErrorAction SilentlyContinue\nif (-not $py) {\n    $py = Get-Command py -ErrorAction SilentlyContinue\n}\nif (-not $py) {\n    Write-Error \"Python 3.12 or newer is required but was not found.\"\n    exit 1\n}\n\n& $py.Source -m courtbooking @args\nexit $LASTEXITCODE\n",
+  "path": "app/run.ps1",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-12-01T14:33:06.292325Z"
+}

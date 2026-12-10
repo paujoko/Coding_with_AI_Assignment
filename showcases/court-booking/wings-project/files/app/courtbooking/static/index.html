@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Sign-in and registration page. Trace: REQ-001, REQ-002, REQ-003 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Court booking - sign in</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Tennis club court booking</h1></header>
+<main class="narrow">
+  <div id="msg" role="alert"></div>
+  <section>
+    <h2>Sign in</h2>
+    <form id="signin">
+      <label>Username <input name="username" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+  <section>
+    <h2>New member</h2>
+    <form id="register">
+      <label>Username <input name="username" required minlength="3" maxlength="30"></label>
+      <label>Password <input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
+      <button type="submit">Create account</button>
+    </form>
+  </section>
+</main>
+<script src="/signin.js"></script>
+</body>
+</html>

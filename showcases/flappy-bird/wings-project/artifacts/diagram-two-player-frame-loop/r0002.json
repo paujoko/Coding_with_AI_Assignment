@@ -1,0 +1,28 @@
+{
+  "id": "diagram-two-player-frame-loop",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Two-player frame loop",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The frame loop is the heart of the game and shows the two versus rules that single-player does not exercise: flap input reaches only the addressed live bird, and a collision ends only that bird's run, with the match reaching Over only when no bird flies. Per-pipe scoring is guarded by PipePair.markScored so a pipe counts once per bird, and the same loop covers solo play with one bird and one scoreboard. Alternatives rejected: one sequence per mode (the loop is shared) and modelling end-of-run inside CollisionDetector (it is only a pure test; Game owns the match outcome)."
+  },
+  "text": "@startuml\nactor PlayerOne\nactor PlayerTwo\nparticipant \"InputController\" as InputController\nparticipant \"Game\" as Game\nparticipant \"Bird\" as Bird\nparticipant \"PipeSpawner\" as PipeSpawner\nparticipant \"PipePair\" as PipePair\nparticipant \"CollisionDetector\" as CollisionDetector\nparticipant \"ScoreBoard\" as ScoreBoard\nparticipant \"Renderer\" as Renderer\n\n== PLAYING: flap input is routed to one bird only (REQ-002, REQ-003, REQ-013, REQ-014) ==\nPlayerOne -> InputController : space / up arrow / left-half click\nPlayerTwo -> InputController : W key / right-half click\nInputController -> InputController : resolveFlapPlayer(event, mode)\nInputController -> Game : handleFlap(player)\nactivate Game\nalt that player's bird is still alive\n  Game -> Bird : flap()\n  Bird --> Game : velocity set upward\nelse that player's run has already ended\n  Game -> Bird : isAlive()\n  Bird --> Game : false\n  note right of Game : input ignored for the rest of the game\nend\n\n== PLAYING: one animation frame (REQ-004, REQ-005, REQ-006, REQ-010) ==\nloop every animation frame (about 16 ms)\n  Game -> Game : step(dt)\n  Game -> Bird : update(dt)\n  Game -> PipeSpawner : update(dt)\n  PipeSpawner -> PipeSpawner : spawn()\n  PipeSpawner -> PipePair : update(dt)\n  Game -> PipeSpawner : pipes()\n  PipeSpawner --> Game : active pipe pairs\n  loop for each bird still flying\n    Game -> PipePair : markScored()\n    PipePair --> Game : true on the first pass only\n    Game -> ScoreBoard : increment()\n  end\n  Game -> CollisionDetector : detect(bird, pipes, playfieldHeight)\n  CollisionDetector --> Game : CollisionOutcome\n  alt outcome is PIPE, GROUND or CEILING\n    Game -> Bird : die()\n    Bird --> Game : frozen at collision point\n    Game -> Game : endRun(player)\n  end\nend\n\n== PLAYING to OVER (REQ-005, REQ-007, REQ-013, REQ-014) ==\nalt every bird's run has ended\n  Game -> Game : endGame()\n  Game -> Game : winner()\n  Game -> Renderer : drawGameOver(scoreBoards, winner)\nelse at least one bird is still flying\n  Game -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)\nend\ndeactivate Game\n@enduml\n",
+  "path": "design/two-player-frame-loop.puml",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-010",
+    "REQ-013",
+    "REQ-014"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:14:52.759951Z"
+}

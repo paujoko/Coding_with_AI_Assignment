@@ -1,0 +1,23 @@
+{
+  "id": "source-flappy-static-style-css",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/style.css",
+  "revision": 2,
+  "content": {
+    "path": "flappy/static/style.css",
+    "purpose": "Page styling: toolbar with the mode buttons, canvas scaled to the window.",
+    "language": "text"
+  },
+  "text": "/* Page styling for the Flappy Bird playfield and the mode toolbar.\n   Design element: \"Game page index.html + CSS\" (component diagram).\n   Trace: REQ-010, REQ-011, REQ-012 */\n\n:root {\n  color-scheme: dark;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml,\nbody {\n  margin: 0;\n  height: 100%;\n  overflow: hidden;\n  background: #0d1419;\n  font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif;\n}\n\nbody {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n.toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  padding: 10px 16px;\n  background: #0a1116;\n  border-bottom: 1px solid #1e2c36;\n}\n\n.brand {\n  margin-right: 8px;\n  font-weight: 700;\n  letter-spacing: 0.12em;\n  font-size: 14px;\n  color: #7ddb55;\n}\n\n.toolbar button {\n  padding: 8px 14px;\n  border-radius: 999px;\n  border: 1px solid #2b3f4c;\n  background: #132029;\n  color: #d7e6ee;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.toolbar button:hover,\n.toolbar button:focus-visible {\n  border-color: #7ddb55;\n  outline: none;\n}\n\n.toolbar button.active {\n  background: #7ddb55;\n  border-color: #7ddb55;\n  color: #0b1a0b;\n}\n\n.restart-button {\n  margin-left: 8px;\n}\n\n.stage {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 1 1 auto;\n  width: 100vw;\n  min-height: 0;\n}\n\ncanvas#playfield {\n  display: block;\n  height: 100%;\n  width: auto;\n  max-width: 100vw;\n  border-radius: 8px;\n  box-shadow: 0 0 48px rgba(0, 0, 0, 0.65);\n  touch-action: manipulation;\n  cursor: pointer;\n}\n",
+  "path": "app/flappy/static/style.css",
+  "defines": [],
+  "covers": [
+    "REQ-010",
+    "REQ-011",
+    "REQ-012"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883426Z"
+}

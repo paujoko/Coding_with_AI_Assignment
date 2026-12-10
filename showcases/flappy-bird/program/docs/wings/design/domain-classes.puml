@@ -1,0 +1,192 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "Server - Python 3.12, standard library only" {
+  class AppConfig {
+    - host : str
+    - port : int
+    + parse(argv : list) : AppConfig
+    + defaultPort() : int
+  }
+
+  class GameServer {
+    - host : str
+    - port : int
+    - catalog : AssetCatalog
+    + __init__(config : AppConfig)
+    + start() : None
+    + serveForever() : None
+    + stop() : None
+    + url() : str
+  }
+
+  class GameRequestHandler {
+    - catalog : AssetCatalog
+    + do_GET() : None
+    + do_HEAD() : None
+    - sendAsset(path : str) : None
+  }
+
+  class AssetCatalog {
+    - root : Path
+    + resolve(path : str) : Asset
+    + contentType(path : str) : str
+  }
+
+  class Asset {
+    + body : bytes
+    + mediaType : str
+    + found : bool
+  }
+}
+
+package "Playfield - browser JavaScript, canvas" {
+  class Game {
+    - state : GameState
+    - mode : GameMode
+    - width : int
+    - height : int
+    - birds : List
+    - scoreBoards : List
+    + selectMode(mode : GameMode) : None
+    + start() : None
+    + handleFlap(player : int) : None
+    + handleRestart() : None
+    + step(dt : float) : None
+    + reset() : None
+    + endRun(player : int) : None
+    + endGame() : None
+    + getState() : GameState
+    + isOver() : bool
+    + activePlayerCount() : int
+    + winner() : MatchResult
+  }
+
+  class Bird {
+    - playerIndex : int
+    - y : float
+    - velocity : float
+    - radius : float
+    - alive : bool
+    + flap() : None
+    + update(dt : float) : None
+    + bounds() : Rect
+    + die() : None
+    + isAlive() : bool
+  }
+
+  class PipeSpawner {
+    - spawnTimer : float
+    - interval : float
+    - speed : float
+    - active : List
+    + update(dt : float) : None
+    + spawn() : PipePair
+    + pipes() : List
+    + reset() : None
+  }
+
+  class PipePair {
+    - x : float
+    - gapTop : float
+    - gapHeight : float
+    - scored : bool
+    + update(dt : float) : None
+    + bounds() : List
+    + isOffScreen() : bool
+    + markScored() : bool
+  }
+
+  class CollisionDetector {
+    + detect(bird : Bird, pipes : List, playfieldHeight : float) : CollisionOutcome
+  }
+
+  class ScoreBoard {
+    - playerIndex : int
+    - score : int
+    + increment() : None
+    + reset() : None
+    + current() : int
+    + label() : str
+  }
+
+  class Renderer {
+    + draw(birds : List, pipes : List, scoreBoards : List, state : GameState, mode : GameMode) : None
+    + drawStartHint() : None
+    + drawGameOver(scoreBoards : List, winner : MatchResult) : None
+    + drawControls(mode : GameMode) : None
+    + resize(scale : float) : None
+  }
+
+  class InputController {
+    + attach(target : Canvas) : None
+    + onFlap(handler : Callable) : None
+    + onRestart(handler : Callable) : None
+    + onModeSelect(handler : Callable) : None
+    + resolveFlapPlayer(event : Event, mode : GameMode) : int
+  }
+
+  enum GameState {
+    READY
+    PLAYING
+    OVER
+  }
+
+  enum GameMode {
+    SINGLE
+    VERSUS
+  }
+
+  enum CollisionOutcome {
+    NONE
+    PIPE
+    GROUND
+    CEILING
+  }
+
+  enum MatchResult {
+    NONE
+    PLAYER1
+    PLAYER2
+    TIE
+  }
+}
+
+AppConfig ..> GameServer : configures
+GameServer *-- GameRequestHandler : instantiates per request
+GameServer o-- AssetCatalog
+GameRequestHandler --> AssetCatalog : resolves
+AssetCatalog ..> Asset : produces
+
+Game "1" *-- "1..2" Bird : flies
+Game "1" *-- "1..2" ScoreBoard : keeps one per bird
+Game "1" *-- "1" PipeSpawner : drives
+PipeSpawner "1" o-- "0..*" PipePair : owns
+Game "1" *-- "1" CollisionDetector : asks
+Game "1" *-- "1" Renderer : draws through
+InputController --> Game : handleFlap(player) / handleRestart / selectMode
+Game --> GameState : state
+Game --> GameMode : mode
+CollisionDetector ..> CollisionOutcome : returns
+Game ..> MatchResult : winner()
+
+note bottom of Game
+  One Game instance per page load.
+  In SINGLE mode birds/scoreBoards hold
+  one element, in VERSUS two: the same
+  classes drive both modes, so REQ-013 and
+  its duplicate REQ-014 need no extra class.
+end note
+
+note bottom of Bird
+  A bird whose run ended keeps its last
+  position (drawn dimmed) and ignores
+  flap() for the rest of the game.
+end note
+
+note bottom of AssetCatalog
+  Serves package files only; no writes,
+  no network beyond localhost.
+end note
+@enduml

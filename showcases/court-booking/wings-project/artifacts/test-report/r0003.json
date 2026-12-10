@@ -1,0 +1,277 @@
+{
+  "id": "test-report",
+  "kind": "test_report",
+  "phase": "testing",
+  "title": "Test results",
+  "revision": 3,
+  "content": {
+    "tests": [
+      {
+        "name": "test_req_001_server_serves_sign_in_page",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_002_register_stores_hashed_password_and_rejects_duplicates",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-002"
+      },
+      {
+        "name": "test_req_003_sign_in_out_and_protected_pages",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-003"
+      },
+      {
+        "name": "test_req_004_single_initial_admin_is_created_once",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-004"
+      },
+      {
+        "name": "test_req_005_availability_grid_shows_every_court_and_slot",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-005"
+      },
+      {
+        "name": "test_req_006_book_free_slot_and_refuse_invalid_times",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-006"
+      },
+      {
+        "name": "test_req_007_slot_can_have_only_one_active_booking",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-007"
+      },
+      {
+        "name": "test_req_008_my_bookings_lists_bookings_waiting_and_maintenance_cancellations",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-008"
+      },
+      {
+        "name": "test_req_009_cancel_own_future_booking_only",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-009"
+      },
+      {
+        "name": "test_req_010_011_join_and_leave_waiting_list",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-010"
+      },
+      {
+        "name": "test_req_012_cancelling_promotes_the_first_waiting_member",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-012"
+      },
+      {
+        "name": "test_req_013_014_admin_blocks_and_removes_a_block",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-013"
+      },
+      {
+        "name": "test_req_015_usage_report_counts_booked_and_bookable_hours",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-015"
+      },
+      {
+        "name": "test_req_017_bookings_waiting_and_notices_survive_a_reopen",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-017"
+      },
+      {
+        "name": "test_req_019_weekly_limit_is_three_active_bookings",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-019"
+      },
+      {
+        "name": "test_req_020_promotion_skips_members_over_the_limit",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-020"
+      },
+      {
+        "name": "test_req_021_cancellation_cutoff_is_24_hours",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-021"
+      },
+      {
+        "name": "test_req_022_023_promotion_notice_is_shown_until_dismissed",
+        "classname": "tests.test_courtbooking",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/test_courtbooking.py",
+        "where": [],
+        "runner": "pytest",
+        "requirement": "REQ-022"
+      },
+      {
+        "name": "REQ-005 availability cell statuses map to the right action and label",
+        "classname": "tests/cellrules.test.js",
+        "outcome": "passed",
+        "message": "",
+        "path": "tests/cellrules.test.js",
+        "where": [],
+        "runner": "node",
+        "requirement": "REQ-005"
+      }
+    ],
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "green": true,
+    "verified": {
+      "REQ-001": "partial",
+      "REQ-002": "passed",
+      "REQ-003": "passed",
+      "REQ-004": "passed",
+      "REQ-005": "passed",
+      "REQ-006": "passed",
+      "REQ-007": "passed",
+      "REQ-008": "passed",
+      "REQ-009": "passed",
+      "REQ-010": "passed",
+      "REQ-012": "passed",
+      "REQ-013": "passed",
+      "REQ-015": "passed",
+      "REQ-017": "passed",
+      "REQ-019": "passed",
+      "REQ-020": "passed",
+      "REQ-021": "passed",
+      "REQ-022": "partial"
+    },
+    "verification": {
+      "total": 23,
+      "verified": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-012",
+        "REQ-013",
+        "REQ-015",
+        "REQ-017",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021"
+      ],
+      "partial": [
+        "REQ-001",
+        "REQ-022"
+      ],
+      "not_met": [],
+      "failing": [],
+      "skipped": [],
+      "no_result": [
+        "REQ-011",
+        "REQ-014",
+        "REQ-016",
+        "REQ-018",
+        "REQ-023"
+      ],
+      "summary": "16 of 23 requirements verified by a passing test; 5 without a test result; 2 only partly tested."
+    },
+    "node": {
+      "ran": true,
+      "files": 1,
+      "reason": null,
+      "seconds": 0.18
+    },
+    "exit_code": 0,
+    "seconds": 6.41,
+    "output": "..................                                                       [100%]\r\n18 passed in 4.69s\r\n\n\n"
+  },
+  "text": "# Test results\n\n19 passed, 0 failed, 0 errors (6.4 s).\n\n16 of 23 requirements verified by a passing test; 5 without a test result; 2 only partly tested.\n\n1 JavaScript test ran with node.\n\n- PASSED test_req_001_server_serves_sign_in_page\n- PASSED test_req_002_register_stores_hashed_password_and_rejects_duplicates\n- PASSED test_req_003_sign_in_out_and_protected_pages\n- PASSED test_req_004_single_initial_admin_is_created_once\n- PASSED test_req_005_availability_grid_shows_every_court_and_slot\n- PASSED test_req_006_book_free_slot_and_refuse_invalid_times\n- PASSED test_req_007_slot_can_have_only_one_active_booking\n- PASSED test_req_008_my_bookings_lists_bookings_waiting_and_maintenance_cancellations\n- PASSED test_req_009_cancel_own_future_booking_only\n- PASSED test_req_010_011_join_and_leave_waiting_list\n- PASSED test_req_012_cancelling_promotes_the_first_waiting_member\n- PASSED test_req_013_014_admin_blocks_and_removes_a_block\n- PASSED test_req_015_usage_report_counts_booked_and_bookable_hours\n- PASSED test_req_017_bookings_waiting_and_notices_survive_a_reopen\n- PASSED test_req_019_weekly_limit_is_three_active_bookings\n- PASSED test_req_020_promotion_skips_members_over_the_limit\n- PASSED test_req_021_cancellation_cutoff_is_24_hours\n- PASSED test_req_022_023_promotion_notice_is_shown_until_dismissed\n- PASSED REQ-005 availability cell statuses map to the right action and label",
+  "path": "reports/test-results.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:pytest",
+  "retired": false,
+  "created_at": "2026-12-10T13:14:45.486423Z"
+}

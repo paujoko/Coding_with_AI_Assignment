@@ -1,0 +1,19 @@
+@startuml
+start
+:BalanceCalculator computes net balance of every member;
+:Keep members with non-zero balance;
+if (Any non-zero balance?) then (no)
+  :Show "nothing is owed";
+  stop
+else (yes)
+  if (10 members or fewer?) then (yes)
+    :Split into the most groups whose balances sum to zero (exact search);
+  else (no)
+    :Treat all non-zero members as one group;
+  endif
+  :In each group repeatedly match the largest debtor with the largest creditor;
+  :Each payment settles at least one member;
+  :Show suggested payments (payer, receiver, amount);
+endif
+stop
+@enduml

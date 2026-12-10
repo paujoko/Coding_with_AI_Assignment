@@ -1,0 +1,21 @@
+{
+  "id": "refined-admin-blocks-a-court",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Admin blocks a court",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Range validation through BlockPolicy, then one transaction cancels bookings with the block id recorded and clears waiting lists; no cutoff is consulted.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Admin\nAdmin -> ApiHandler : handle(POST /api/blocks)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> BlockService : createBlock(user, courtId, start, end, reason)\nBlockService -> AuthService : requireAdmin(user)\nalt user is not admin\n  BlockService --> ApiHandler : refused\n  ApiHandler --> Admin : 403\nelse admin\n  BlockService -> BlockPolicy : checkRange(courtId, start, end)\n  alt invalid range\n    BlockService --> ApiHandler : validation error\n    ApiHandler --> Admin : 400 reason\n  else valid\n    BlockService -> Database : transaction()\n    BlockService -> Database : insertBlock(courtId, start, end, reason)\n    Database --> BlockService : Block\n    BlockService -> Database : findActiveBookingsInRange(courtId, start, end)\n    loop each booking in range (cutoff not applied)\n      BlockService -> Database : markCancelled(bookingId, \"maintenance\", block.id)\n    end\n    BlockService -> Database : deleteWaitingInRange(courtId, start, end)\n    BlockService --> ApiHandler : Block\n    ApiHandler --> Admin : 201 Block\n  end\nend\n@enduml\n",
+  "path": "refinement/admin-blocks-a-court.puml",
+  "defines": [],
+  "covers": [
+    "REQ-013"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

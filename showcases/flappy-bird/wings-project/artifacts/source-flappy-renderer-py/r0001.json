@@ -1,0 +1,24 @@
+{
+  "id": "source-flappy-renderer-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/renderer.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/renderer.py",
+    "purpose": "Renderer: headless mirror of the canvas view (playfield, scores, controls, results) for the Playfield class contract.",
+    "language": "python"
+  },
+  "text": "\"\"\"Renderer: headless mirror of the canvas view (playfield, scores, controls, results).\n\nDesign element: class Renderer (package \"Playfield\"), mirrored by\nstatic/js/renderer.js where the real drawing happens on a canvas.\nTrace: REQ-006, REQ-007, REQ-009, REQ-013\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:  # pragma: no cover - typing only\n    from .bird import Bird\n    from .game import GameMode, GameState, MatchResult\n    from .pipes import PipePair\n    from .scoreboard import ScoreBoard\n\n_MAX_FRAMES = 8\n\n\nclass Renderer:\n    \"\"\"Keeps the last few frames as records so the view code runs without a browser.\"\"\"\n\n    def __init__(self, canvas: object | None = None) -> None:\n        self._canvas = canvas\n        self._scale = 1.0\n        self._frames: list[dict[str, object]] = []\n\n    def draw(\n        self,\n        birds: list[\"Bird\"],\n        pipes: list[\"PipePair\"],\n        scoreBoards: list[\"ScoreBoard\"],\n        state: \"GameState\",\n        mode: \"GameMode\",\n    ) -> None:\n        \"\"\"Record one frame of play: birds, pipes, scores, state and mode.\"\"\"\n        self._remember(\n            {\n                \"kind\": \"frame\",\n                \"state\": state,\n                \"mode\": mode,\n                \"birds\": [bird.playerIndex for bird in birds],\n                \"alive\": [bird.isAlive() for bird in birds],\n                \"scores\": [board.current() for board in scoreBoards],\n                \"pipes\": len(pipes),\n            }\n        )\n        self.drawControls(mode)\n        if state.name == \"READY\":\n            self.drawStartHint()\n\n    def drawStartHint(self) -> None:\n        \"\"\"The start state: choose a mode (1 / 2) and flap to begin.\"\"\"\n        self._remember({\"kind\": \"startHint\"})\n\n    def drawGameOver(self, scoreBoards: list[\"ScoreBoard\"], winner: \"MatchResult\") -> None:\n        \"\"\"The results screen: current-game scores plus the winner or a tie.\"\"\"\n        self._remember(\n            {\n                \"kind\": \"gameOver\",\n                \"scores\": [board.current() for board in scoreBoards],\n                \"labels\": [board.label() for board in scoreBoards],\n                \"winner\": winner,\n            }\n        )\n\n    def drawControls(self, mode: \"GameMode | None\") -> None:\n        \"\"\"The on-screen control legend for the active mode.\"\"\"\n        self._remember({\"kind\": \"controls\", \"mode\": mode})\n\n    def resize(self, scale: float) -> None:\n        \"\"\"Remember the device scale used for the canvas.\"\"\"\n        self._scale = max(1.0, min(float(scale), 3.0))\n\n    def _remember(self, frame: dict[str, object]) -> None:\n        self._frames.append(frame)\n        del self._frames[:-_MAX_FRAMES]\n",
+  "path": "app/flappy/renderer.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-009",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883384Z"
+}

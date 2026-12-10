@@ -1,0 +1,21 @@
+{
+  "id": "diagram-settle-up-suggestion",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Settle-up suggestion",
+  "revision": 3,
+  "content": {
+    "kind": "activity",
+    "rationale": "Unchanged. Total spending does not affect balances or settle-up, since the total is a separate sum over expenses.",
+    "level": "simple"
+  },
+  "text": "@startuml\nstart\n:Compute net balance of every member;\n:Keep members with non-zero balance;\nif (Any non-zero balance?) then (no)\n  :Show \"nothing is owed\";\n  stop\nelse (yes)\n  if (10 members or fewer?) then (yes)\n    :Split into the most groups whose balances sum to zero (exact search);\n  else (no)\n    :Treat all non-zero members as one group;\n  endif\n  :In each group repeatedly match the largest debtor with the largest creditor;\n  :Each payment settles at least one member;\n  :Show suggested payments (payer, receiver, amount);\nendif\nstop\n@enduml\n",
+  "path": "design/settle-up-suggestion.puml",
+  "defines": [],
+  "covers": [
+    "REQ-012"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-28T10:04:38.134814Z"
+}

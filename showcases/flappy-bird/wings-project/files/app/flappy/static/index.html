@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <span class="brand">FLAPPY BIRD</span>
+    <button type="button" class="mode-button active" data-mode="SINGLE"
+            aria-pressed="true">1 &middot; Solo</button>
+    <button type="button" class="mode-button" data-mode="VERSUS"
+            aria-pressed="false">2 &middot; Two players (versus)</button>
+    <button type="button" class="restart-button" id="restart">Restart (Enter)</button>
+  </header>
+  <main class="stage">
+    <canvas id="playfield" width="480" height="720"
+            aria-label="Flappy Bird playfield"></canvas>
+  </main>
+  <script type="module" src="static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "source-courtbooking-init-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/__init__.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/__init__.py",
+    "purpose": "Package root",
+    "language": "python"
+  },
+  "text": "\"\"\"Court booking package.\n\nImplements: package root of the court booking system (Runtime components).\nTrace: REQ-001\n\"\"\"\n",
+  "path": "app/courtbooking/__init__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.225866Z"
+}

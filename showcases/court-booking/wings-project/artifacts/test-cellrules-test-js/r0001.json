@@ -1,0 +1,21 @@
+{
+  "id": "test-cellrules-test-js",
+  "kind": "test_file",
+  "phase": "testing",
+  "title": "tests/cellrules.test.js",
+  "revision": 1,
+  "content": {
+    "path": "tests/cellrules.test.js",
+    "purpose": "Checks the pure availability cell rules (action and label per status) used by the grid.",
+    "language": "javascript"
+  },
+  "text": "const test = require(\"node:test\");\nconst assert = require(\"node:assert/strict\");\nconst { cellAction, cellLabel } = require(\"../courtbooking/static/cellrules.js\");\n\ntest(\"REQ-005 cell status decides the label and the allowed action\", () => {\n  assert.equal(cellLabel({ status: \"free\", waitingCount: 0 }), \"Free\");\n  assert.equal(cellLabel({ status: \"mine\", waitingCount: 0 }), \"Booked by me\");\n  assert.match(cellLabel({ status: \"blocked\", waitingCount: 0 }), /Blocked/);\n  assert.match(cellLabel({ status: \"booked\", waitingCount: 2, myWaitingPosition: 2 }), /2 waiting.*#2/);\n  assert.equal(cellAction({ status: \"free\", past: false }), \"book\");\n  assert.equal(cellAction({ status: \"mine\", past: false }), \"cancel\");\n  assert.equal(cellAction({ status: \"booked\", past: false }), \"join\");\n  assert.equal(cellAction({ status: \"booked\", past: false, myWaitingId: 5 }), \"leave\");\n  assert.equal(cellAction({ status: \"blocked\", past: false }), \"none\");\n  assert.equal(cellAction({ status: \"free\", past: true }), \"none\");\n});\n",
+  "path": "app/tests/cellrules.test.js",
+  "defines": [],
+  "covers": [
+    "REQ-005"
+  ],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-12-01T14:24:14.967225Z"
+}

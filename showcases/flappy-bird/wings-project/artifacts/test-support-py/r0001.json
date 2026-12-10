@@ -1,0 +1,21 @@
+{
+  "id": "test-support-py",
+  "kind": "test_file",
+  "phase": "testing",
+  "title": "tests/support.py",
+  "revision": 1,
+  "content": {
+    "path": "tests/support.py",
+    "purpose": "Helpers: start/stop a real GameServer on a free port and send raw HTTP requests to it.",
+    "language": "python"
+  },
+  "text": "\"\"\"Helpers shared by the tests: a real GameServer on a free port plus a small HTTP client.\"\"\"\n\nfrom __future__ import annotations\n\nimport http.client\nimport socket\nimport threading\nimport time\nfrom pathlib import Path\n\nfrom flappy.config import AppConfig\nfrom flappy.server import GameServer\n\nREPO_ROOT = Path(__file__).resolve().parents[1]\n\n\ndef start_server(host: str = \"127.0.0.1\", port: int = 0) -> tuple[GameServer, threading.Thread]:\n    \"\"\"Bind a server on a free port and serve it from a background thread.\"\"\"\n    server = GameServer(AppConfig(host=host, port=port))\n    server.start()\n    thread = threading.Thread(target=server.serveForever, name=\"flappy-test\", daemon=True)\n    thread.start()\n    _wait_until_listening(server.host, server.port)\n    return server, thread\n\n\ndef stop_server(server: GameServer, thread: threading.Thread) -> None:\n    server.stop()\n    thread.join(timeout=5)\n\n\ndef _wait_until_listening(host: str, port: int, timeout: float = 5.0) -> None:\n    deadline = time.monotonic() + timeout\n    while time.monotonic() < deadline:\n        try:\n            with socket.create_connection((host, port), timeout=0.25):\n                return\n        except OSError:\n            time.sleep(0.02)\n    raise RuntimeError(f\"server did not start listening on {host}:{port}\")\n\n\ndef request(server: GameServer, path: str = \"/\", method: str = \"GET\") -> tuple[int, dict, bytes]:\n    \"\"\"Send one request to the running server and return status, headers and body.\"\"\"\n    conn = http.client.HTTPConnection(server.host, server.port, timeout=5)\n    try:\n        conn.request(method, path)\n        response = conn.getresponse()\n        body = response.read()\n        headers = {name.lower(): value for name, value in response.getheaders()}\n        return response.status, headers, body\n    finally:\n        conn.close()\n",
+  "path": "app/tests/support.py",
+  "defines": [],
+  "covers": [
+    "REQ-001"
+  ],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-11-23T12:02:38.419958Z"
+}

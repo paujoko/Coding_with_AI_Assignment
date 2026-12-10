@@ -1,0 +1,23 @@
+{
+  "id": "refined-server-start-up",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Server start-up",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Schema init, one-time admin creation guarded by countAdmins, then the periodic purge task (F5) before the server prints the local URL.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Operator\nOperator -> App : main(args)\nApp -> Database : open(path)\nApp -> Database : initSchema()\nApp -> AuthService : ensureInitialAdmin(username, password)\nAuthService -> Database : countAdmins()\nopt no admin exists\n  AuthService -> Database : insertUser(username, passwordHash, \"admin\")\nend\nApp -> WaitingListService : purgePast()\nApp -> App : startPurgeTask()\nApp -> App : serve()\nApp --> Operator : prints local URL\n@enduml\n",
+  "path": "refinement/server-start-up.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-004",
+    "REQ-017"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

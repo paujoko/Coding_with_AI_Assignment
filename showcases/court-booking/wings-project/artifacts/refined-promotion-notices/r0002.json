@@ -1,0 +1,22 @@
+{
+  "id": "refined-promotion-notices",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Promotion notices",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Undismissed notices are stored in SQLite and re-served on every page, and dismissal marks only the given notice so other notices stay visible.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : handle(GET /api/notices)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> NoticeService : listUndismissed(user)\nNoticeService -> Database : listNotices(userId)\nNoticeService --> ApiHandler : notices\nApiHandler --> Member : notice banner per undismissed notice\nMember -> ApiHandler : handle(POST /api/notices/id/dismiss)\nApiHandler -> NoticeService : dismiss(user, noticeId)\nNoticeService -> Database : markDismissed(noticeId, userId)\nApiHandler --> Member : 200 OK\n@enduml\n",
+  "path": "refinement/promotion-notices.puml",
+  "defines": [],
+  "covers": [
+    "REQ-022",
+    "REQ-023"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

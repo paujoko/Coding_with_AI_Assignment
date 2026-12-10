@@ -1,0 +1,26 @@
+{
+  "id": "refined-record-expense",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Record expense",
+  "revision": 5,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Unchanged: the expense flow does not use currencySymbol().",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Money\nparticipant Ledger\nparticipant Expense\nparticipant Store\nparticipant BalanceCalculator\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Money : parse(amountText)\nMoney --> WebServer : amountCents or error\nWebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\nalt Ledger finds errors\n  Ledger --> WebServer : list of (field, message)\n  WebServer --> User : 400 messages, form keeps typed values\nelse input valid\n  Ledger -> Expense : create(description, amountCents, payerId, date, participantIds)\n  Ledger -> Store : saveExpense(expense)\n  Ledger --> WebServer : expense\n  WebServer -> BalanceCalculator : balances()\n  BalanceCalculator -> Ledger : listMembers()\n  BalanceCalculator -> Ledger : listExpenses()\n  BalanceCalculator -> Ledger : listRepayments()\n  loop each expense\n    BalanceCalculator -> Expense : shares()\n    Expense --> BalanceCalculator : map memberId to cents\n  end\n  BalanceCalculator --> WebServer : balance per member\n  WebServer -> Ledger : totalSpent()\n  Ledger --> WebServer : total in cents\n  WebServer --> User : expense list, balances and total at top of page\nend\n@enduml\n",
+  "path": "refinement/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-019",
+    "REQ-020"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-28T10:17:18.907956Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "test-test-client-assets-py",
+  "kind": "test_file",
+  "phase": "testing",
+  "title": "tests/test_client_assets.py",
+  "revision": 1,
+  "content": {
+    "path": "tests/test_client_assets.py",
+    "purpose": "Static checks on the served client: ES modules load from the local server, control hints exist, nothing is persisted or fetched externally.",
+    "language": "python"
+  },
+  "text": "\"\"\"The served client: modules load locally, hints exist, no persistence, no remote calls.\n\nThese are source-level checks only; the running game is not executed here.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport pytest\n\nfrom flappy.catalog import AssetCatalog\n\nfrom support import request\n\nMODULES = [\n    \"static/js/main.js\",\n    \"static/js/game.js\",\n    \"static/js/bird.js\",\n    \"static/js/pipes.js\",\n    \"static/js/collision.js\",\n    \"static/js/scoreboard.js\",\n    \"static/js/renderer.js\",\n    \"static/js/input.js\",\n    \"static/js/constants.js\",\n]\n\nPERSISTENCE_MARKERS = (\"localstorage\", \"sessionstorage\", \"document.cookie\", \"indexeddb\")\nREMOTE_MARKERS = (\"fetch(\", \"xmlhttprequest\", \"websocket\", \"http://\", \"https://\")\n\n\ndef _source(relative: str) -> str:\n    asset = AssetCatalog().resolve(\"/\" + relative)\n    assert asset.found is True, relative\n    return asset.body.decode(\"utf-8\")\n\n\n@pytest.mark.parametrize(\"relative\", MODULES)\ndef test_req_001_every_client_module_is_served_as_javascript(server, relative):\n    status, headers, body = request(server, \"/\" + relative)\n    assert status == 200\n    assert headers[\"content-type\"].startswith(\"text/javascript\")\n    assert body\n\n\ndef test_req_001_page_boots_the_client_and_animation_loop():\n    page = _source(\"static/index.html\")\n    main = _source(\"static/js/main.js\")\n    assert 'type=\"module\"' in page\n    assert \"getElementById(\\\"playfield\\\")\" in main\n    assert \"requestAnimationFrame\" in main\n\n\ndef test_req_001_renderer_draws_a_start_state():\n    renderer = _source(\"static/js/renderer.js\")\n    assert \"drawStartHint\" in renderer\n    assert \"READY\" in renderer\n    assert \"GameState\" in renderer\n\n\ndef test_req_009_control_hints_are_part_of_the_served_client():\n    renderer = _source(\"static/js/renderer.js\")\n    assert \"drawControls\" in renderer\n    upper = renderer.upper()\n    assert \"FLAP\" in upper\n    assert \"RESTART\" in upper\n    assert \"SPACE\" in upper\n    assert \"CLICK\" in upper\n    assert \"ENTER\" in upper\n    # drawn in both the play and the game-over screens\n    assert renderer.count(\"drawControls\") >= 2\n\n\ndef test_req_007_client_never_persists_the_score():\n    for relative in MODULES:\n        text = _source(relative).lower()\n        for marker in PERSISTENCE_MARKERS:\n            assert marker not in text, f\"{relative} uses {marker}\"\n\n\ndef test_req_011_client_makes_no_remote_requests():\n    for relative in MODULES:\n        text = _source(relative).lower()\n        for marker in REMOTE_MARKERS:\n            assert marker not in text, f\"{relative} contains {marker}\"\n\n\ndef test_req_007_scoreboard_starts_at_zero_and_supports_reset():\n    scoreboard = _source(\"static/js/scoreboard.js\")\n    assert \"this.score = 0\" in scoreboard\n    assert \"reset()\" in scoreboard\n    assert \"increment()\" in scoreboard\n    assert \"current()\" in scoreboard\n",
+  "path": "app/tests/test_client_assets.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-007",
+    "REQ-009",
+    "REQ-011"
+  ],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-11-23T12:02:38.419994Z"
+}

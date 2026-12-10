@@ -1,0 +1,19 @@
+{
+  "id": "deploy-run-ps1",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "run.ps1",
+  "revision": 1,
+  "content": {
+    "path": "run.ps1",
+    "purpose": "Starts the local server in Windows PowerShell, forwarding extra arguments.",
+    "language": "text"
+  },
+  "text": "# Start the local Flappy Bird server on Windows PowerShell.\n$ErrorActionPreference = \"Stop\"\nSet-Location -LiteralPath $PSScriptRoot\n\n$python = Get-Command python -ErrorAction SilentlyContinue\nif ($python) {\n    & $python.Source -m flappy @args\n    exit $LASTEXITCODE\n}\n\n$py = Get-Command py -ErrorAction SilentlyContinue\nif ($py) {\n    & $py.Source -3 -m flappy @args\n    exit $LASTEXITCODE\n}\n\nWrite-Error \"Python 3 not found. Install Python 3.12 or newer.\"\nexit 1\n",
+  "path": "app/run.ps1",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:48.906254Z"
+}

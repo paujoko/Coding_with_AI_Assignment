@@ -1,0 +1,27 @@
+# Test results
+
+19 passed, 0 failed, 0 errors (6.4 s).
+
+16 of 23 requirements verified by a passing test; 5 without a test result; 2 only partly tested.
+
+1 JavaScript test ran with node.
+
+- PASSED test_req_001_server_serves_sign_in_page
+- PASSED test_req_002_register_stores_hashed_password_and_rejects_duplicates
+- PASSED test_req_003_sign_in_out_and_protected_pages
+- PASSED test_req_004_single_initial_admin_is_created_once
+- PASSED test_req_005_availability_grid_shows_every_court_and_slot
+- PASSED test_req_006_book_free_slot_and_refuse_invalid_times
+- PASSED test_req_007_slot_can_have_only_one_active_booking
+- PASSED test_req_008_my_bookings_lists_bookings_waiting_and_maintenance_cancellations
+- PASSED test_req_009_cancel_own_future_booking_only
+- PASSED test_req_010_011_join_and_leave_waiting_list
+- PASSED test_req_012_cancelling_promotes_the_first_waiting_member
+- PASSED test_req_013_014_admin_blocks_and_removes_a_block
+- PASSED test_req_015_usage_report_counts_booked_and_bookable_hours
+- PASSED test_req_017_bookings_waiting_and_notices_survive_a_reopen
+- PASSED test_req_019_weekly_limit_is_three_active_bookings
+- PASSED test_req_020_promotion_skips_members_over_the_limit
+- PASSED test_req_021_cancellation_cutoff_is_24_hours
+- PASSED test_req_022_023_promotion_notice_is_shown_until_dismissed
+- PASSED REQ-005 availability cell statuses map to the right action and label

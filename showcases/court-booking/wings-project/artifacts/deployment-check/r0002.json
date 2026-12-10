@@ -1,0 +1,26 @@
+{
+  "id": "deployment-check",
+  "kind": "deployment_check",
+  "phase": "deployment",
+  "title": "Deployment check",
+  "revision": 2,
+  "content": {
+    "command": "python -m courtbooking --check --db :memory:",
+    "input": "",
+    "start_command": "python -m courtbooking",
+    "passed": true,
+    "problems": [],
+    "port_taken": null,
+    "ran": true,
+    "exit_code": 0,
+    "output": "Notice: the initial admin account uses the default login admin / admin. Please change it (use --admin-user and --admin-password on a fresh database).\r\nRunning at http://127.0.0.1:8000/\r\nCheck: GET / returned 200\r\n",
+    "seconds": 0.97
+  },
+  "text": "# Deployment check\n\n- Smoke run `python -m courtbooking --check --db :memory:`: started and exited cleanly.\n- Static checks: Dockerfile and scripts copy and start only what exists.\n- Docker itself was not run; build the image with the commands in DEPLOY.md.",
+  "path": "reports/deployment-check.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-12-10T13:15:31.639322Z"
+}

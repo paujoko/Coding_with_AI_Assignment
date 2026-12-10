@@ -1,0 +1,23 @@
+{
+  "id": "diagram-game-lifecycle",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Game lifecycle",
+  "revision": 2,
+  "content": {
+    "kind": "state",
+    "rationale": "The requirement describes a real lifecycle with a per-bird sub-state, so the composite state Playing with Flying/Down captures 'one player's run ends, the other keeps flying' without inventing a fourth top-level state. The alternative, a flat Ready/Playing/Over machine, was rejected because it cannot express that a bird stays on the playfield after colliding while the game is still running. Over goes back to Playing on restart (same mode) and to Ready only via a mode button, matching the requirement that switching modes means returning to the start screen. Nothing leaves Playing except a collision, and nothing survives a reload, so no persistence state exists."
+  },
+  "text": "@startuml\nskinparam shadowing false\n\n[*] --> Ready : page loaded\\n(server served index.html)\n\nstate Ready {\n  [*] --> ModeChosen\n  ModeChosen : mode = SINGLE (default) or VERSUS\n  ModeChosen : all scores 0, no pipes\n  ModeChosen : controls for both players visible\n}\n\nReady --> Playing : first flap by either player\\n(P1: space / up / click left; P2: W / click right)\nPlaying --> Over : no bird is left flying\n\nstate Playing {\n  [*] --> Flying\n  Flying : gravity + flap, pipes scroll, score per bird\n  Flying --> Down : collision with pipe, ground or ceiling\n  Down : frozen at collision point, drawn dimmed\n  Down : that player's flap input ignored\n  Down --> [*] : only when it is the last bird flying\n}\n\nstate Over {\n  [*] --> Results\n  Results : current-game scores shown\\n(one score in SINGLE, both in VERSUS)\n  Results : winner = higher score, otherwise a tie\n}\n\nOver --> Playing : restart input (Enter / Space)\\nresets birds, scores and pipes in the same mode\nOver --> Ready : mode button\n\nnote right of Playing\n  In SINGLE mode Playing holds one bird,\n  so its collision goes straight to Over.\n  In VERSUS one bird can be Down while the\n  other keeps flying (REQ-005, REQ-013).\nend note\n\nnote bottom of Over\n  Scores are shown, never persisted: a page\n  reload returns to Ready with score 0\n  and no best score (REQ-007).\nend note\n@enduml\n",
+  "path": "design/game-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-007",
+    "REQ-008",
+    "REQ-013"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:10:26.835247Z"
+}

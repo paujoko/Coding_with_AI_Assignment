@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-server-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/server.py",
+  "revision": 2,
+  "content": {
+    "path": "flappy/server.py",
+    "purpose": "GameServer: owns the local HTTP server, binds the port and prints the URL for the player.",
+    "language": "python"
+  },
+  "text": "\"\"\"GameServer: the local HTTP server that serves the game page and its assets.\n\nDesign element: class GameServer (package \"Server\").\nTrace: REQ-001, REQ-011\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom functools import partial\nfrom http.server import ThreadingHTTPServer\n\nfrom .catalog import AssetCatalog\nfrom .config import AppConfig\nfrom .handler import GameRequestHandler\n\n\nclass GameServer:\n    \"\"\"Owns the listening socket; one GameRequestHandler instance per request.\"\"\"\n\n    def __init__(self, config: AppConfig) -> None:\n        self.host = config.host\n        self.port = config.port\n        self.catalog = AssetCatalog()\n        self._httpd: ThreadingHTTPServer | None = None\n        self._serving = False\n\n    def start(self) -> None:\n        \"\"\"Bind the socket (port 0 becomes the port the OS picked).\"\"\"\n        if self._httpd is not None:\n            return\n        handler = partial(GameRequestHandler, catalog=self.catalog)\n        httpd = ThreadingHTTPServer((self.host, self.port), handler)\n        httpd.daemon_threads = True\n        self._httpd = httpd\n        self.port = int(httpd.server_address[1])\n\n    def serveForever(self) -> None:\n        \"\"\"Blocking accept loop; returns after stop().\"\"\"\n        httpd = self._httpd\n        if httpd is None:\n            raise RuntimeError(\"start() must be called before serveForever()\")\n        self._serving = True\n        try:\n            httpd.serve_forever(poll_interval=0.2)\n        finally:\n            self._serving = False\n\n    def stop(self) -> None:\n        \"\"\"Stop serving and release the port.\"\"\"\n        httpd = self._httpd\n        if httpd is None:\n            return\n        if self._serving:\n            httpd.shutdown()\n        httpd.server_close()\n        self._httpd = None\n\n    def url(self) -> str:\n        \"\"\"The URL a player should open in the browser.\"\"\"\n        host = \"127.0.0.1\" if self.host in (\"\", \"0.0.0.0\", \"::\") else self.host\n        return f\"http://{host}:{self.port}/\"\n",
+  "path": "app/flappy/server.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883288Z"
+}

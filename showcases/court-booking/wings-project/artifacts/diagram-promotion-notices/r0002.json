@@ -1,0 +1,23 @@
+{
+  "id": "diagram-promotion-notices",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Promotion notices",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Notices are rows in SQLite fetched on every page load, so they survive restarts and stay visible until dismissed; each notice is dismissed individually. A transient in-memory or session flag was rejected because the requirement demands persistence across restarts.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : open any page (GET /api/notices)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> NoticeService : listUndismissed(user)\nNoticeService -> Database : listNotices(userId)\nNoticeService --> ApiHandler : notices\nApiHandler --> Member : notice banner per undismissed notice\nMember -> ApiHandler : POST /api/notices/id/dismiss\nApiHandler -> NoticeService : dismiss(user, noticeId)\nNoticeService -> Database : markDismissed(noticeId, userId)\nApiHandler --> Member : 200 OK\n@enduml\n",
+  "path": "design/promotion-notices.puml",
+  "defines": [],
+  "covers": [
+    "REQ-017",
+    "REQ-022",
+    "REQ-023"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

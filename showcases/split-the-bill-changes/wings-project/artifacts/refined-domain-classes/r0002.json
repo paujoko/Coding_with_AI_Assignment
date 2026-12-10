@@ -1,0 +1,35 @@
+{
+  "id": "refined-domain-classes",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Domain classes",
+  "revision": 2,
+  "content": {
+    "kind": "class",
+    "rationale": "WebServer owns port selection (parse, candidate list, first-free bind). Money holds text-to-cents parsing, Ledger enforces > 0 and returns FieldError lists. SettlementPlanner is separate and returns Payment items. Member.id gives the order used by Expense.shares(), which is derived on demand.",
+    "level": "simple"
+  },
+  "text": "@startuml\nclass WebServer {\n  host = \"127.0.0.1\"\n  defaultPort = 8000\n  portsToTry = 10\n  +start(explicitPort)\n  +parsePort(text)\n  +candidatePorts(explicitPort)\n  +bindFirstFreePort(explicitPort)\n  +handle(request)\n}\nclass Money <<utility>> {\n  +parse(text) : cents\n  +format(cents) : text\n}\nclass Ledger {\n  +addMember(name)\n  +addExpense(description, amountCents, payerId, date, participantIds)\n  +deleteExpense(id)\n  +addRepayment(payerId, receiverId, amountCents, date)\n  +deleteRepayment(id)\n  +listExpenses()\n  +listRepayments()\n  +balances()\n  +suggestPayments()\n}\nclass FieldError {\n  field\n  message\n}\nclass SettlementPlanner {\n  +plan(balances) : Payment[]\n}\nclass Payment {\n  from\n  to\n  amountCents\n}\nclass Store {\n  +loadAll()\n  +saveMember(member)\n  +saveExpense(expense)\n  +saveRepayment(repayment)\n  +delete(kind, id)\n}\nclass Member {\n  id : increasing, add order\n  name\n}\nclass Expense {\n  id\n  description\n  amountCents\n  date\n  +create(description, amountCents, payerId, date, participantIds)\n  +shares() : map memberId to cents\n}\nclass Repayment {\n  id\n  amountCents\n  date\n}\nnote right of Expense\n  shares() is derived on demand, not stored.\n  It sorts participants by Member.id and gives\n  leftover cents one each to the earliest.\nend note\nnote right of Money\n  Text to cents parsing (max 2 decimals).\n  Ledger enforces amount > 0.\nend note\nnote right of WebServer\n  Without --port: tries 8000 to 8009 in order.\n  With --port: only that exact port.\n  Always binds 127.0.0.1 only.\nend note\nWebServer --> Money : parses amounts\nWebServer --> Ledger : calls\nLedger --> Store : persists via\nLedger --> SettlementPlanner : delegates plan\nLedger ..> FieldError : returns list of\nSettlementPlanner ..> Payment : creates\nLedger \"1\" o-- \"*\" Member : members\nLedger \"1\" o-- \"*\" Expense : expenses\nLedger \"1\" o-- \"*\" Repayment : repayments\nExpense \"*\" --> \"1\" Member : paid by\nExpense \"*\" --> \"1..*\" Member : shared among\nRepayment \"*\" --> \"1\" Member : from\nRepayment \"*\" --> \"1\" Member : to\n@enduml\n",
+  "path": "refinement/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-018"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-11-27T08:40:21.725082Z"
+}

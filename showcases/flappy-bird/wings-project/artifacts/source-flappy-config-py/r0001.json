@@ -1,0 +1,22 @@
+{
+  "id": "source-flappy-config-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/config.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/config.py",
+    "purpose": "AppConfig class: parses --host, --port and --check for one server run.",
+    "language": "python"
+  },
+  "text": "\"\"\"AppConfig: command-line configuration for the local Flappy Bird server.\n\nDesign element: class AppConfig (package \"Server\").\nTrace: REQ-001, REQ-011\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\n\nDEFAULT_HOST = \"127.0.0.1\"\nDEFAULT_PORT = 8000\n\n\nclass AppConfig:\n    \"\"\"Host, port and the --check smoke-test flag for one server run.\"\"\"\n\n    def __init__(self, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, check: bool = False) -> None:\n        self.host = host\n        self.port = port\n        self.check = check\n\n    @staticmethod\n    def defaultPort() -> int:\n        \"\"\"Port used when the player passes no --port argument.\"\"\"\n        return DEFAULT_PORT\n\n    @staticmethod\n    def parse(argv: list[str]) -> \"AppConfig\":\n        \"\"\"Build a config from command-line arguments (program name excluded).\"\"\"\n        parser = argparse.ArgumentParser(\n            prog=\"python -m flappy\",\n            description=\"Serve the Flappy Bird clone on localhost (standard library only).\",\n        )\n        parser.add_argument(\n            \"--host\",\n            default=DEFAULT_HOST,\n            help=\"interface to bind (default: %(default)s)\",\n        )\n        parser.add_argument(\n            \"--port\",\n            type=int,\n            default=AppConfig.defaultPort(),\n            help=\"TCP port to listen on, 0 picks a free one (default: %(default)s)\",\n        )\n        parser.add_argument(\n            \"--check\",\n            action=\"store_true\",\n            help=\"start the server, request the game page once, print the status and exit\",\n        )\n        args = parser.parse_args(argv)\n        port = args.port\n        if args.check and port == AppConfig.defaultPort():\n            port = 0  # --check binds a free port so a smoke test never clashes\n        return AppConfig(host=args.host, port=port, check=args.check)\n",
+  "path": "app/flappy/config.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T11:59:20.254731Z"
+}

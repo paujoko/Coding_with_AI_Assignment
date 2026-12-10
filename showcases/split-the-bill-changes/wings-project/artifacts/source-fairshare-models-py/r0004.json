@@ -1,0 +1,24 @@
+{
+  "id": "source-fairshare-models-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "fairshare/models.py",
+  "revision": 4,
+  "content": {
+    "path": "fairshare/models.py",
+    "purpose": "Design classes Member, Expense, Repayment, Payment, FieldError.",
+    "language": "python"
+  },
+  "text": "\"\"\"Domain value classes: Member, Expense, Repayment, Payment, FieldError.\n\nTrace: REQ-003, REQ-005, REQ-007, REQ-013\n\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass, field\n\n\n@dataclass\nclass FieldError:\n    \"\"\"One problem with user input.\"\"\"\n\n    field: str\n    message: str\n\n\n@dataclass\nclass Member:\n    \"\"\"A group member; id increases in the order members were added.\"\"\"\n\n    id: int\n    name: str\n\n\n@dataclass\nclass Expense:\n    \"\"\"A shared expense; shares are derived on demand.\"\"\"\n\n    id: int\n    description: str\n    amountCents: int\n    date: str\n    payerId: int\n    participantIds: list[int] = field(default_factory=list)\n\n    @staticmethod\n    def create(description: str, amountCents: int, payerId: int, date: str, participantIds: list[int]) -> \"Expense\":\n        \"\"\"Build an expense (id 0 until the ledger assigns one).\"\"\"\n        return Expense(0, description, amountCents, date, payerId, sorted(set(participantIds)))\n\n    def shares(self) -> dict[int, int]:\n        \"\"\"Equal split in cents; leftover cents go one each by ascending member id.\"\"\"\n        ordered = sorted(set(self.participantIds))\n        if not ordered:\n            return {}\n        base, extra = divmod(self.amountCents, len(ordered))\n        return {\n            member_id: base + (1 if index < extra else 0)\n            for index, member_id in enumerate(ordered)\n        }\n\n\n@dataclass\nclass Repayment:\n    \"\"\"A payment from one member to another; not split.\"\"\"\n\n    id: int\n    payerId: int\n    receiverId: int\n    amountCents: int\n    date: str\n\n\n@dataclass\nclass Payment:\n    \"\"\"A suggested payment.\"\"\"\n\n    fromId: int\n    toId: int\n    amountCents: int\n",
+  "path": "app/fairshare/models.py",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-005",
+    "REQ-007",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-28T10:08:20.517145Z"
+}

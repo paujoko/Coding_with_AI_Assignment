@@ -1,0 +1,26 @@
+@startuml
+actor Member
+Member -> ApiHandler : handle(POST /api/waiting)
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> WaitingListService : join(user, courtId, start)
+WaitingListService -> Database : transaction()
+WaitingListService -> Database : isBlocked(courtId, start)
+WaitingListService -> Database : findActiveBooking(courtId, start)
+alt slot free or blocked
+  WaitingListService --> ApiHandler : refused
+  ApiHandler --> Member : 409 slot must be booked
+else booked by someone else
+  WaitingListService -> Database : findWaiting(userId, courtId, start)
+  alt already waiting or holds the booking
+    WaitingListService --> ApiHandler : refused
+    ApiHandler --> Member : 409 already waiting or holds slot
+  else eligible to join
+    WaitingListService -> Database : insertWaiting(userId, courtId, start)
+    Database --> WaitingListService : WaitingEntry
+    WaitingListService -> Database : countWaitingBefore(courtId, start, entryId)
+    Database --> WaitingListService : position
+    WaitingListService --> ApiHandler : WaitingEntry with position
+    ApiHandler --> Member : 201 entry and position
+  end
+end
+@enduml

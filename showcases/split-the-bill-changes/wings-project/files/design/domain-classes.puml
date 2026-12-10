@@ -1,0 +1,59 @@
+@startuml
+class WebServer {
+  host = 127.0.0.1
+  defaultPort = 8000
+  portsToTry = 10
+  +start(explicitPort)
+  +bindFirstFreePort(explicitPort)
+  +handle(request)
+}
+class Ledger {
+  +addMember(name)
+  +listMembers()
+  +addExpense(description, amountCents, payerId, date, participantIds)
+  +deleteExpense(id)
+  +addRepayment(payerId, receiverId, amountCents, date)
+  +deleteRepayment(id)
+  +listExpenses()
+  +listRepayments()
+  +totalSpent()
+}
+class BalanceCalculator {
+  +balances()
+  +suggestPayments()
+}
+class Store {
+  +loadAll()
+  +saveMember(member)
+  +saveExpense(expense)
+  +saveRepayment(repayment)
+  +delete(kind, id)
+}
+class Member {
+  id
+  name
+}
+class Expense {
+  id
+  description
+  amountCents
+  date
+  +shares()
+}
+class Repayment {
+  id
+  amountCents
+  date
+}
+WebServer --> Ledger : calls
+WebServer --> BalanceCalculator : asks for balances and payments
+BalanceCalculator --> Ledger : reads members, expenses, repayments
+Ledger --> Store : persists via
+Ledger "1" o-- "*" Member : members
+Ledger "1" o-- "*" Expense : expenses
+Ledger "1" o-- "*" Repayment : repayments
+Expense "*" --> "1" Member : paid by
+Expense "*" --> "1..*" Member : shared among
+Repayment "*" --> "1" Member : from
+Repayment "*" --> "1" Member : to
+@enduml

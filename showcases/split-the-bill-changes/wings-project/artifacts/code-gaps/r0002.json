@@ -1,0 +1,17 @@
+{
+  "id": "code-gaps",
+  "kind": "known_gaps",
+  "phase": "codegen",
+  "title": "Requirements the code does not meet",
+  "revision": 2,
+  "content": {
+    "gaps": []
+  },
+  "text": "# Requirements the code does not meet\n\nNone declared.",
+  "path": "reports/code-gaps.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-27T08:08:24.364637Z"
+}

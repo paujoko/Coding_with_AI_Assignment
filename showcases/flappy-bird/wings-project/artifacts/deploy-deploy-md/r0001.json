@@ -1,0 +1,19 @@
+{
+  "id": "deploy-deploy-md",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "DEPLOY.md",
+  "revision": 1,
+  "content": {
+    "path": "DEPLOY.md",
+    "purpose": "Short build, run and data-location instructions for Docker and local Python.",
+    "language": "text"
+  },
+  "text": "# Deploying Flappy Bird\n\nA local, read-only web server built on the Python standard library. The browser loads the game page and all gameplay runs client-side.\n\n## Run without Docker\n\nRequires Python 3.12 or newer.\n\nFrom this project folder on macOS or Linux:\n\n```sh\nbash run.sh\n```\n\nOn Windows PowerShell:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\run.ps1\n```\n\nOr start it directly:\n\n```sh\npython -m flappy\n```\n\nOpen <http://127.0.0.1:8000/> in a browser. Press `Ctrl+C` to stop.\n\n## Run with Docker\n\nBuild the image:\n\n```sh\ndocker build -t flappy .\n```\n\nRun it and publish the container port to localhost:\n\n```sh\ndocker run --rm -p 127.0.0.1:8000:8000 flappy\n```\n\nOpen <http://127.0.0.1:8000/>. Press `Ctrl+C` in the terminal to stop the container; `docker stop` also works from another terminal.\n\nTo use a different local port, publish it to container port 8000, for example `-p 127.0.0.1:8080:8000`, then open <http://127.0.0.1:8080/>.\n\n## Data\n\nThere is no database and nothing is written. The packaged `flappy/static` files are read-only inside the image at `/app/flappy/static`; the score lives only in browser memory for the current game.\n",
+  "path": "app/DEPLOY.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:48.906262Z"
+}

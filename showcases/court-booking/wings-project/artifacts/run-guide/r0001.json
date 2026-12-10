@@ -1,0 +1,23 @@
+{
+  "id": "run-guide",
+  "kind": "run_guide",
+  "phase": "deployment",
+  "title": "Run it",
+  "revision": 1,
+  "content": {
+    "start_command": "python -m courtbooking",
+    "url": "http://127.0.0.1:8000/",
+    "example_commands": [],
+    "stop_hint": "Ctrl+C",
+    "checked": true,
+    "derived": false,
+    "port_taken": null
+  },
+  "text": "# Run it\n\nFrom the project folder, with Python 3.12 and without Docker:\n\n```\npython -m courtbooking\n```\n\nChecked by code: the smoke run of this program started and exited cleanly.\n\nThen open http://127.0.0.1:8000/ in the browser.\n\nStop: Ctrl+C\n\nStart scripts and Docker: see DEPLOY.md.\n",
+  "path": "app/RUN.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-12-01T14:33:07.832073Z"
+}

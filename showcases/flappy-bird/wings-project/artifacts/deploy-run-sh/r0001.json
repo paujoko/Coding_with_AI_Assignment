@@ -1,0 +1,19 @@
+{
+  "id": "deploy-run-sh",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "run.sh",
+  "revision": 1,
+  "content": {
+    "path": "run.sh",
+    "purpose": "Starts the local server on macOS or Linux, forwarding extra arguments.",
+    "language": "text"
+  },
+  "text": "#!/usr/bin/env bash\nset -euo pipefail\n\ncd \"$(dirname \"$0\")\"\n\nif command -v python3 >/dev/null 2>&1; then\n  PYTHON=python3\nelif command -v python >/dev/null 2>&1; then\n  PYTHON=python\nelse\n  echo \"Python 3 not found. Install Python 3.12 or newer.\" >&2\n  exit 1\nfi\n\nexec \"$PYTHON\" -m flappy \"$@\"\n",
+  "path": "app/run.sh",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:48.906245Z"
+}

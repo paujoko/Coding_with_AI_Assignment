@@ -1,0 +1,326 @@
+{
+  "id": "test-report",
+  "kind": "test_report",
+  "phase": "testing",
+  "title": "Test results",
+  "revision": 1,
+  "content": {
+    "tests": [
+      {
+        "name": "test_req_011_catalog_refuses_paths_outside_the_static_folder[/../config.py]",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/../catalog.py]",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/js/../../handler.py]",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_catalog_refuses_paths_outside_the_static_folder[/flappy/static/index.html]",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_catalog_refuses_paths_outside_the_static_folder[/config.py]",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_catalog_serves_only_packaged_static_files",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_content_types_by_suffix",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_windows_style_separators_do_not_escape_root",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_a_directory_is_not_served",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_001_root_path_maps_to_index_page",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_query_string_is_ignored",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_missing_asset_is_not_found",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_handler_class_is_standard_library_base",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_server_answers_404_for_missing_path",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_server_answers_head_without_body",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_served_javascript_uses_module_imports",
+        "classname": "tests.test_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/main.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/game.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/bird.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/pipes.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/collision.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/scoreboard.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/renderer.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/input.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_every_client_module_is_served_as_javascript[static/js/constants.js]",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_page_boots_the_client_and_animation_loop",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_renderer_draws_a_start_state",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_009_control_hints_are_part_of_the_served_client",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-009"
+      },
+      {
+        "name": "test_req_007_client_never_persists_the_score",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-007"
+      },
+      {
+        "name": "test_req_011_client_makes_no_remote_requests",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_007_scoreboard_starts_at_zero_and_supports_reset",
+        "classname": "tests.test_client_assets",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-007"
+      },
+      {
+        "name": "test_req_001_default_port_is_8000",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_port_argument_is_accepted",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_started_server_reports_url_and_answers_page",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_main_check_mode_prints_url_and_returns_zero",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_check_mode_picks_a_free_port",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_url_maps_wildcard_host_to_loopback",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_001_second_server_run_still_serves_the_page",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-001"
+      },
+      {
+        "name": "test_req_011_only_standard_library_imports",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_all_client_assets_are_packaged_and_local",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_page_references_only_local_relative_assets",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      },
+      {
+        "name": "test_req_011_every_referenced_asset_is_served_ok",
+        "classname": "tests.test_server",
+        "outcome": "passed",
+        "message": "",
+        "requirement": "REQ-011"
+      }
+    ],
+    "passed": 42,
+    "failed": 0,
+    "errors": 0,
+    "green": true,
+    "verified": {
+      "REQ-011": "passed",
+      "REQ-001": "passed",
+      "REQ-009": "passed",
+      "REQ-007": "passed",
+      "REQ-010": "not_met"
+    },
+    "exit_code": 0,
+    "seconds": 6.43,
+    "output": "..........................................                               [100%]\r\n42 passed in 4.36s\r\n"
+  },
+  "text": "# Test results\n\n42 passed, 0 failed, 0 errors (6.4 s).\n\n- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/../config.py]\n- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/../catalog.py]\n- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/js/../../handler.py]\n- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/flappy/static/index.html]\n- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/config.py]\n- PASSED test_req_011_catalog_serves_only_packaged_static_files\n- PASSED test_req_011_content_types_by_suffix\n- PASSED test_req_011_windows_style_separators_do_not_escape_root\n- PASSED test_req_011_a_directory_is_not_served\n- PASSED test_req_001_root_path_maps_to_index_page\n- PASSED test_req_001_query_string_is_ignored\n- PASSED test_req_001_missing_asset_is_not_found\n- PASSED test_req_001_handler_class_is_standard_library_base\n- PASSED test_req_001_server_answers_404_for_missing_path\n- PASSED test_req_001_server_answers_head_without_body\n- PASSED test_req_001_served_javascript_uses_module_imports\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/main.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/game.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/bird.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/pipes.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/collision.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/scoreboard.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/renderer.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/input.js]\n- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/constants.js]\n- PASSED test_req_001_page_boots_the_client_and_animation_loop\n- PASSED test_req_001_renderer_draws_a_start_state\n- PASSED test_req_009_control_hints_are_part_of_the_served_client\n- PASSED test_req_007_client_never_persists_the_score\n- PASSED test_req_011_client_makes_no_remote_requests\n- PASSED test_req_007_scoreboard_starts_at_zero_and_supports_reset\n- PASSED test_req_001_default_port_is_8000\n- PASSED test_req_001_port_argument_is_accepted\n- PASSED test_req_001_started_server_reports_url_and_answers_page\n- PASSED test_req_001_main_check_mode_prints_url_and_returns_zero\n- PASSED test_req_001_check_mode_picks_a_free_port\n- PASSED test_req_001_url_maps_wildcard_host_to_loopback\n- PASSED test_req_001_second_server_run_still_serves_the_page\n- PASSED test_req_011_only_standard_library_imports\n- PASSED test_req_011_all_client_assets_are_packaged_and_local\n- PASSED test_req_011_page_references_only_local_relative_assets\n- PASSED test_req_011_every_referenced_asset_is_served_ok",
+  "path": "reports/test-results.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:pytest",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:01.124032Z"
+}

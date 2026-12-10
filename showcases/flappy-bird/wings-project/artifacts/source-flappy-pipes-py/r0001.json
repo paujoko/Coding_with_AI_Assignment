@@ -1,0 +1,23 @@
+{
+  "id": "source-flappy-pipes-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/pipes.py",
+  "revision": 1,
+  "content": {
+    "path": "flappy/pipes.py",
+    "purpose": "PipePair and PipeSpawner: scrolling pipe pairs with a random gap, scoring once per bird per pair.",
+    "language": "python"
+  },
+  "text": "\"\"\"PipePair and PipeSpawner: scrolling obstacle pairs shared by both birds.\n\nDesign elements: class PipePair, class PipeSpawner (package \"Playfield\"),\nmirrored by static/js/pipes.js.\nTrace: REQ-004, REQ-006, REQ-013\n\"\"\"\n\nfrom __future__ import annotations\n\nimport random\n\nfrom .constants import (\n    GAP_BOTTOM_MARGIN,\n    MIN_GAP_TOP,\n    PIPE_GAP,\n    PIPE_SPEED,\n    PIPE_WIDTH,\n    PLAYFIELD_HEIGHT,\n    PLAYFIELD_WIDTH,\n    GROUND_HEIGHT,\n    SPAWN_INTERVAL,\n)\n\nGROUND_LINE = PLAYFIELD_HEIGHT - GROUND_HEIGHT\n\n\nclass PipePair:\n    \"\"\"One top/bottom pipe pair with a gap both birds must fly through.\"\"\"\n\n    def __init__(\n        self,\n        x: float,\n        gapTop: float,\n        gapHeight: int = PIPE_GAP,\n        speed: float = PIPE_SPEED,\n    ) -> None:\n        self.x = x\n        self.gapTop = gapTop\n        self.gapHeight = gapHeight\n        self.speed = speed\n        # Per-player scoring: a pair counts once per bird that passes it.\n        self.scored: set[int] = set()\n\n    def update(self, dt: float) -> None:\n        self.x -= self.speed * dt\n\n    def bounds(self) -> list[dict[str, float]]:\n        \"\"\"The top and bottom rectangles of the pair.\"\"\"\n        return [\n            {\"x\": self.x, \"y\": 0.0, \"w\": PIPE_WIDTH, \"h\": self.gapTop},\n            {\n                \"x\": self.x,\n                \"y\": self.gapTop + self.gapHeight,\n                \"w\": PIPE_WIDTH,\n                \"h\": max(0, GROUND_LINE - (self.gapTop + self.gapHeight)),\n            },\n        ]\n\n    def isOffScreen(self) -> bool:\n        return self.x + PIPE_WIDTH < 0\n\n    def markScored(self, player: int = 0) -> bool:\n        \"\"\"True only on the first pass for that player.\"\"\"\n        if player in self.scored:\n            return False\n        self.scored.add(player)\n        return True\n\n\nclass PipeSpawner:\n    \"\"\"Spawns pipe pairs at the right edge at a fixed interval and scrolls them left.\"\"\"\n\n    def __init__(self) -> None:\n        self.spawnTimer = 0.0\n        self.interval = SPAWN_INTERVAL\n        self.speed = PIPE_SPEED\n        self.active: list[PipePair] = []\n\n    def update(self, dt: float) -> None:\n        self.spawnTimer += dt\n        if self.spawnTimer >= self.interval:\n            self.spawnTimer -= self.interval\n            self.spawn()\n        for pipe in self.active:\n            pipe.update(dt)\n        self.active = [pipe for pipe in self.active if not pipe.isOffScreen()]\n\n    def spawn(self) -> PipePair:\n        \"\"\"One pair at the right edge with a randomly placed gap.\"\"\"\n        maxGapTop = GROUND_LINE - PIPE_GAP - GAP_BOTTOM_MARGIN\n        span = max(1, maxGapTop - MIN_GAP_TOP)\n        gapTop = MIN_GAP_TOP + random.random() * span\n        pipe = PipePair(PLAYFIELD_WIDTH, gapTop, PIPE_GAP, self.speed)\n        self.active.append(pipe)\n        return pipe\n\n    def pipes(self) -> list[PipePair]:\n        return self.active\n\n    def reset(self) -> None:\n        self.active = []\n        self.spawnTimer = 0.0\n",
+  "path": "app/flappy/pipes.py",
+  "defines": [],
+  "covers": [
+    "REQ-004",
+    "REQ-006",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883335Z"
+}

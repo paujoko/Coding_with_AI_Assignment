@@ -1,0 +1,26 @@
+{
+  "id": "source-flappy-static-js-main-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "flappy/static/js/main.js",
+  "revision": 2,
+  "content": {
+    "path": "flappy/static/js/main.js",
+    "purpose": "Bootstrap: wires canvas, game, renderer and input, keeps the mode buttons in sync and runs the animation frame loop.",
+    "language": "text"
+  },
+  "text": "/**\n * main: bootstraps the client, keeps the mode buttons in sync and runs the loop.\n * Design element: component \"Game client flappy.js: game loop, canvas rendering\".\n * Trace: REQ-001, REQ-008, REQ-009, REQ-010, REQ-012, REQ-013\n */\n\nimport { Game, GameMode } from \"./game.js\";\nimport { Renderer } from \"./renderer.js\";\nimport { InputController } from \"./input.js\";\n\nconst canvas = document.getElementById(\"playfield\");\nconst buttons = Array.from(document.querySelectorAll(\"[data-mode]\"));\nconst restartButton = document.getElementById(\"restart\");\n\nconst renderer = new Renderer(canvas);\nconst game = new Game(renderer);\nconst input = new InputController();\n\nfunction syncButtons(mode) {\n  for (const button of buttons) {\n    const active = button.dataset.mode === mode;\n    button.classList.toggle(\"active\", active);\n    button.setAttribute(\"aria-pressed\", active ? \"true\" : \"false\");\n  }\n}\n\ninput.onFlap((player) => game.handleFlap(player));\ninput.onRestart(() => game.handleRestart());\ninput.onModeSelect((mode) => {\n  syncButtons(mode);\n  game.selectMode(mode);\n});\ninput.attach(canvas);\n\nfor (const button of buttons) {\n  button.addEventListener(\"click\", () => {\n    const mode = button.dataset.mode === \"VERSUS\" ? GameMode.VERSUS : GameMode.SINGLE;\n    input.mode = mode;\n    syncButtons(mode);\n    game.selectMode(mode);\n  });\n}\n\nrestartButton.addEventListener(\"click\", () => game.handleRestart());\n\nlet lastTime = performance.now();\n\nfunction frame(now) {\n  const dt = Math.min((now - lastTime) / 1000, 0.05);\n  lastTime = now;\n  game.step(dt);\n  requestAnimationFrame(frame);\n}\n\nrequestAnimationFrame(frame);\n",
+  "path": "app/flappy/static/js/main.js",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-012",
+    "REQ-013"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-11-23T12:27:59.883539Z"
+}

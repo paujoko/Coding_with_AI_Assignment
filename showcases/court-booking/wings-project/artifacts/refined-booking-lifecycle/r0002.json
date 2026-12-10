@@ -1,0 +1,25 @@
+{
+  "id": "refined-booking-lifecycle",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Booking lifecycle",
+  "revision": 2,
+  "content": {
+    "kind": "state",
+    "rationale": "Only the active state counts for the unique slot constraint and the weekly limit of 3; block cancellations keep a link to their block but are never restored.",
+    "level": "detailed"
+  },
+  "text": "@startuml\n[*] --> Active : member books slot or waiting member promoted\nActive --> CancelledByMember : member cancels at least cutoff before start\nActive --> CancelledByBlock : admin block covers slot, reason maintenance, no cutoff\nActive --> Past : slot start time passes\nCancelledByMember --> [*]\nCancelledByBlock --> [*]\nPast --> [*]\nnote right of Active\n  Partial UNIQUE index on (courtId, start)\n  WHERE status = 'active' ensures at most\n  one active booking per slot.\n  A member holds at most Config.WEEKLY_LIMIT = 3\n  active future bookings per Mon-Sun week.\nend note\nnote right of CancelledByBlock\n  cancelledByBlockId links the booking to the\n  admin block; removing the block does not restore it.\nend note\n@enduml\n",
+  "path": "refinement/booking-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-009",
+    "REQ-013",
+    "REQ-019"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

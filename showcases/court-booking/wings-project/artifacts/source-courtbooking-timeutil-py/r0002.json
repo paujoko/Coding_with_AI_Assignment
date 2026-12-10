@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-timeutil-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/timeutil.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/timeutil.py",
+    "purpose": "Clock helpers: server local time, no time zones.",
+    "language": "python"
+  },
+  "text": "\"\"\"Clock helpers (server local time, no time zones).\n\nImplements: supporting module for BookingPolicy and Database.\nTrace: REQ-006, REQ-021\n\"\"\"\nfrom datetime import datetime\n\n\ndef now() -> datetime:\n    \"\"\"Current server local time.\"\"\"\n    return datetime.now()\n\n\ndef iso(value: datetime) -> str:\n    \"\"\"Format a datetime the way it is stored in SQLite.\"\"\"\n    return value.isoformat(timespec=\"seconds\")\n",
+  "path": "app/courtbooking/timeutil.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-021"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

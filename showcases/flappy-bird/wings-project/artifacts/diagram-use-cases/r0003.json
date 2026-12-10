@@ -1,0 +1,32 @@
+{
+  "id": "diagram-use-cases",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Use cases",
+  "revision": 3,
+  "content": {
+    "kind": "use_case",
+    "rationale": "Goals are named as verb phrases and the actors are roles (Player 1 also plays solo, Player 2 exists only in versus); no job titles appear. Versus play is one use case even though REQ-013 and REQ-014 are duplicate texts, because the behaviour is identical and duplicating the bubble would split the same goal across two diagrams. Flap, collision and scoring are factored into one extending use case so the solo and versus paths share them. Alternatives rejected: a separate 'Win the match' use case (read as part of seeing final scores) and modelling the Python server as an actor (it is a component, shown in the component diagram)."
+  },
+  "text": "@startuml\nleft to right direction\nskinparam packageStyle rectangle\n\nactor \"Player 1\\n(also the solo player)\" as P1\nactor \"Player 2\" as P2\n\nrectangle \"Flappy Bird (local game)\" {\n  usecase \"Start game server\\n(python -m flappy)\" as UC1\n  usecase \"Open game page in browser\" as UC2\n  usecase \"Choose game mode\\n(1 = solo, 2 = versus)\" as UC3\n  usecase \"Start playing with first flap\" as UC4\n  usecase \"Flap own bird\\n(space/up/left click, W/right click)\" as UC5\n  usecase \"Dodge scrolling pipes\" as UC6\n  usecase \"Play two birds in one playfield\\n(REQ-013 / REQ-014)\" as UC13\n  usecase \"See current score\" as UC7\n  usecase \"End one player's run on collision\" as UC8\n  usecase \"See final scores and winner or tie\" as UC9\n  usecase \"Restart after game over\" as UC10\n  usecase \"Read on-screen controls\" as UC11\n  usecase \"Play with keyboard only\" as UC12\n}\n\nP1 --> UC1\nP1 --> UC2\nP1 --> UC3\nP1 --> UC4\nP1 --> UC5\nP1 --> UC7\nP1 --> UC9\nP1 --> UC10\nP1 --> UC11\nP1 --> UC12\nP2 --> UC2\nP2 --> UC5\nP2 --> UC7\nP2 --> UC9\nP2 --> UC10\nP2 --> UC11\nP2 --> UC12\nP1 --> UC13\nP2 --> UC13\n\nUC13 ..> UC6 : <<include>>\nUC5 ..> UC6 : <<include>>\nUC6 ..> UC7 : <<include>>\nUC6 ..> UC8 : <<extend>> : bird touches pipe, ground or ceiling\nUC8 ..> UC9 : <<include>> (when the last bird is down)\nUC4 ..> UC6 : <<include>>\nUC10 ..> UC4 : <<include>>\nUC12 ..> UC3 : <<include>>\n\nnote right of UC13\n  REQ-013 and REQ-014 state the same goal;\n  one use case serves both: both players\n  are roles on the same page from the same\n  local server, each bird scores and\n  collides on its own.\nend note\n\nnote bottom of UC12\n  Every goal is reachable with keys only:\n  mode (1 / 2), flap (space / up / W),\n  restart (Enter / Space).\nend note\n@enduml\n",
+  "path": "design/use-cases.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:14:52.759889Z"
+}

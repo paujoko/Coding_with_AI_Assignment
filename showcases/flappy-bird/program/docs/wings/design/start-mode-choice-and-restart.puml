@@ -1,0 +1,42 @@
+@startuml
+actor PlayerOne
+actor PlayerTwo
+participant "InputController" as InputController
+participant "Game" as Game
+participant "Bird" as Bird
+participant "PipeSpawner" as PipeSpawner
+participant "ScoreBoard" as ScoreBoard
+participant "Renderer" as Renderer
+
+== READY: choose the mode (REQ-009, REQ-012, REQ-013, REQ-014) ==
+PlayerOne -> InputController : 1 or 2 key / mode button click
+InputController -> Game : selectMode(mode)
+activate Game
+Game -> Game : reset()
+Game -> Renderer : drawControls(mode)
+Game -> Renderer : drawStartHint()
+
+== READY: the first flap by either player starts play (REQ-008, REQ-013, REQ-014) ==
+alt player two flaps first
+  PlayerTwo -> InputController : W key / right-half click
+else player one flaps first
+  PlayerOne -> InputController : space / up arrow / left-half click
+end
+InputController -> InputController : resolveFlapPlayer(event, mode)
+InputController -> Game : handleFlap(player)
+Game -> Game : start()
+Game -> ScoreBoard : reset()
+Game -> PipeSpawner : reset()
+Game -> Bird : flap()
+Game -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)
+
+== OVER: restart resets both birds, both scores and the pipes (REQ-007, REQ-008) ==
+PlayerOne -> InputController : Enter / Space / restart click
+InputController -> Game : handleRestart()
+Game -> Game : reset()
+Game -> ScoreBoard : reset()
+Game -> PipeSpawner : reset()
+Game -> Bird : flap()
+Game -> Renderer : draw(birds, pipes, scoreBoards, PLAYING, mode)
+deactivate Game
+@enduml

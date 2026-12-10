@@ -1,0 +1,20 @@
+@startuml
+actor User
+User -> ApiHandler : handle(POST /api/signin)
+ApiHandler -> AuthService : signIn(username, password)
+AuthService -> Database : findUser(username)
+Database --> AuthService : User or none
+alt no user or bad password
+  AuthService --> ApiHandler : refused
+  ApiHandler --> User : 401 invalid credentials
+else valid
+  AuthService -> Database : insertSession(userId)
+  Database --> AuthService : Session
+  AuthService --> ApiHandler : Session
+  ApiHandler --> User : 200 OK and session cookie
+end
+User -> ApiHandler : handle(GET /api/bookings)
+ApiHandler -> AuthService : currentUser(token)
+AuthService --> ApiHandler : none
+ApiHandler --> User : 401 redirect to sign-in
+@enduml

@@ -1,0 +1,27 @@
+{
+  "id": "diagram-booking-lifecycle",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Booking lifecycle",
+  "revision": 1,
+  "content": {
+    "kind": "state",
+    "rationale": "A booking is never restored once cancelled, which matches removing a block. Only the Active state counts toward the weekly limit and utilisation. Past is derived from the start time, so no background job sets it.",
+    "level": "detailed"
+  },
+  "text": "@startuml\n[*] --> Active : member books slot\\nor waiting member promoted\nActive --> CancelledByMember : member cancels\\n(at least cutoff before start)\nActive --> CancelledByBlock : admin block covers slot\\n(reason maintenance, no cutoff)\nActive --> Past : slot start time passes\nCancelledByMember --> [*]\nCancelledByBlock --> [*]\nPast --> [*]\n@enduml\n",
+  "path": "design/booking-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-008",
+    "REQ-009",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-021"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-01T14:04:10.415702Z"
+}

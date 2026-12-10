@@ -1,0 +1,25 @@
+@startuml
+actor Member
+loop every 5 seconds while page is open
+  Member -> ApiHandler : handle(GET /api/availability?date=)
+  ApiHandler -> AuthService : currentUser(token)
+  alt not signed in
+    ApiHandler --> Member : 401 redirect to sign-in
+  else signed in
+    ApiHandler -> AvailabilityService : getGrid(date, user)
+    AvailabilityService -> Config : courts()
+    Config --> AvailabilityService : courts
+    AvailabilityService -> Config : openingHours()
+    Config --> AvailabilityService : open and close hour
+    AvailabilityService -> Database : listBookings(date)
+    AvailabilityService -> Database : listBlocks(date)
+    AvailabilityService -> Database : listWaitingForDate(date)
+    AvailabilityService --> ApiHandler : grid cells, past slots omitted
+    ApiHandler --> Member : JSON grid, page updated in place
+  end
+end
+note right of AvailabilityService
+  getGrid ignores past slots; purgePast runs
+  from the App periodic task and at start-up.
+end note
+@enduml

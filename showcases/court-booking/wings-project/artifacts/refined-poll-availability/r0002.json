@@ -1,0 +1,23 @@
+{
+  "id": "refined-poll-availability",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Poll availability",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Five-second polling of one JSON endpoint, no server-sent events, and the grid built from Config courts and opening hours with past slots ignored; waiting-list purge moved to the periodic task and start-up.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nloop every 5 seconds while page is open\n  Member -> ApiHandler : handle(GET /api/availability?date=)\n  ApiHandler -> AuthService : currentUser(token)\n  alt not signed in\n    ApiHandler --> Member : 401 redirect to sign-in\n  else signed in\n    ApiHandler -> AvailabilityService : getGrid(date, user)\n    AvailabilityService -> Config : courts()\n    Config --> AvailabilityService : courts\n    AvailabilityService -> Config : openingHours()\n    Config --> AvailabilityService : open and close hour\n    AvailabilityService -> Database : listBookings(date)\n    AvailabilityService -> Database : listBlocks(date)\n    AvailabilityService -> Database : listWaitingForDate(date)\n    AvailabilityService --> ApiHandler : grid cells, past slots omitted\n    ApiHandler --> Member : JSON grid, page updated in place\n  end\nend\nnote right of AvailabilityService\n  getGrid ignores past slots; purgePast runs\n  from the App periodic task and at start-up.\nend note\n@enduml\n",
+  "path": "refinement/poll-availability.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-016",
+    "REQ-018"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

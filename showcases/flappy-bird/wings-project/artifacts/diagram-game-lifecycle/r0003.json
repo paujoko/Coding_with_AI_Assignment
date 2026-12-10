@@ -1,0 +1,24 @@
+{
+  "id": "diagram-game-lifecycle",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Game lifecycle",
+  "revision": 3,
+  "content": {
+    "kind": "state",
+    "rationale": "Three top-level states match the three observable screens, and the composite Playing state carries the per-bird Down sub-state that REQ-005 and REQ-013/014 require; solo play is the degenerate case where the only bird going Down leaves no bird flying. Restart loops Over back to Playing in the same mode while switching mode goes back through Ready, matching the clarified assumption. Alternatives rejected: an activity diagram (no branching workflow beyond per-frame steps, already in the sequence diagram) and a separate GameOver state per player (the screen is shared, results are only computed at Over)."
+  },
+  "text": "@startuml\nskinparam shadowing false\n\n[*] --> Ready : page loaded\\n(server served index.html)\n\nstate Ready {\n  [*] --> ModeChosen\n  ModeChosen : mode = SINGLE (default) or VERSUS\n  ModeChosen : all scores 0, no pipes\n  ModeChosen : controls for both players visible\n}\n\nReady --> Playing : first flap by either player\\n(P1: space / up / click left; P2: W / click right)\nPlaying --> Over : no bird is left flying\n\nstate Playing {\n  [*] --> Flying\n  Flying : gravity + flap, pipes scroll, score per bird\n  Flying --> Down : collision with pipe, ground or ceiling\n  Down : frozen at collision point, drawn dimmed\n  Down : that player's flap input ignored\n  Down --> [*] : only when it is the last bird flying\n}\n\nstate Over {\n  [*] --> Results\n  Results : current-game scores shown\\n(one score in SINGLE, both in VERSUS)\n  Results : winner = higher score, otherwise a tie\n}\n\nOver --> Playing : restart input (Enter / Space)\\nresets birds, scores and pipes in the same mode\nOver --> Ready : mode button\n\nnote right of Playing\n  In SINGLE mode Playing holds one bird,\n  so its collision goes straight to Over.\n  In VERSUS (REQ-013/014) one bird can be Down\n  while the other keeps flying (REQ-005).\nend note\n\nnote bottom of Over\n  Scores are shown, never persisted: a page\n  reload returns to Ready with score 0\n  and no best score (REQ-007).\nend note\n@enduml\n",
+  "path": "design/game-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-007",
+    "REQ-008",
+    "REQ-013",
+    "REQ-014"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-23T12:14:52.759923Z"
+}

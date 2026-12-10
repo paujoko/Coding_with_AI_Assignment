@@ -1,0 +1,28 @@
+@startuml
+actor Admin
+Admin -> ApiHandler : handle(POST /api/blocks)
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> BlockService : createBlock(user, courtId, start, end, reason)
+BlockService -> AuthService : requireAdmin(user)
+alt user is not admin
+  BlockService --> ApiHandler : refused
+  ApiHandler --> Admin : 403
+else admin
+  BlockService -> BlockPolicy : checkRange(courtId, start, end)
+  alt invalid range
+    BlockService --> ApiHandler : validation error
+    ApiHandler --> Admin : 400 reason
+  else valid
+    BlockService -> Database : transaction()
+    BlockService -> Database : insertBlock(courtId, start, end, reason)
+    Database --> BlockService : Block
+    BlockService -> Database : findActiveBookingsInRange(courtId, start, end)
+    loop each booking in range (cutoff not applied)
+      BlockService -> Database : markCancelled(bookingId, "maintenance", block.id)
+    end
+    BlockService -> Database : deleteWaitingInRange(courtId, start, end)
+    BlockService --> ApiHandler : Block
+    ApiHandler --> Admin : 201 Block
+  end
+end
+@enduml

@@ -1,0 +1,23 @@
+{
+  "id": "diagram-book-a-slot",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Book a slot",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "All checks run inside one database transaction and the insert relies on a unique index over active court+slot, so concurrent attempts yield exactly one success (409 for the loser) rather than a check-then-write race. The weekly limit is checked as count < Config.WEEKLY_LIMIT (3) in the slot's Monday-Sunday week; a separate lock table was rejected as unnecessary with SQLite.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : POST /api/bookings\nApiHandler -> AuthService : currentUser(token)\nAuthService --> ApiHandler : User\nApiHandler -> BookingService : book(user, courtId, start)\nBookingService -> BookingPolicy : checkWindow(start)\nBookingService -> Database : transaction()\nBookingService -> Database : isBlocked(courtId, start)\nBookingService -> BookingPolicy : checkWeeklyLimit(userId, start)\nBookingPolicy -> Database : countActiveBookings(userId, weekStart)\nnote right of BookingPolicy\n  Limit is the single constant\n  Config.WEEKLY_LIMIT = 3:\n  a 4th active booking in the\n  same Mon-Sun week is refused\nend note\nalt past, outside window, blocked or limit reached\n  BookingService --> ApiHandler : error with reason\n  ApiHandler --> Member : 400 \"at most 3 bookings per week\"\nelse slot already booked (unique index violated)\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  Database --> BookingService : conflict\n  BookingService --> ApiHandler : slot taken\n  ApiHandler --> Member : 409 slot taken\nelse success\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  Database --> BookingService : Booking\n  BookingService --> ApiHandler : Booking\n  ApiHandler --> Member : 201 Booking\nend\n@enduml\n",
+  "path": "design/book-a-slot.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-019"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

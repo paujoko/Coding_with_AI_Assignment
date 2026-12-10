@@ -1,0 +1,22 @@
+{
+  "id": "refined-poll-availability",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Poll availability",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The poll is read only. Past slots are ignored in getGrid, and cleanup of past waiting entries moved to start-up and to join.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nloop every 5 seconds while page is open\n  Member -> ApiHandler : GET /api/availability?date=\n  ApiHandler -> AuthService : currentUser(token)\n  ApiHandler -> AvailabilityService : getGrid(date, user)\n  note right: read only; past slots are ignored,\\nno waiting entries are shown for them\n  AvailabilityService -> Database : listBookings(date)\n  AvailabilityService -> Database : listBlocks(date)\n  AvailabilityService -> Database : listWaitingForDate(date)\n  AvailabilityService --> ApiHandler : grid cells\n  ApiHandler --> Member : JSON grid, page updated in place\nend\n@enduml\n",
+  "path": "refinement/poll-availability.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-016"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

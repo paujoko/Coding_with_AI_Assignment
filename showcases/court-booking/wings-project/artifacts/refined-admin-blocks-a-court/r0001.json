@@ -1,0 +1,21 @@
+{
+  "id": "refined-admin-blocks-a-court",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Admin blocks a court",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Validation (court, alignment, past, overlap) runs inside the transaction through BlockPolicy. Each cancelled booking records the id of the block that cancelled it. Overlaps are rejected, so the report cannot double-count blocked hours.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Admin\nAdmin -> ApiHandler : POST /api/blocks\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> BlockService : createBlock(user, courtId, start, end, reason)\nBlockService -> AuthService : requireAdmin(user)\nalt user is not admin\n  BlockService --> ApiHandler : refused\n  ApiHandler --> Admin : 403\nelse admin\n  BlockService -> Database : transaction()\n  BlockService -> BlockPolicy : validate(courtId, start, end)\n  BlockPolicy -> Database : findOverlappingBlocks(courtId, start, end)\n  alt invalid court, end not after start, not on the hour, in the past or overlaps a block\n    BlockService --> ApiHandler : validation error\n    ApiHandler --> Admin : 400 message\n  else valid\n    BlockService -> Database : insertBlock(courtId, start, end, reason)\n    Database --> BlockService : Block\n    BlockService -> Database : findActiveBookingsInRange(courtId, start, end)\n    loop each booking in range (cutoff not applied)\n      BlockService -> Database : markCancelled(bookingId, \"maintenance\", blockId)\n    end\n    BlockService -> Database : deleteWaitingInRange(courtId, start, end)\n    BlockService --> ApiHandler : Block\n    ApiHandler --> Admin : 201 Block\n  end\nend\n@enduml\n",
+  "path": "refinement/admin-blocks-a-court.puml",
+  "defines": [],
+  "covers": [
+    "REQ-013"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

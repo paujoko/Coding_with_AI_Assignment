@@ -1,0 +1,36 @@
+{
+  "id": "diagram-domain-classes",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Domain classes",
+  "revision": 2,
+  "content": {
+    "kind": "class",
+    "rationale": "WebServer gets the startup behaviour: bindFirstFreePort tries the default port 8000 and the next nine in order, or only the explicit port when --port is given. It prints the bound address, or stops with a message and a non-zero exit when no port is free. The host stays 127.0.0.1. I rejected a separate PortFinder class, because it is too small for the simple level.",
+    "level": "simple"
+  },
+  "text": "@startuml\nclass WebServer {\n  host = 127.0.0.1\n  defaultPort = 8000\n  portsToTry = 10\n  +start(explicitPort)\n  +bindFirstFreePort(explicitPort)\n  +handle(request)\n}\nclass Ledger {\n  +addMember(name)\n  +addExpense(description, amountCents, payerId, date, participantIds)\n  +deleteExpense(id)\n  +addRepayment(payerId, receiverId, amountCents, date)\n  +deleteRepayment(id)\n  +listExpenses()\n  +listRepayments()\n  +balances()\n  +suggestPayments()\n}\nclass Store {\n  +loadAll()\n  +saveMember(member)\n  +saveExpense(expense)\n  +saveRepayment(repayment)\n  +delete(kind, id)\n}\nclass Member {\n  id\n  name\n}\nclass Expense {\n  id\n  description\n  amountCents\n  date\n  +shares()\n}\nclass Repayment {\n  id\n  amountCents\n  date\n}\nWebServer --> Ledger : calls\nLedger --> Store : persists via\nLedger \"1\" o-- \"*\" Member : members\nLedger \"1\" o-- \"*\" Expense : expenses\nLedger \"1\" o-- \"*\" Repayment : repayments\nExpense \"*\" --> \"1\" Member : paid by\nExpense \"*\" --> \"1..*\" Member : shared among\nRepayment \"*\" --> \"1\" Member : from\nRepayment \"*\" --> \"1\" Member : to\n@enduml\n",
+  "path": "design/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-018",
+    "REQ-019"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-27T08:39:23.577715Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "refined-booking-lifecycle",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Booking lifecycle",
+  "revision": 1,
+  "content": {
+    "kind": "state",
+    "rationale": "Unchanged. It shows the lifecycle of a booking and which events end it.",
+    "level": "detailed"
+  },
+  "text": "@startuml\n[*] --> Active : member books slot\\nor waiting member promoted\nActive --> CancelledByMember : member cancels\\n(at least cutoff before start)\nActive --> CancelledByBlock : admin block covers slot\\n(reason maintenance, no cutoff)\nActive --> Past : slot start time passes\nCancelledByMember --> [*]\nCancelledByBlock --> [*]\nPast --> [*]\n@enduml\n",
+  "path": "refinement/booking-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-013",
+    "REQ-021"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

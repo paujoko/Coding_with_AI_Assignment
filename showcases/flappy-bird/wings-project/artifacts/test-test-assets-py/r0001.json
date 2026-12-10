@@ -1,0 +1,22 @@
+{
+  "id": "test-test-assets-py",
+  "kind": "test_file",
+  "phase": "testing",
+  "title": "tests/test_assets.py",
+  "revision": 1,
+  "content": {
+    "path": "tests/test_assets.py",
+    "purpose": "AssetCatalog, Asset and GameRequestHandler: index mapping, path safety, MIME types, 404 and HEAD answers.",
+    "language": "python"
+  },
+  "text": "\"\"\"AssetCatalog / Asset / GameRequestHandler: path safety, MIME types and HTTP answers.\"\"\"\n\nfrom __future__ import annotations\n\nimport pytest\n\nfrom flappy.catalog import (\n    DEFAULT_MEDIA_TYPE,\n    INDEX_PAGE,\n    PLAIN_MEDIA_TYPE,\n    Asset,\n    AssetCatalog,\n)\nfrom flappy.handler import NOT_FOUND_BODY, GameRequestHandler\n\nfrom support import request\n\n\n@pytest.mark.parametrize(\n    \"path\",\n    [\"/../config.py\", \"/static/../catalog.py\", \"/static/js/../../handler.py\",\n     \"/flappy/static/index.html\", \"/config.py\"],\n)\ndef test_req_011_catalog_refuses_paths_outside_the_static_folder(path):\n    assert AssetCatalog().resolve(path).found is False\n\n\ndef test_req_011_catalog_serves_only_packaged_static_files():\n    catalog = AssetCatalog()\n    for name in (\"static/index.html\", \"static/style.css\", \"static/js/game.js\"):\n        asset = catalog.resolve(\"/\" + name)\n        assert asset.found is True\n        assert asset.body\n\n\ndef test_req_011_content_types_by_suffix():\n    catalog = AssetCatalog()\n    assert catalog.contentType(\"static/index.html\").startswith(\"text/html\")\n    assert catalog.contentType(\"static/style.css\").startswith(\"text/css\")\n    assert catalog.contentType(\"static/js/main.js\").startswith(\"text/javascript\")\n    assert catalog.contentType(\"static/icon.svg\") == \"image/svg+xml\"\n    assert catalog.contentType(\"static/blob.bin\") == DEFAULT_MEDIA_TYPE\n\n\ndef test_req_011_windows_style_separators_do_not_escape_root():\n    assert AssetCatalog().resolve(\"/static\\\\..\\\\..\\\\config.py\").found is False\n\n\ndef test_req_011_a_directory_is_not_served():\n    assert AssetCatalog().resolve(\"/static/\").found is False\n\n\ndef test_req_001_root_path_maps_to_index_page():\n    catalog = AssetCatalog()\n    asset = catalog.resolve(\"/\")\n    assert isinstance(asset, Asset)\n    assert asset.found is True\n    assert asset.mediaType.startswith(\"text/html\")\n    assert b\"<canvas\" in asset.body\n    assert catalog.resolve(INDEX_PAGE).body == asset.body\n\n\ndef test_req_001_query_string_is_ignored():\n    catalog = AssetCatalog()\n    assert catalog.resolve(\"/?x=1\").body == catalog.resolve(\"/\").body\n    assert catalog.resolve(\"/static/style.css?v=2\").found is True\n\n\ndef test_req_001_missing_asset_is_not_found():\n    asset = AssetCatalog().resolve(\"/static/does-not-exist.js\")\n    assert asset.found is False\n    assert asset.body == b\"\"\n    assert asset.mediaType == PLAIN_MEDIA_TYPE\n\n\ndef test_req_001_handler_class_is_standard_library_base():\n    from http.server import BaseHTTPRequestHandler\n\n    assert issubclass(GameRequestHandler, BaseHTTPRequestHandler)\n    assert GameRequestHandler.server_version.startswith(\"FlappyServer\")\n\n\ndef test_req_001_server_answers_404_for_missing_path(server):\n    status, headers, body = request(server, \"/static/nope.js\")\n    assert status == 404\n    assert body == NOT_FOUND_BODY\n    assert headers[\"content-length\"] == str(len(NOT_FOUND_BODY))\n\n\ndef test_req_001_server_answers_head_without_body(server):\n    status, headers, body = request(server, \"/\", method=\"HEAD\")\n    assert status == 200\n    assert body == b\"\"\n    assert int(headers[\"content-length\"]) > 0\n\n\ndef test_req_001_served_javascript_uses_module_imports(server):\n    status, headers, body = request(server, \"/static/js/bird.js\")\n    assert status == 200\n    assert headers[\"content-type\"].startswith(\"text/javascript\")\n    text = body.decode(\"utf-8\")\n    assert \"export class Bird\" in text\n    assert 'from \"./constants.js\"' in text\n",
+  "path": "app/tests/test_assets.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-011"
+  ],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-11-23T12:02:38.419984Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "run-guide",
+  "kind": "run_guide",
+  "phase": "deployment",
+  "title": "Run it",
+  "revision": 5,
+  "content": {
+    "start_command": "python -m fairshare",
+    "url": "http://127.0.0.1:8000/",
+    "example_commands": [],
+    "stop_hint": "Ctrl+C",
+    "checked": true,
+    "derived": false,
+    "port_taken": 8000
+  },
+  "text": "# Run it\n\nFrom the project folder, with Python 3.12 and without Docker:\n\n```\npython -m fairshare\n```\n\nChecked by code: the smoke run of this program started and exited cleanly.\n\nThen open http://127.0.0.1:8000/ in the browser.\n\nPort 8000 was in use by another program at the check. The program then takes the next free port (up to 8009) and prints the address to open; use that address, not 8000.\n\nStop: Ctrl+C\n\nStart scripts and Docker: see DEPLOY.md.\n",
+  "path": "app/RUN.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-11-28T10:33:09.437598Z"
+}

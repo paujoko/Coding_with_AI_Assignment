@@ -1,0 +1,25 @@
+# Test results
+
+19 passed, 0 failed, 0 errors (2.1 s).
+
+7 of 17 requirements verified by a passing test; 10 only partly tested.
+
+- PASSED test_req_003_add_member_and_reject_duplicates_and_empty
+- PASSED test_req_005_record_expense_and_reject_missing_fields
+- PASSED test_req_006_amount_validation_and_exact_cents
+- PASSED test_req_007_equal_split_and_leftover_cents
+- PASSED test_req_008_expenses_newest_date_first
+- PASSED test_req_010_delete_expense_recalculates
+- PASSED test_req_011_balances_and_sum_zero
+- PASSED test_req_012_settlement_suggestions
+- PASSED test_req_013_repayment_changes_balances_and_validation
+- PASSED test_req_015_list_and_delete_repayment
+- PASSED test_req_016_amounts_have_two_decimals
+- PASSED test_req_020_total_spent
+- PASSED test_req_001_default_port_busy_falls_back_to_next
+- PASSED test_req_001_all_ten_ports_busy_exits_with_message
+- PASSED test_req_001_explicit_port_busy_or_invalid_exits_without_fallback
+- PASSED test_req_002_bound_to_loopback_and_main_page_served
+- PASSED test_req_017_data_survives_restart
+- PASSED test_req_018_balances_and_settle_fast_for_large_group
+- PASSED test_req_019_invalid_expense_names_problem_fields

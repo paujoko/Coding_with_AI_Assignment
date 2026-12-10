@@ -1,0 +1,20 @@
+@startuml
+[*] --> Active : member books slot or waiting member promoted
+Active --> CancelledByMember : member cancels at least cutoff before start
+Active --> CancelledByBlock : admin block covers slot, reason maintenance, no cutoff
+Active --> Past : slot start time passes
+CancelledByMember --> [*]
+CancelledByBlock --> [*]
+Past --> [*]
+note right of Active
+  Partial UNIQUE index on (courtId, start)
+  WHERE status = 'active' ensures at most
+  one active booking per slot.
+  A member holds at most Config.WEEKLY_LIMIT = 3
+  active future bookings per Mon-Sun week.
+end note
+note right of CancelledByBlock
+  cancelledByBlockId links the booking to the
+  admin block; removing the block does not restore it.
+end note
+@enduml

@@ -1,0 +1,46 @@
+# Test results
+
+42 passed, 0 failed, 0 errors (5.4 s).
+
+- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/../config.py]
+- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/../catalog.py]
+- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/static/js/../../handler.py]
+- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/flappy/static/index.html]
+- PASSED test_req_011_catalog_refuses_paths_outside_the_static_folder[/config.py]
+- PASSED test_req_011_catalog_serves_only_packaged_static_files
+- PASSED test_req_011_content_types_by_suffix
+- PASSED test_req_011_windows_style_separators_do_not_escape_root
+- PASSED test_req_011_a_directory_is_not_served
+- PASSED test_req_001_root_path_maps_to_index_page
+- PASSED test_req_001_query_string_is_ignored
+- PASSED test_req_001_missing_asset_is_not_found
+- PASSED test_req_001_handler_class_is_standard_library_base
+- PASSED test_req_001_server_answers_404_for_missing_path
+- PASSED test_req_001_server_answers_head_without_body
+- PASSED test_req_001_served_javascript_uses_module_imports
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/main.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/game.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/bird.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/pipes.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/collision.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/scoreboard.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/renderer.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/input.js]
+- PASSED test_req_001_every_client_module_is_served_as_javascript[static/js/constants.js]
+- PASSED test_req_001_page_boots_the_client_and_animation_loop
+- PASSED test_req_001_renderer_draws_a_start_state
+- PASSED test_req_009_control_hints_are_part_of_the_served_client
+- PASSED test_req_007_client_never_persists_the_score
+- PASSED test_req_011_client_makes_no_remote_requests
+- PASSED test_req_007_scoreboard_starts_at_zero_and_supports_reset
+- PASSED test_req_001_default_port_is_8000
+- PASSED test_req_001_port_argument_is_accepted
+- PASSED test_req_001_started_server_reports_url_and_answers_page
+- PASSED test_req_001_main_check_mode_prints_url_and_returns_zero
+- PASSED test_req_001_check_mode_picks_a_free_port
+- PASSED test_req_001_url_maps_wildcard_host_to_loopback
+- PASSED test_req_001_second_server_run_still_serves_the_page
+- PASSED test_req_011_only_standard_library_imports
+- PASSED test_req_011_all_client_assets_are_packaged_and_local
+- PASSED test_req_011_page_references_only_local_relative_assets
+- PASSED test_req_011_every_referenced_asset_is_served_ok

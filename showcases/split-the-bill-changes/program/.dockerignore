@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+fairshare_data.json
+fairshare_data.json.tmp
+.git/

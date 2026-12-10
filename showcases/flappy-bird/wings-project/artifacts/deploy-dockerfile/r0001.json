@@ -1,0 +1,19 @@
+{
+  "id": "deploy-dockerfile",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "Dockerfile",
+  "revision": 1,
+  "content": {
+    "path": "Dockerfile",
+    "purpose": "Builds a minimal Python 3.12 image that serves the packaged Flappy Bird assets on port 8000.",
+    "language": "text"
+  },
+  "text": "FROM python:3.12-slim\n\nENV PYTHONDONTWRITEBYTECODE=1\nENV PYTHONUNBUFFERED=1\n\nWORKDIR /app\n\n# The server only reads packaged assets; there is no database or writable data.\nCOPY flappy ./flappy\n\nEXPOSE 8000\n\n# Bind all interfaces inside the container so the published port works.\nENTRYPOINT [\"python\", \"-m\", \"flappy\"]\nCMD [\"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n",
+  "path": "app/Dockerfile",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-11-23T12:03:48.906229Z"
+}

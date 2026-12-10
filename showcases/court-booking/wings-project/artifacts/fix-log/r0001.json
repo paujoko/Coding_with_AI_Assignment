@@ -1,0 +1,31 @@
+{
+  "id": "fix-log",
+  "kind": "fix_log",
+  "phase": "testing",
+  "title": "Fix attempts",
+  "revision": 1,
+  "content": {
+    "attempts": [
+      {
+        "number": 1,
+        "failing": [
+          "test_req_020_skip_over_limit_member_on_promotion"
+        ],
+        "cause": "test",
+        "diagnosis": "test_req_020 fails at line 314 because the test is wrong. Anna is skipped twice and, per REQ-020, keeps both waiting entries (Court 1 at 10:00 and Court 3 at 14:00). The code correctly lists 2, but the test expects 1.",
+        "fix": "In tests/test_courtbooking.py, test_req_020, replace the final assertion with a check that Anna's waiting entries are on courts 1 and 3. The code needs no change.",
+        "changed": [
+          "tests/test_courtbooking.py"
+        ],
+        "after": null
+      }
+    ]
+  },
+  "text": "# Fix attempts\n\n## Attempt 1 (cause: test)\n\nFailing before: test_req_020_skip_over_limit_member_on_promotion.\n\ntest_req_020 fails at line 314 because the test is wrong. Anna is skipped twice and, per REQ-020, keeps both waiting entries (Court 1 at 10:00 and Court 3 at 14:00). The code correctly lists 2, but the test expects 1.\n\nFix: In tests/test_courtbooking.py, test_req_020, replace the final assertion with a check that Anna's waiting entries are on courts 1 and 3. The code needs no change.\n\nChanged: tests/test_courtbooking.py.\n\nThe tests were not run again yet after it.\n",
+  "path": "reports/fix-attempts.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:fixloop",
+  "retired": false,
+  "created_at": "2026-12-01T14:25:57.896800Z"
+}

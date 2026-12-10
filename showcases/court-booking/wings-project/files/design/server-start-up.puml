@@ -1,0 +1,13 @@
+@startuml
+actor Operator
+Operator -> App : python -m courtbooking [options]
+App -> Database : open(path)
+App -> Database : initSchema()
+App -> AuthService : ensureInitialAdmin(username, password)
+AuthService -> Database : countAdmins()
+opt no admin exists
+  AuthService -> Database : insertUser(username, passwordHash, "admin")
+end
+App -> App : serve()
+App --> Operator : prints local URL
+@enduml

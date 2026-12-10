@@ -1,0 +1,25 @@
+{
+  "id": "diagram-record-expense",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Record expense",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Unchanged. The main in-app flow stays the single sequence diagram at the simple level; the startup flow is shown by the WebServer operations in the class diagram.",
+    "level": "simple"
+  },
+  "text": "@startuml\nactor User\nparticipant WebServer\nparticipant Ledger\nparticipant Expense\nparticipant Store\nUser -> WebServer : submit expense form (POST /api/expenses)\nWebServer -> Ledger : addExpense(description, amountCents, payerId, date, participantIds)\nalt input invalid\n  Ledger --> WebServer : error (field, message)\n  WebServer --> User : 400 message, form keeps typed values\nelse input valid\n  Ledger -> Expense : shares()\n  Ledger -> Store : saveExpense(expense)\n  Ledger --> WebServer : expense\n  WebServer -> Ledger : balances()\n  Ledger --> WebServer : balance per member\n  WebServer --> User : expense list and balances\nend\n@enduml\n",
+  "path": "design/record-expense.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-011",
+    "REQ-019"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-11-27T08:39:23.577726Z"
+}
