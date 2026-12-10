@@ -40,6 +40,6 @@ Then open the address it prints (port 8000, or the next free one). Tests: `pytho
 
 1. Copy `wings-project/` to `wings/workspaces/<id>`: `build-me-flappy-bird`, `split-the-bill-changes` or `build-a-court-booking` (the id must match the `id` in `project.json`).
 2. Restart the Wings backend. The project shows up in the project list.
-3. The linked folder still points to the machine it was built on. Under Folder, link it to the `program/` folder or to a new empty folder.
+3. No folder is linked (the projects were unlinked from the machines they were built on). Under Folder, link one to a new empty folder; Wings then writes the program there.
 
 Opening and reading costs nothing. Any action that runs an agent uses the configured model and costs money.

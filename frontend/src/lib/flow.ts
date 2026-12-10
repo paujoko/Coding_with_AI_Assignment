@@ -1,7 +1,7 @@
 import type { Change, DesignCheck, PhaseInfo, PhaseState, Project, Verification } from "../api/types";
 import { choiceFields } from "./choices";
 
-// The guided flow (docs/superpowers/specs/2026-11-23-guided-flow-design.md): one loop for building and for changing.
+// The guided flow (docs/process/specs/2026-11-23-guided-flow-design.md): one loop for building and for changing.
 // At every step the developer looks at what Wings made, then accepts it or says what to change. Accept starts the
 // next step. A change to an accepted step marks the later ones for a redo, and the redo runs through the same loop.
 //

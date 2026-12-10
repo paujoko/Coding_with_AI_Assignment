@@ -1,6 +1,6 @@
 # Design system
 
-How the interface looks and behaves, as it is now. Code: `frontend/src/styles.css` (tokens at the top, the guided-flow section at the end), `frontend/src/components/`, the flow logic in `frontend/src/lib/flow.ts`. Why: `docs/superpowers/specs/2026-11-23-guided-flow-design.md` and ADR 0017 (before that ADR 0007).
+How the interface looks and behaves, as it is now. Code: `frontend/src/styles.css` (tokens at the top, the guided-flow section at the end), `frontend/src/components/`, the flow logic in `frontend/src/lib/flow.ts`. Why: `docs/process/specs/2026-11-23-guided-flow-design.md` and ADR 0017 (before that ADR 0007).
 
 ## Who uses it, where
 

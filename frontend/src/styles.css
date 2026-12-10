@@ -5293,7 +5293,7 @@ dialog.how-it-works::backdrop {
 
 /* ---------- Guided flow (s07): step rail, step screen, redo strip, Your program ----------
    One shape for every step: title, the one marked sentence, the result, and an action bar with the text box
-   and the one primary button. Spec: docs/superpowers/specs/2026-11-23-guided-flow-design.md. */
+   and the one primary button. Spec: docs/process/specs/2026-11-23-guided-flow-design.md. */
 
 body {
   font-size: var(--fs-base);

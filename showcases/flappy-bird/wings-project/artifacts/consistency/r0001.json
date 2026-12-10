@@ -1,0 +1,157 @@
+{
+  "id": "consistency",
+  "kind": "drift_report",
+  "phase": "maintenance",
+  "title": "Consistency check",
+  "revision": 1,
+  "content": {
+    "diagram": "Domain classes",
+    "in_sync": false,
+    "drift": {
+      "missing_in_code": [],
+      "missing_in_diagram": [],
+      "operations_missing_in_code": [],
+      "operations_missing_in_diagram": [
+        "InputController.modeKey"
+      ],
+      "inheritance_missing_in_code": [],
+      "inheritance_missing_in_diagram": [],
+      "attributes_missing_in_code": [],
+      "attributes_missing_in_diagram": [],
+      "unparsable": []
+    },
+    "drift_lines": [
+      "InputController.modeKey() is in the code but not in the class diagram."
+    ],
+    "hand_edited": [],
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "title": "Start the game server locally",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-002",
+        "title": "Bird physics with gravity",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-003",
+        "title": "Flap controls by keyboard and mouse",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-004",
+        "title": "Scrolling pipe obstacles",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-005",
+        "title": "Collision ends a player's run",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-006",
+        "title": "Score increases per pipe passed",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-007",
+        "title": "Scores shown only for the current game",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-008",
+        "title": "Start and restart the game",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-009",
+        "title": "Controls are shown on screen",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-010",
+        "title": "Smooth real-time play",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-011",
+        "title": "Standard library only, no internet",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-012",
+        "title": "Keyboard-only playable",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-013",
+        "title": "Two-player versus mode",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      }
+    ],
+    "verified": 4,
+    "total": 13,
+    "stale": []
+  },
+  "text": "# Consistency check\n\nComputed by code; no model was asked.\n\n## Design and code\n- InputController.modeKey() is in the code but not in the class diagram.\n\n## Requirements\n4 of 13 requirements are verified by passing tests.\n\n| Requirement | Design | Code | Tests | Result |\n|---|---|---|---|---|\n| REQ-001 Start the game server locally | yes | yes | yes | passed |\n| REQ-002 Bird physics with gravity | yes | yes | no | not run |\n| REQ-003 Flap controls by keyboard and mouse | yes | yes | no | not run |\n| REQ-004 Scrolling pipe obstacles | yes | yes | no | not run |\n| REQ-005 Collision ends a player's run | yes | yes | no | not run |\n| REQ-006 Score increases per pipe passed | yes | yes | no | not run |\n| REQ-007 Scores shown only for the current game | yes | yes | yes | passed |\n| REQ-008 Start and restart the game | yes | yes | no | not run |\n| REQ-009 Controls are shown on screen | yes | yes | yes | passed |\n| REQ-010 Smooth real-time play | yes | yes | no | not run |\n| REQ-011 Standard library only, no internet | yes | yes | yes | passed |\n| REQ-012 Keyboard-only playable | yes | yes | no | not run |\n| REQ-013 Two-player versus mode | yes | yes | no | not run |",
+  "path": "reports/consistency.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-12-10T15:15:17.728370Z"
+}

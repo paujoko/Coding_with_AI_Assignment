@@ -28,11 +28,11 @@ Three projects of increasing size, built end to end with Wings on real models, e
 
 | Showcase | Level | Model | Tests (all passing) | Requirements with a passing test | Injected bugs caught | Maintenance |
 |---|---|---|---|---|---|---|
-| [Flappy Bird](showcases/flappy-bird/) | small | DeepSeek V4.1 Flash | 42 pytest | 4 of 13 | not run | two-player mode |
+| [Flappy Bird](showcases/flappy-bird/) | small | DeepSeek V4.1 Flash | 42 pytest | 4 of 13 | 3 of 8 | two-player mode |
 | [Split the bill](showcases/split-the-bill-changes/) | medium | Claude Sonnet 5.5 | 19 pytest | 7 of 17, 10 partly | 3 of 8 | free port, total spent (new requirement), `BalanceCalculator` (design change) |
 | [Court booking](showcases/court-booking/) | larger | Claude Sonnet 5.5 | 18 pytest, 1 Node | 16 of 23, 2 partly | 4 of 8 | weekly booking limit 3 instead of 2 |
 
-Numbers are the state after the last change, from each program's `docs/wings/reports/`. Each showcase README lists what did not work. Flappy Bird was built before Wings wrote JavaScript tests (ADR 0020): its game logic is JavaScript, so the 42 tests check only the server and the assets. In the larger one the browser polling is not tested, the response-time requirement is not measured, and after the change fewer requirements counted as verified (19 to 16 of 23) although all tests still pass, because every regeneration is a new sample from the model.
+Numbers are the state after the last change, from each program's `docs/wings/reports/`. Each showcase README lists what did not work. Flappy Bird was built before Wings wrote JavaScript tests (ADR 0020): its game logic is JavaScript, so the 42 tests check only the server and the assets, and the consistency check after its change found one method in the code that is not in the class diagram. In the larger one the browser polling is not tested, the response-time requirement is not measured, and after the change fewer requirements counted as verified (19 to 16 of 23) although all tests still pass, because every regeneration is a new sample from the model.
 
 ## Quick start
 

@@ -1,0 +1,243 @@
+{
+  "id": "consistency",
+  "kind": "drift_report",
+  "phase": "maintenance",
+  "title": "Consistency check",
+  "revision": 1,
+  "content": {
+    "diagram": "Domain classes",
+    "in_sync": true,
+    "drift": {
+      "missing_in_code": [],
+      "missing_in_diagram": [],
+      "operations_missing_in_code": [],
+      "operations_missing_in_diagram": [],
+      "inheritance_missing_in_code": [],
+      "inheritance_missing_in_diagram": [],
+      "attributes_missing_in_code": [],
+      "attributes_missing_in_diagram": [],
+      "unparsable": []
+    },
+    "drift_lines": [],
+    "hand_edited": [],
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "title": "Run as local web app",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-002",
+        "title": "Register member account",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-003",
+        "title": "Sign in and sign out",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-004",
+        "title": "Initial admin account",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-005",
+        "title": "View court availability",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-006",
+        "title": "Book a free slot",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-007",
+        "title": "Prevent double booking",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-008",
+        "title": "List my bookings",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-009",
+        "title": "Cancel own booking",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-010",
+        "title": "Join waiting list",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-011",
+        "title": "Leave waiting list",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-012",
+        "title": "Promote from waiting list",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-013",
+        "title": "Admin blocks a court",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-014",
+        "title": "Admin removes a block",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-015",
+        "title": "Court usage report",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-016",
+        "title": "Live availability updates by polling",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-017",
+        "title": "Persistent storage",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-018",
+        "title": "Responsiveness",
+        "design": true,
+        "code": true,
+        "tests": false,
+        "result": null,
+        "verified": false
+      },
+      {
+        "id": "REQ-019",
+        "title": "Weekly limit on active bookings",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-020",
+        "title": "Skip over-limit members on promotion",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-021",
+        "title": "Cancellation cutoff",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "passed",
+        "verified": true
+      },
+      {
+        "id": "REQ-022",
+        "title": "Show promotion notice",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": "partial",
+        "verified": false
+      },
+      {
+        "id": "REQ-023",
+        "title": "Dismiss promotion notice",
+        "design": true,
+        "code": true,
+        "tests": true,
+        "result": null,
+        "verified": false
+      }
+    ],
+    "verified": 16,
+    "total": 23,
+    "stale": []
+  },
+  "text": "# Consistency check\n\nComputed by code; no model was asked.\n\n## Design and code\nThe code implements every class and operation of 'Domain classes', and nothing more.\n\n## Requirements\n16 of 23 requirements are verified by passing tests.\n\n| Requirement | Design | Code | Tests | Result |\n|---|---|---|---|---|\n| REQ-001 Run as local web app | yes | yes | yes | partial |\n| REQ-002 Register member account | yes | yes | yes | passed |\n| REQ-003 Sign in and sign out | yes | yes | yes | passed |\n| REQ-004 Initial admin account | yes | yes | yes | passed |\n| REQ-005 View court availability | yes | yes | yes | passed |\n| REQ-006 Book a free slot | yes | yes | yes | passed |\n| REQ-007 Prevent double booking | yes | yes | yes | passed |\n| REQ-008 List my bookings | yes | yes | yes | passed |\n| REQ-009 Cancel own booking | yes | yes | yes | passed |\n| REQ-010 Join waiting list | yes | yes | yes | passed |\n| REQ-011 Leave waiting list | yes | yes | yes | not run |\n| REQ-012 Promote from waiting list | yes | yes | yes | passed |\n| REQ-013 Admin blocks a court | yes | yes | yes | passed |\n| REQ-014 Admin removes a block | yes | yes | yes | not run |\n| REQ-015 Court usage report | yes | yes | yes | passed |\n| REQ-016 Live availability updates by polling | yes | yes | no | not run |\n| REQ-017 Persistent storage | yes | yes | yes | passed |\n| REQ-018 Responsiveness | yes | yes | no | not run |\n| REQ-019 Weekly limit on active bookings | yes | yes | yes | passed |\n| REQ-020 Skip over-limit members on promotion | yes | yes | yes | passed |\n| REQ-021 Cancellation cutoff | yes | yes | yes | passed |\n| REQ-022 Show promotion notice | yes | yes | yes | partial |\n| REQ-023 Dismiss promotion notice | yes | yes | yes | not run |",
+  "path": "reports/consistency.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:check",
+  "retired": false,
+  "created_at": "2026-12-10T15:14:52.636360Z"
+}

@@ -17,12 +17,13 @@ Change carried through all steps:
 
 After the change: 19 tests passed, 0 failed. 16 of 23 requirements verified, 2 only partly tested, 5 without a test result (`program/docs/wings/reports/test-results.md`, `test-gaps.md`). The regenerated tests judged the promotion notice (REQ-022, REQ-023) as only partly testable, so fewer requirements count as verified than before the change.
 
+Consistency check after the change (run on 2026-12-10, computed by code, `program/docs/wings/reports/consistency.md`): design and code agree, every requirement is in the design and the code; 16 of 23 verified, as above.
+
 Limits this project shows:
 
 - The browser side (polling every 5 seconds, the notice banner, the dismiss button) lives in JavaScript and is not tested or compared with the design.
 - The response time requirement (REQ-018) is not measured.
 - Every regeneration is a new sample from the model; the verified count moved from 19 to 16 although the code still passes all tests.
-- The Maintenance step is out of date because no consistency check was run after the change.
 
 Run: `cd program`, then `python -m courtbooking`, then open the address it prints. On first start it creates the admin account `admin` / `admin` and says so. Tests: `python -m pytest tests`.
 Project id: `build-a-court-booking`.
