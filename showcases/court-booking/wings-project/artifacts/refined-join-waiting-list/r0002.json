@@ -1,0 +1,22 @@
+{
+  "id": "refined-join-waiting-list",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Join waiting list",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Shows the booking/blocks/duplicate rules and how the returned position is derived, so joining reports a queue position without storing it twice.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : handle(POST /api/waiting)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> WaitingListService : join(user, courtId, start)\nWaitingListService -> Database : transaction()\nWaitingListService -> Database : isBlocked(courtId, start)\nWaitingListService -> Database : findActiveBooking(courtId, start)\nalt slot free or blocked\n  WaitingListService --> ApiHandler : refused\n  ApiHandler --> Member : 409 slot must be booked\nelse booked by someone else\n  WaitingListService -> Database : findWaiting(userId, courtId, start)\n  alt already waiting or holds the booking\n    WaitingListService --> ApiHandler : refused\n    ApiHandler --> Member : 409 already waiting or holds slot\n  else eligible to join\n    WaitingListService -> Database : insertWaiting(userId, courtId, start)\n    Database --> WaitingListService : WaitingEntry\n    WaitingListService -> Database : countWaitingBefore(courtId, start, entryId)\n    Database --> WaitingListService : position\n    WaitingListService --> ApiHandler : WaitingEntry with position\n    ApiHandler --> Member : 201 entry and position\n  end\nend\n@enduml\n",
+  "path": "refinement/join-waiting-list.puml",
+  "defines": [],
+  "covers": [
+    "REQ-010",
+    "REQ-011"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "diagram-cancel-and-promote-process",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Cancel and promote process",
+  "revision": 2,
+  "content": {
+    "kind": "activity",
+    "rationale": "The flow shows the two independent refusals (ownership/state, then the cutoff) before any state change, then the ordered skip-and-promote loop ending in the free-slot fallback. A state diagram alone could not show the skip decision; a pure sequence diagram was kept as well for the object calls.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nstart\n:Receive cancel request;\nif (Booking exists, is mine and is active and in the future?) then (no)\n  :Refuse request;\n  stop\nendif\nif (Start is at least Config.CANCEL_CUTOFF_HOURS from now?) then (no)\n  :Refuse with cutoff message;\n  stop\nendif\n:Mark booking cancelled (member);\n:Load waiting list of the slot in order;\nwhile (Another waiting member?) is (yes)\n  :Take next member;\n  if (Active bookings in the slot's week < Config.WEEKLY_LIMIT (3)?) then (yes)\n    :Create booking for member;\n    :Remove member from waiting list;\n    :Store promotion notice;\n    :Return success, slot held by promoted member;\n    stop\n  else (no)\n    :Skip member, keep place on list;\n  endif\nendwhile (no)\n:Slot becomes free;\n:Return success;\nstop\n@enduml\n",
+  "path": "design/cancel-and-promote-process.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-019",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

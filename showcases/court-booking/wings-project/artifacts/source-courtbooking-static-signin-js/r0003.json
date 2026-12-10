@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-static-signin-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/static/signin.js",
+  "revision": 3,
+  "content": {
+    "path": "courtbooking/static/signin.js",
+    "purpose": "Sign-in and registration form logic for the start page.",
+    "language": "text"
+  },
+  "text": "// Sign-in and registration form logic. Trace: REQ-002, REQ-003\n(function () {\n  \"use strict\";\n  const msg = document.getElementById(\"msg\");\n  function say(text, good) { msg.textContent = text; msg.className = good ? \"good\" : \"bad\"; }\n  async function post(url, form) {\n    const body = { username: form.username.value, password: form.password.value };\n    const r = await fetch(url, { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(body) });\n    let data = {};\n    try { data = await r.json(); } catch (e) { /* no body */ }\n    return { ok: r.ok, data: data };\n  }\n  document.getElementById(\"signin\").addEventListener(\"submit\", async (ev) => {\n    ev.preventDefault();\n    const res = await post(\"/api/signin\", ev.target);\n    if (res.ok) { location.href = \"/app.html\"; } else { say(res.data.error || \"Sign-in failed.\", false); }\n  });\n  document.getElementById(\"register\").addEventListener(\"submit\", async (ev) => {\n    ev.preventDefault();\n    const form = ev.target;\n    const res = await post(\"/api/register\", form);\n    if (res.ok) { say(\"Account created. You can sign in now.\", true); form.reset(); } else { say(res.data.error || \"Registration failed.\", false); }\n  });\n  fetch(\"/api/me\").then((r) => { if (r.ok) { location.href = \"/app.html\"; } });\n})();\n",
+  "path": "app/courtbooking/static/signin.js",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:12:27.232403Z"
+}

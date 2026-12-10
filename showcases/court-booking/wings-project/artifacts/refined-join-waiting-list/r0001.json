@@ -1,0 +1,21 @@
+{
+  "id": "refined-join-waiting-list",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Join waiting list",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "It shows the join rules: the slot must be booked and not blocked, the member must not hold it or already be on the list, and the new position is returned. Past waiting entries are purged here, inside a write operation.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : POST /api/waiting\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> WaitingListService : join(user, courtId, start)\nWaitingListService -> BookingPolicy : checkWindow(start)\nWaitingListService -> Database : transaction()\nWaitingListService -> WaitingListService : purgePast()\nWaitingListService -> Database : isBlocked(courtId, start)\nWaitingListService -> Database : findActiveBookingAt(courtId, start)\nWaitingListService -> Database : findWaitingEntry(userId, courtId, start)\nalt slot in the past, blocked or free\n  WaitingListService --> ApiHandler : refused (slot not booked)\n  ApiHandler --> Member : 400 message\nelse user holds the booking or is already on the list\n  WaitingListService --> ApiHandler : refused (holder or duplicate)\n  ApiHandler --> Member : 409 message\nelse allowed\n  WaitingListService -> Database : insertWaiting(userId, courtId, start)\n  Database --> WaitingListService : WaitingEntry\n  WaitingListService -> Database : waitingPosition(entryId)\n  WaitingListService --> ApiHandler : WaitingEntry with position\n  ApiHandler --> Member : 201 position in queue\nend\n@enduml\n",
+  "path": "refinement/join-waiting-list.puml",
+  "defines": [],
+  "covers": [
+    "REQ-010"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

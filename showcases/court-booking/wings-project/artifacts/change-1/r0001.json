@@ -1,0 +1,500 @@
+{
+  "id": "change-1",
+  "kind": "change_request",
+  "phase": "maintenance",
+  "title": "Change 1: Members should be able to hold up to 3 bookings per calendar week instead of 2.",
+  "revision": 1,
+  "content": {
+    "number": 1,
+    "request": "Members may hold at most 3 bookings per week instead of 2.",
+    "kind": "change",
+    "summary": "Members should be able to hold up to 3 bookings per calendar week instead of 2.",
+    "affected": [
+      "REQ-019"
+    ],
+    "unknown": [],
+    "impact": {
+      "REQ-019": [
+        {
+          "id": "refined-book-a-slot",
+          "title": "Book a slot",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-019"
+          ]
+        },
+        {
+          "id": "refined-domain-classes",
+          "title": "Domain classes",
+          "phase": "refinement",
+          "kind": "diagram",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-012",
+            "REQ-013",
+            "REQ-015",
+            "REQ-017",
+            "REQ-019",
+            "REQ-020",
+            "REQ-021",
+            "REQ-022",
+            "REQ-023"
+          ]
+        },
+        {
+          "id": "source-courtbooking-booking-service-py",
+          "title": "courtbooking/booking_service.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-012",
+            "REQ-019",
+            "REQ-021"
+          ]
+        },
+        {
+          "id": "source-courtbooking-config-py",
+          "title": "courtbooking/config.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-005",
+            "REQ-016",
+            "REQ-018",
+            "REQ-019",
+            "REQ-021"
+          ]
+        },
+        {
+          "id": "source-courtbooking-errors-py",
+          "title": "courtbooking/errors.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-003",
+            "REQ-006",
+            "REQ-007",
+            "REQ-009",
+            "REQ-010",
+            "REQ-013",
+            "REQ-019",
+            "REQ-021"
+          ]
+        },
+        {
+          "id": "source-courtbooking-policies-py",
+          "title": "courtbooking/policies.py",
+          "phase": "codegen",
+          "kind": "source_file",
+          "covers": [
+            "REQ-006",
+            "REQ-013",
+            "REQ-019",
+            "REQ-021"
+          ]
+        },
+        {
+          "id": "test-test-courtbooking-py",
+          "title": "tests/test_courtbooking.py",
+          "phase": "testing",
+          "kind": "test_file",
+          "covers": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-012",
+            "REQ-013",
+            "REQ-014",
+            "REQ-015",
+            "REQ-017",
+            "REQ-019",
+            "REQ-020",
+            "REQ-021",
+            "REQ-022",
+            "REQ-023"
+          ]
+        }
+      ]
+    },
+    "phases": [
+      "requirements",
+      "design",
+      "refinement",
+      "code",
+      "tests",
+      "deployment"
+    ],
+    "requirements_update": "In REQ-019, change the weekly limit from 2 to 3 active future bookings per calendar week (the configurable constant's value becomes 3); reword the scenario and message accordingly ('at most 3 bookings per week'). Keep the requirement id and the rule that the limit is a single configuration constant. Update the matching assumption ('The only limit on bookings per member is 3 active future bookings per calendar week') and leave REQ-020 unchanged, since it only refers to the weekly limit.",
+    "fix": "",
+    "steps": [
+      "requirements: edit REQ-019 to a limit of 3 and update the weekly-limit assumption.",
+      "design/refinement: update 'Book a slot' and 'Domain classes' diagrams where the limit appears.",
+      "code: set the weekly-limit constant to 3 in courtbooking/config.py; adjust limit message in policies.py/errors.py.",
+      "tests: change weekly-limit cases in tests/test_courtbooking.py to 3 (third booking refused, fourth refused).",
+      "deployment: restart the local server so the new constant applies; no migration needed."
+    ],
+    "baseline": {
+      "code-gaps": {
+        "revision": 1,
+        "retired": false,
+        "digest": "595f38dcdf63769f"
+      },
+      "deploy-deploy-md": {
+        "revision": 1,
+        "retired": false,
+        "digest": "df8bc1b12f3b0e0e"
+      },
+      "deploy-docker-entry-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "c4004e61e0039398"
+      },
+      "deploy-dockerfile": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b80ea2bcf8ebb24e"
+      },
+      "deploy-run-ps1": {
+        "revision": 1,
+        "retired": false,
+        "digest": "75034b7ee1badd32"
+      },
+      "deploy-run-sh": {
+        "revision": 1,
+        "retired": false,
+        "digest": "03b10bf387513d2c"
+      },
+      "deployment-check": {
+        "revision": 1,
+        "retired": false,
+        "digest": "bae9ccabb1b63ba0"
+      },
+      "diagram-admin-blocks-a-court": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2bdfe8b3c1d54925"
+      },
+      "diagram-book-a-slot": {
+        "revision": 1,
+        "retired": false,
+        "digest": "1dab5be4e0a86cfb"
+      },
+      "diagram-booking-lifecycle": {
+        "revision": 1,
+        "retired": false,
+        "digest": "180dfb9d6b4ae04d"
+      },
+      "diagram-cancel-and-promote": {
+        "revision": 1,
+        "retired": false,
+        "digest": "54d55a3a4d81336d"
+      },
+      "diagram-cancel-and-promote-process": {
+        "revision": 1,
+        "retired": false,
+        "digest": "d79ad21bd459378b"
+      },
+      "diagram-domain-classes": {
+        "revision": 1,
+        "retired": false,
+        "digest": "4e0307ae7aa385b4"
+      },
+      "diagram-poll-availability": {
+        "revision": 1,
+        "retired": false,
+        "digest": "9736fb5e7176487d"
+      },
+      "diagram-promotion-notices": {
+        "revision": 1,
+        "retired": false,
+        "digest": "6b8b3496fa9b3e72"
+      },
+      "diagram-runtime-components": {
+        "revision": 1,
+        "retired": false,
+        "digest": "86454bb28d3fba3d"
+      },
+      "diagram-server-start-up": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2bf1b3eacb345850"
+      },
+      "diagram-use-cases": {
+        "revision": 1,
+        "retired": false,
+        "digest": "191f76d974e83733"
+      },
+      "fix-log": {
+        "revision": 2,
+        "retired": true,
+        "digest": "b6dece12bf2c6442"
+      },
+      "refined-admin-blocks-a-court": {
+        "revision": 1,
+        "retired": false,
+        "digest": "18a0ec043716097d"
+      },
+      "refined-book-a-slot": {
+        "revision": 1,
+        "retired": false,
+        "digest": "19db26592633a732"
+      },
+      "refined-booking-lifecycle": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3d94143d39897a32"
+      },
+      "refined-cancel-and-promote": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2605bba6aee190b8"
+      },
+      "refined-cancel-and-promote-process": {
+        "revision": 1,
+        "retired": false,
+        "digest": "ac2d56f5e0f5ddf8"
+      },
+      "refined-domain-classes": {
+        "revision": 1,
+        "retired": false,
+        "digest": "9529f0758ee5a857"
+      },
+      "refined-join-waiting-list": {
+        "revision": 1,
+        "retired": false,
+        "digest": "a12427a77dcdaa57"
+      },
+      "refined-poll-availability": {
+        "revision": 1,
+        "retired": false,
+        "digest": "80f427051850a950"
+      },
+      "refined-promotion-notices": {
+        "revision": 1,
+        "retired": false,
+        "digest": "a878fbaffd590e4d"
+      },
+      "refined-runtime-components": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b269daba628dfe96"
+      },
+      "refined-server-start-up": {
+        "revision": 1,
+        "retired": false,
+        "digest": "588214a7aa2856ac"
+      },
+      "refined-sign-in-and-access-control": {
+        "revision": 1,
+        "retired": false,
+        "digest": "176ed339d864d188"
+      },
+      "refined-usage-report": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3e02ce62ea92530a"
+      },
+      "refined-use-cases": {
+        "revision": 1,
+        "retired": false,
+        "digest": "75a02aa64407ca45"
+      },
+      "requirements": {
+        "revision": 2,
+        "retired": false,
+        "digest": "952b87d0b5902ae8"
+      },
+      "review": {
+        "revision": 2,
+        "retired": false,
+        "digest": "de028d1e804e18b3"
+      },
+      "run-guide": {
+        "revision": 1,
+        "retired": false,
+        "digest": "854ef1ccb282746d"
+      },
+      "source-courtbooking-api-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "68f4e2346edb6a68"
+      },
+      "source-courtbooking-app-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "5e3c204b92de7e9c"
+      },
+      "source-courtbooking-auth-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3295a0746108c3e2"
+      },
+      "source-courtbooking-availability-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "64bd9ec1f06b96c0"
+      },
+      "source-courtbooking-block-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "b6bb7b4fc031e942"
+      },
+      "source-courtbooking-booking-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "940a04d78f5ad66c"
+      },
+      "source-courtbooking-config-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "bd796ef23f593a61"
+      },
+      "source-courtbooking-database-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "7bcb03b70ca3c2b7"
+      },
+      "source-courtbooking-errors-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "7db5f9578eba2228"
+      },
+      "source-courtbooking-httpserver-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "20bfa4a9f3a7296f"
+      },
+      "source-courtbooking-init-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "d404478564ce9ba8"
+      },
+      "source-courtbooking-main-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "aa5e682413ea2721"
+      },
+      "source-courtbooking-models-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "04a4f70c7ed82dc1"
+      },
+      "source-courtbooking-notice-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "c39399019a492685"
+      },
+      "source-courtbooking-policies-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "1056fd9b2090a7c1"
+      },
+      "source-courtbooking-report-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "dd18dc0e5f91f3ec"
+      },
+      "source-courtbooking-static-app-html": {
+        "revision": 1,
+        "retired": false,
+        "digest": "19ca19427d1cc179"
+      },
+      "source-courtbooking-static-app-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8962e685b8ef39dc"
+      },
+      "source-courtbooking-static-cellrules-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "8c8ddda5fec63a75"
+      },
+      "source-courtbooking-static-index-html": {
+        "revision": 1,
+        "retired": false,
+        "digest": "03fb30b7ed0d65db"
+      },
+      "source-courtbooking-static-signin-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "6dc3c22b4ffb6dd7"
+      },
+      "source-courtbooking-static-style-css": {
+        "revision": 1,
+        "retired": false,
+        "digest": "5fcaa9d2b8591c50"
+      },
+      "source-courtbooking-timeutil-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "3a5b7ebe2d03f45b"
+      },
+      "source-courtbooking-waiting-service-py": {
+        "revision": 1,
+        "retired": false,
+        "digest": "5e61535f26c939e8"
+      },
+      "test-cellrules-test-js": {
+        "revision": 1,
+        "retired": false,
+        "digest": "2941303bb5057242"
+      },
+      "test-gaps": {
+        "revision": 1,
+        "retired": false,
+        "digest": "e254f55fb5a10463"
+      },
+      "test-report": {
+        "revision": 2,
+        "retired": false,
+        "digest": "d52cb3abe17bf668"
+      },
+      "test-strength": {
+        "revision": 1,
+        "retired": false,
+        "digest": "fa1261e640c2880c"
+      },
+      "test-test-courtbooking-py": {
+        "revision": 2,
+        "retired": false,
+        "digest": "e489bb1fe9a72a79"
+      }
+    },
+    "first_step": {
+      "label": "Update the requirements",
+      "phase": "requirements",
+      "action": "revise",
+      "input": {
+        "feedback": "In REQ-019, change the weekly limit from 2 to 3 active future bookings per calendar week (the configurable constant's value becomes 3); reword the scenario and message accordingly ('at most 3 bookings per week'). Keep the requirement id and the rule that the limit is a single configuration constant. Update the matching assumption ('The only limit on bookings per member is 3 active future bookings per calendar week') and leave REQ-020 unchanged, since it only refers to the weekly limit."
+      }
+    }
+  },
+  "text": "# Change 1: Members should be able to hold up to 3 bookings per calendar week instead of 2.\n\nRequest: Members may hold at most 3 bookings per week instead of 2.\n\nKind: Change\n\n## Affected requirements\n- REQ-019 Weekly limit on active bookings: Book a slot, Domain classes, courtbooking/booking_service.py, courtbooking/config.py, courtbooking/errors.py, courtbooking/policies.py, tests/test_courtbooking.py. Latest test: passed.\n\n## Requirements update\nIn REQ-019, change the weekly limit from 2 to 3 active future bookings per calendar week (the configurable constant's value becomes 3); reword the scenario and message accordingly ('at most 3 bookings per week'). Keep the requirement id and the rule that the limit is a single configuration constant. Update the matching assumption ('The only limit on bookings per member is 3 active future bookings per calendar week') and leave REQ-020 unchanged, since it only refers to the weekly limit.\n\n## Plan\n1. requirements: edit REQ-019 to a limit of 3 and update the weekly-limit assumption.\n2. design/refinement: update 'Book a slot' and 'Domain classes' diagrams where the limit appears.\n3. code: set the weekly-limit constant to 3 in courtbooking/config.py; adjust limit message in policies.py/errors.py.\n4. tests: change weekly-limit cases in tests/test_courtbooking.py to 3 (third booking refused, fourth refused).\n5. deployment: restart the local server so the new constant applies; no migration needed.",
+  "path": "maintenance/change-1.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:impact_analyst",
+  "retired": false,
+  "created_at": "2026-12-10T12:55:37.188413Z"
+}

@@ -1,0 +1,32 @@
+@startuml
+actor Member
+Member -> ApiHandler : POST /api/bookings
+ApiHandler -> AuthService : currentUser(token)
+AuthService --> ApiHandler : User
+ApiHandler -> BookingService : book(user, courtId, start)
+BookingService -> BookingPolicy : checkWindow(start)
+BookingService -> Database : transaction()
+BookingService -> Database : isBlocked(courtId, start)
+BookingService -> BookingPolicy : checkWeeklyLimit(userId, start)
+BookingPolicy -> Database : countActiveBookings(userId, weekStart)
+note right of BookingPolicy
+  Limit is the single constant
+  Config.WEEKLY_LIMIT = 3:
+  a 4th active booking in the
+  same Mon-Sun week is refused
+end note
+alt past, outside window, blocked or limit reached
+  BookingService --> ApiHandler : error with reason
+  ApiHandler --> Member : 400 "at most 3 bookings per week"
+else slot already booked (unique index violated)
+  BookingService -> Database : insertBooking(userId, courtId, start)
+  Database --> BookingService : conflict
+  BookingService --> ApiHandler : slot taken
+  ApiHandler --> Member : 409 slot taken
+else success
+  BookingService -> Database : insertBooking(userId, courtId, start)
+  Database --> BookingService : Booking
+  BookingService --> ApiHandler : Booking
+  ApiHandler --> Member : 201 Booking
+end
+@enduml

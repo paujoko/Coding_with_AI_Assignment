@@ -1,0 +1,23 @@
+{
+  "id": "source-courtbooking-static-index-html",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/static/index.html",
+  "revision": 3,
+  "content": {
+    "path": "courtbooking/static/index.html",
+    "purpose": "Sign-in and registration page served at /.",
+    "language": "text"
+  },
+  "text": "<!DOCTYPE html>\n<!-- Sign-in and registration page. Trace: REQ-001, REQ-002, REQ-003 -->\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Court booking - sign in</title>\n<link rel=\"stylesheet\" href=\"/style.css\">\n</head>\n<body>\n<header><h1>Tennis club court booking</h1></header>\n<main class=\"narrow\">\n  <div id=\"msg\" role=\"alert\"></div>\n  <section>\n    <h2>Sign in</h2>\n    <form id=\"signin\">\n      <label>Username <input name=\"username\" required autocomplete=\"username\"></label>\n      <label>Password <input name=\"password\" type=\"password\" required autocomplete=\"current-password\"></label>\n      <button type=\"submit\">Sign in</button>\n    </form>\n  </section>\n  <section>\n    <h2>New member</h2>\n    <form id=\"register\">\n      <label>Username <input name=\"username\" required minlength=\"3\" maxlength=\"30\"></label>\n      <label>Password <input name=\"password\" type=\"password\" required minlength=\"4\" autocomplete=\"new-password\"></label>\n      <button type=\"submit\">Create account</button>\n    </form>\n  </section>\n</main>\n<script src=\"/signin.js\"></script>\n</body>\n</html>\n",
+  "path": "app/courtbooking/static/index.html",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:12:27.232403Z"
+}

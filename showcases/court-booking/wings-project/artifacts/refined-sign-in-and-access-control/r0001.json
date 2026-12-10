@@ -1,0 +1,22 @@
+{
+  "id": "refined-sign-in-and-access-control",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Sign in and access control",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "It shows registration with hashed passwords, sign-in without a session on wrong credentials, and ApiHandler rejecting requests that have no valid session.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Visitor\nVisitor -> ApiHandler : POST /api/register\nApiHandler -> AuthService : register(username, password)\nAuthService -> Database : findUser(username)\nalt username in use\n  AuthService --> ApiHandler : refused\n  ApiHandler --> Visitor : 409 message\nelse unused\n  AuthService -> Database : insertUser(username, passwordHash, \"member\")\n  ApiHandler --> Visitor : 201 account created\nend\nVisitor -> ApiHandler : POST /api/signin\nApiHandler -> AuthService : signIn(username, password)\nAuthService -> Database : findUser(username)\nAuthService -> AuthService : verifyPassword(password, passwordHash)\nalt wrong credentials\n  AuthService --> ApiHandler : refused, no session\n  ApiHandler --> Visitor : 401 message\nelse correct\n  AuthService -> Database : insertSession(userId)\n  AuthService --> ApiHandler : Session\n  ApiHandler --> Visitor : 200, session cookie, availability view\nend\nVisitor -> ApiHandler : any other request\nApiHandler -> ApiHandler : authenticate(request)\nApiHandler -> AuthService : currentUser(token)\nAuthService -> Database : findSession(token)\nAuthService -> Database : findUserById(userId)\nalt no valid session\n  ApiHandler --> Visitor : 401 or redirect to sign-in\nelse signed in\n  ApiHandler --> Visitor : request handled\nend\n@enduml\n",
+  "path": "refinement/sign-in-and-access-control.puml",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

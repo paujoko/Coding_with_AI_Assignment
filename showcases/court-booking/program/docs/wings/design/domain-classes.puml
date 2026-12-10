@@ -1,0 +1,162 @@
+@startuml
+class Config <<constants>> {
+  +COURTS : list
+  +OPEN_HOUR : int = 8
+  +CLOSE_HOUR : int = 22
+  +WEEKLY_LIMIT : int = 3
+  +CANCEL_CUTOFF_HOURS : int = 24
+  +BOOKING_WINDOW_DAYS : int = 14
+  +POLL_INTERVAL_SECONDS : int = 5
+}
+class App {
+  +main(args)
+  +serve()
+}
+class ApiHandler {
+  +handle(request) : Response
+  +serveStatic(path) : Response
+}
+class AuthService {
+  +register(username, password) : User
+  +signIn(username, password) : Session
+  +signOut(token)
+  +currentUser(token) : User
+  +requireAdmin(user)
+  +ensureInitialAdmin(username, password)
+}
+class BookingPolicy {
+  +checkWindow(start)
+  +checkWeeklyLimit(userId, start) : boolean
+  +checkCutoff(start)
+  +weekStart(start) : date
+}
+class BookingService {
+  +book(user, courtId, start) : Booking
+  +cancel(user, bookingId)
+  +listMine(user) : list
+}
+class WaitingListService {
+  +join(user, courtId, start) : WaitingEntry
+  +leave(user, entryId)
+  +promoteFirstEligible(courtId, start) : Booking
+  +purgePast()
+}
+class NoticeService {
+  +createNotice(userId, booking) : PromotionNotice
+  +listUndismissed(user) : list
+  +dismiss(user, noticeId)
+}
+class BlockService {
+  +createBlock(user, courtId, start, end, reason) : Block
+  +removeBlock(user, blockId)
+  +listBlocks(user) : list
+}
+class AvailabilityService {
+  +getGrid(date, user) : list
+}
+class ReportService {
+  +usage(user, fromDate, toDate) : list
+}
+class Database {
+  +open(path)
+  +initSchema()
+  +transaction()
+  +insertUser(username, passwordHash, role) : User
+  +findUser(username) : User
+  +countAdmins() : int
+  +insertSession(userId) : Session
+  +findSession(token) : Session
+  +deleteSession(token)
+  +findBooking(bookingId) : Booking
+  +insertBooking(userId, courtId, start) : Booking
+  +markCancelled(bookingId, reason)
+  +countActiveBookings(userId, weekStart) : int
+  +listBookingsForUser(userId) : list
+  +listBookings(date) : list
+  +findActiveBookingsInRange(courtId, start, end) : list
+  +isBlocked(courtId, start) : boolean
+  +insertBlock(courtId, start, end, reason) : Block
+  +deleteBlock(blockId)
+  +listBlocks(date) : list
+  +insertWaiting(userId, courtId, start) : WaitingEntry
+  +listWaiting(courtId, start) : list
+  +listWaitingForDate(date) : list
+  +deleteWaiting(entryId)
+  +deleteWaitingInRange(courtId, start, end)
+  +deletePastWaiting()
+  +insertNotice(userId, bookingId) : PromotionNotice
+  +listNotices(userId) : list
+  +markDismissed(noticeId, userId)
+  +countBookedHours(courtId, fromDate, toDate) : int
+  +countBlockedHours(courtId, fromDate, toDate) : int
+}
+class User {
+  +id : int
+  +username : str
+  +passwordHash : str
+  +role : member|admin
+}
+class Session {
+  +token : str
+  +userId : int
+}
+class Court {
+  +id : int
+  +name : str
+}
+class Booking {
+  +id : int
+  +start : datetime
+  +status : active|cancelled
+  +cancelReason : member|maintenance
+}
+class WaitingEntry {
+  +id : int
+  +start : datetime
+  +createdAt : datetime
+}
+class Block {
+  +id : int
+  +start : datetime
+  +end : datetime
+  +reason : str
+}
+class PromotionNotice {
+  +id : int
+  +dismissed : boolean
+}
+App --> Database : opens
+App --> ApiHandler : starts
+App --> AuthService : creates admin
+ApiHandler --> AuthService
+ApiHandler --> BookingService
+ApiHandler --> WaitingListService
+ApiHandler --> NoticeService
+ApiHandler --> BlockService
+ApiHandler --> AvailabilityService
+ApiHandler --> ReportService
+BookingService --> BookingPolicy : checks rules
+BookingService --> WaitingListService : promotes
+WaitingListService --> BookingPolicy : checks limit
+WaitingListService --> NoticeService : notifies
+BlockService --> AuthService : requireAdmin
+ReportService --> AuthService : requireAdmin
+AuthService --> Database
+BookingService --> Database
+WaitingListService --> Database
+NoticeService --> Database
+BlockService --> Database
+AvailabilityService --> Database
+ReportService --> Database
+BookingPolicy --> Database
+BookingPolicy ..> Config
+User "1" -- "0..*" Booking : holds
+Court "1" -- "0..*" Booking : is booked in
+User "1" -- "0..*" WaitingEntry : waits as
+Court "1" -- "0..*" WaitingEntry : queue for
+Court "1" -- "0..*" Block : is blocked by
+User "1" -- "0..*" PromotionNotice : receives
+Booking "1" -- "0..*" PromotionNotice : announced by
+User "1" -- "0..*" Session : signs in with
+Block "0..1" -- "0..*" Booking : cancels
+@enduml

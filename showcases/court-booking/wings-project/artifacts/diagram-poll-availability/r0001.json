@@ -1,0 +1,25 @@
+{
+  "id": "diagram-poll-availability",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Poll availability",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The browser polls a plain JSON endpoint. Each answer is the full state of one date, built from three queries by date, so the server needs no per-client state. I rejected server-sent events because the requirement forbids them.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nloop every 5 seconds while page is open\n  Member -> ApiHandler : GET /api/availability?date=\n  ApiHandler -> AuthService : currentUser(token)\n  ApiHandler -> WaitingListService : purgePast()\n  WaitingListService -> Database : deletePastWaiting()\n  ApiHandler -> AvailabilityService : getGrid(date, user)\n  AvailabilityService -> Database : listBookings(date)\n  AvailabilityService -> Database : listBlocks(date)\n  AvailabilityService -> Database : listWaitingForDate(date)\n  AvailabilityService --> ApiHandler : grid cells\n  ApiHandler --> Member : JSON grid, page updated in place\nend\n@enduml\n",
+  "path": "design/poll-availability.puml",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-005",
+    "REQ-016",
+    "REQ-018",
+    "REQ-008"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-01T14:04:10.415702Z"
+}

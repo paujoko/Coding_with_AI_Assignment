@@ -1,0 +1,23 @@
+{
+  "id": "source-courtbooking-static-cellrules-js",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/static/cellrules.js",
+  "revision": 3,
+  "content": {
+    "path": "courtbooking/static/cellrules.js",
+    "purpose": "Pure per-cell rules (action and label) shared with Node tests; no page access, no timers.",
+    "language": "text"
+  },
+  "text": "// Pure rules for one availability cell; no page access, no timers. Trace: REQ-005, REQ-010, REQ-016\n\"use strict\";\n\nfunction cellAction(cell) {\n  if (cell.past || cell.status === \"blocked\") { return \"none\"; }\n  if (cell.status === \"free\") { return \"book\"; }\n  if (cell.status === \"mine\") { return \"cancel\"; }\n  if (cell.status === \"booked\") { return cell.myWaitingId ? \"leave\" : \"join\"; }\n  return \"none\";\n}\n\nfunction cellLabel(cell) {\n  let text = { free: \"Free\", booked: \"Booked\", mine: \"Booked by me\", blocked: \"Blocked (maintenance)\" }[cell.status] || cell.status;\n  if (cell.waitingCount > 0) { text += \" - \" + cell.waitingCount + \" waiting\"; }\n  if (cell.myWaitingPosition) { text += \" (you are #\" + cell.myWaitingPosition + \")\"; }\n  return text;\n}\n\nif (typeof module !== \"undefined\" && module.exports) { module.exports = { cellAction, cellLabel }; }\n",
+  "path": "app/courtbooking/static/cellrules.js",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-010",
+    "REQ-016"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:12:27.232403Z"
+}

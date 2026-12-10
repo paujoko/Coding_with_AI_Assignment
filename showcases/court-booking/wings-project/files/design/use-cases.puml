@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+actor Visitor
+actor Member
+actor Admin
+actor Operator
+Admin --|> Member
+rectangle "Court booking system" {
+  usecase "Register account" as UC1
+  usecase "Sign in" as UC2
+  usecase "Sign out" as UC3
+  usecase "View availability" as UC4
+  usecase "Refresh availability by polling" as UC5
+  usecase "Book slot" as UC6
+  usecase "Cancel booking" as UC7
+  usecase "Promote from waiting list" as UC8
+  usecase "List my bookings" as UC9
+  usecase "Join waiting list" as UC10
+  usecase "Leave waiting list" as UC11
+  usecase "Dismiss promotion notice" as UC12
+  usecase "Block court" as UC13
+  usecase "Remove block" as UC14
+  usecase "View usage report" as UC15
+  usecase "Start server" as UC16
+  usecase "Create initial admin" as UC17
+}
+Visitor --> UC1
+Visitor --> UC2
+Member --> UC2
+Member --> UC3
+Member --> UC4
+Member --> UC6
+Member --> UC7
+Member --> UC9
+Member --> UC10
+Member --> UC11
+Member --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Operator --> UC16
+UC5 .> UC4 : <<extend>>
+UC7 ..> UC8 : <<include>>
+UC16 ..> UC17 : <<include>>
+@enduml

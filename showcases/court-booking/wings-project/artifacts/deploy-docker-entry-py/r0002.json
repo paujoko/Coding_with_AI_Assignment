@@ -1,0 +1,19 @@
+{
+  "id": "deploy-docker-entry-py",
+  "kind": "deployment_file",
+  "phase": "deployment",
+  "title": "docker_entry.py",
+  "revision": 2,
+  "content": {
+    "path": "docker_entry.py",
+    "purpose": "Container entry point that binds the server to 0.0.0.0 so a published port works",
+    "language": "text"
+  },
+  "text": "\"\"\"Container entry point.\n\nThe app normally listens on 127.0.0.1 only. Inside a container that address cannot be\nreached through a published port, so here the host is set to 0.0.0.0. The port is still\nbound exclusively (the server never shares a port). Publish it on the host's loopback\nonly: docker run -p 127.0.0.1:8000:8000 ...\n\"\"\"\nimport sys\n\nfrom courtbooking import app\n\napp._HOST = \"0.0.0.0\"\n\nif __name__ == \"__main__\":\n    sys.exit(app.App().main(sys.argv[1:]))\n",
+  "path": "app/docker_entry.py",
+  "defines": [],
+  "covers": [],
+  "author": "agent:deployer",
+  "retired": false,
+  "created_at": "2026-12-10T13:15:30.097690Z"
+}

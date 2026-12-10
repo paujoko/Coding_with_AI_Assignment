@@ -1,0 +1,34 @@
+@startuml
+actor Member
+Member -> ApiHandler : DELETE /api/bookings/id
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> BookingService : cancel(user, bookingId)
+BookingService -> Database : findBooking(bookingId)
+BookingService -> BookingPolicy : checkCutoff(start)
+alt not owner, already started or after cutoff
+  BookingService --> ApiHandler : error with message
+  ApiHandler --> Member : 403 or 409 message
+else allowed
+  BookingService -> Database : transaction()
+  BookingService -> Database : markCancelled(bookingId, "member")
+  BookingService -> WaitingListService : promoteFirstEligible(courtId, start)
+  WaitingListService -> Database : listWaiting(courtId, start)
+  loop each waiting entry in order until one is promoted
+    WaitingListService -> BookingPolicy : checkWeeklyLimit(entryUserId, start)
+    BookingPolicy -> Database : countActiveBookings(entryUserId, weekStart)
+    note right of BookingPolicy
+      Skipped when the member already
+      holds Config.WEEKLY_LIMIT = 3
+      active bookings in that week
+    end note
+    opt fewer than 3 active bookings that week
+      WaitingListService -> Database : insertBooking(entryUserId, courtId, start)
+      WaitingListService -> Database : deleteWaiting(entryId)
+      WaitingListService -> NoticeService : createNotice(entryUserId, booking)
+      NoticeService -> Database : insertNotice(userId, bookingId)
+    end
+  end
+  BookingService --> ApiHandler : cancelled
+  ApiHandler --> Member : 200 OK
+end
+@enduml

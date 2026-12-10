@@ -1,0 +1,31 @@
+{
+  "id": "test-gaps",
+  "kind": "known_gaps",
+  "phase": "testing",
+  "title": "Requirements the tests do not fully check",
+  "revision": 1,
+  "content": {
+    "gaps": [
+      {
+        "requirement": "REQ-001",
+        "reason": "Only the sign-in page served by the handler is checked; starting `python -m courtbooking` and printing the URL is not tested."
+      },
+      {
+        "requirement": "REQ-016",
+        "reason": "The 5-second polling timer lives in app.js, which Node cannot import; only the availability JSON endpoint is exercised indirectly."
+      },
+      {
+        "requirement": "REQ-018",
+        "reason": "Timing with 5,000 bookings is not tested to keep the suite fast."
+      }
+    ],
+    "depth": "focused"
+  },
+  "text": "# Requirements the tests do not fully check\n\n- REQ-001: Only the sign-in page served by the handler is checked; starting `python -m courtbooking` and printing the URL is not tested.\n- REQ-016: The 5-second polling timer lives in app.js, which Node cannot import; only the availability JSON endpoint is exercised indirectly.\n- REQ-018: Timing with 5,000 bookings is not tested to keep the suite fast.",
+  "path": "reports/test-gaps.md",
+  "defines": [],
+  "covers": [],
+  "author": "agent:tester",
+  "retired": false,
+  "created_at": "2026-12-01T14:24:14.985918Z"
+}

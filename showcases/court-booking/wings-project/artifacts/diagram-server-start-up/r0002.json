@@ -1,0 +1,23 @@
+{
+  "id": "diagram-server-start-up",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Server start-up",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Start-up opens and migrates the SQLite file, then seeds exactly one admin only when the admin count is zero, which makes restarts idempotent. Creating the admin unconditionally or via a UI was rejected because the requirement fixes first-start behaviour.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Operator\nOperator -> App : python -m courtbooking [options]\nApp -> Database : open(path)\nApp -> Database : initSchema()\nApp -> AuthService : ensureInitialAdmin(username, password)\nAuthService -> Database : countAdmins()\nopt no admin exists\n  AuthService -> Database : insertUser(username, passwordHash, \"admin\")\nend\nApp -> App : serve()\nApp --> Operator : prints local URL\n@enduml\n",
+  "path": "design/server-start-up.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-004",
+    "REQ-017"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

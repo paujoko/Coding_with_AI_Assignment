@@ -1,0 +1,23 @@
+{
+  "id": "refined-promotion-notices",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Promotion notices",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Unchanged.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : open any page (GET /api/notices)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> NoticeService : listUndismissed(user)\nNoticeService -> Database : listNotices(userId)\nNoticeService --> ApiHandler : notices\nApiHandler --> Member : notice banner per undismissed notice\nMember -> ApiHandler : POST /api/notices/id/dismiss\nApiHandler -> NoticeService : dismiss(user, noticeId)\nNoticeService -> Database : markDismissed(noticeId, userId)\nApiHandler --> Member : 200 OK\n@enduml\n",
+  "path": "refinement/promotion-notices.puml",
+  "defines": [],
+  "covers": [
+    "REQ-022",
+    "REQ-023",
+    "REQ-017"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

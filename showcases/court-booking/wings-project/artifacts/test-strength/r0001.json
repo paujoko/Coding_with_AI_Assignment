@@ -1,0 +1,199 @@
+{
+  "id": "test-strength",
+  "kind": "test_strength",
+  "phase": "testing",
+  "title": "Test strength (injected bugs)",
+  "revision": 1,
+  "content": {
+    "caught": 4,
+    "survived": 4,
+    "invalid": 0,
+    "total": 8,
+    "score": 0.5,
+    "mutants": [
+      {
+        "id": "M1",
+        "path": "courtbooking/api.py",
+        "line": 36,
+        "column": 4,
+        "operator": "call",
+        "description": "the call `head.update(headers or {})` was removed",
+        "original": "    head.update(headers or {})",
+        "mutated": "    pass",
+        "outcome": "caught",
+        "tests": [
+          "test_req_003_signin_signout_and_access_control"
+        ],
+        "requirements": [
+          "REQ-003"
+        ],
+        "reason": "",
+        "seconds": 2.41
+      },
+      {
+        "id": "M2",
+        "path": "courtbooking/app.py",
+        "line": 24,
+        "column": 16,
+        "operator": "number",
+        "description": "`8000` became `8001`",
+        "original": "_DEFAULT_PORT = 8000",
+        "mutated": "_DEFAULT_PORT = 8001",
+        "outcome": "survived",
+        "tests": [],
+        "requirements": [],
+        "reason": "",
+        "seconds": 1.87
+      },
+      {
+        "id": "M3",
+        "path": "courtbooking/auth.py",
+        "line": 23,
+        "column": 11,
+        "operator": "return",
+        "description": "`return f\"pbkdf2_sha256${_ITERATIONS}${salt}${digest.hex()}\"` became `return None`",
+        "original": "    return f\"pbkdf2_sha256${_ITERATIONS}${salt}${digest.hex()}\"",
+        "mutated": "    return None",
+        "outcome": "caught",
+        "tests": [
+          "test_req_002_register_hashes_password_and_rejects_duplicate",
+          "test_req_003_signin_signout_and_access_control",
+          "test_req_004_initial_admin_created_once"
+        ],
+        "requirements": [
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "reason": "",
+        "seconds": 1.76
+      },
+      {
+        "id": "M4",
+        "path": "courtbooking/availability_service.py",
+        "line": 33,
+        "column": 29,
+        "operator": "boundary",
+        "description": "`<=` became `<`",
+        "original": "                past = start <= now",
+        "mutated": "                past = start < now",
+        "outcome": "survived",
+        "tests": [],
+        "requirements": [],
+        "reason": "",
+        "seconds": 1.94
+      },
+      {
+        "id": "M5",
+        "path": "courtbooking/block_service.py",
+        "line": 25,
+        "column": 59,
+        "operator": "logic",
+        "description": "`and` became `or`",
+        "original": "        reason = reason.strip() if isinstance(reason, str) and reason.strip() else \"maintenance\"",
+        "mutated": "        reason = reason.strip() if isinstance(reason, str) or reason.strip() else \"maintenance\"",
+        "outcome": "survived",
+        "tests": [],
+        "requirements": [],
+        "reason": "",
+        "seconds": 1.8
+      },
+      {
+        "id": "M6",
+        "path": "courtbooking/booking_service.py",
+        "line": 28,
+        "column": 31,
+        "operator": "comparison",
+        "description": "`is` became `is not`",
+        "original": "        if court_name(courtId) is None:",
+        "mutated": "        if court_name(courtId) is not None:",
+        "outcome": "caught",
+        "tests": [
+          "test_req_006_book_free_slot_and_refuse_past_or_out_of_window",
+          "test_req_007_only_one_booking_wins_a_slot",
+          "test_req_019_weekly_limit"
+        ],
+        "requirements": [
+          "REQ-006",
+          "REQ-007",
+          "REQ-019"
+        ],
+        "reason": "",
+        "seconds": 2.22
+      },
+      {
+        "id": "M7",
+        "path": "courtbooking/database.py",
+        "line": 69,
+        "column": 31,
+        "operator": "arithmetic",
+        "description": "`+` became `-`",
+        "original": "    return _iso(low), _iso(low + timedelta(days=1))",
+        "mutated": "    return _iso(low), _iso(low - timedelta(days=1))",
+        "outcome": "caught",
+        "tests": [
+          "test_req_005_availability_grid_statuses",
+          "test_req_015_usage_report",
+          "test_req_019_weekly_limit",
+          "test_req_020_skip_over_limit_member_on_promotion"
+        ],
+        "requirements": [
+          "REQ-005",
+          "REQ-015",
+          "REQ-019",
+          "REQ-020"
+        ],
+        "reason": "",
+        "seconds": 1.99
+      },
+      {
+        "id": "M8",
+        "path": "courtbooking/httpserver.py",
+        "line": 14,
+        "column": 26,
+        "operator": "boolean",
+        "description": "`False` became `True`",
+        "original": "    allow_reuse_address = False  # never share a port another program already serves",
+        "mutated": "    allow_reuse_address = True  # never share a port another program already serves",
+        "outcome": "survived",
+        "tests": [],
+        "requirements": [],
+        "reason": "",
+        "seconds": 1.96
+      }
+    ],
+    "by_requirement": {
+      "REQ-002": 1,
+      "REQ-003": 2,
+      "REQ-004": 1,
+      "REQ-005": 1,
+      "REQ-006": 1,
+      "REQ-007": 1,
+      "REQ-008": 0,
+      "REQ-009": 0,
+      "REQ-010": 0,
+      "REQ-011": 0,
+      "REQ-012": 0,
+      "REQ-013": 0,
+      "REQ-014": 0,
+      "REQ-015": 1,
+      "REQ-017": 0,
+      "REQ-019": 2,
+      "REQ-020": 1,
+      "REQ-021": 0,
+      "REQ-022": 0
+    },
+    "seconds": 15.95,
+    "candidates": 555,
+    "limit": 8,
+    "timeout": 10.0,
+    "report_revision": 2
+  },
+  "text": "# Test strength\n\nInjected 8 small bug(s) into the code, one at a time, and ran the tests against each (15.9 s). Checked by code, no model involved.\n\n**4 of 8 injected bugs caught.**\n\nScore: 50% (caught / (caught + survived)).\n4 survived: every test still passed with the bug in place.\n0 not counted: the run stopped before the tests or hit the time limit.\n8 of 555 possible spots were tried.\n\n| # | Where | Injected bug | Outcome | Failing tests |\n|---|---|---|---|---|\n| M1 | courtbooking/api.py line 36 | the call `head.update(headers or {})` was removed | caught | test_req_003_signin_signout_and_access_control (REQ-003) |\n| M2 | courtbooking/app.py line 24 | `8000` became `8001` | survived |  |\n| M3 | courtbooking/auth.py line 23 | `return f\"pbkdf2_sha256${_ITERATIONS}${salt}${digest.hex()}\"` became `return None` | caught | test_req_002_register_hashes_password_and_rejects_duplicate, test_req_003_signin_signout_and_access_control, test_req_004_initial_admin_created_once (REQ-002, REQ-003, REQ-004) |\n| M4 | courtbooking/availability_service.py line 33 | `<=` became `<` | survived |  |\n| M5 | courtbooking/block_service.py line 25 | `and` became `or` | survived |  |\n| M6 | courtbooking/booking_service.py line 28 | `is` became `is not` | caught | test_req_006_book_free_slot_and_refuse_past_or_out_of_window, test_req_007_only_one_booking_wins_a_slot, test_req_019_weekly_limit (REQ-006, REQ-007, REQ-019) |\n| M7 | courtbooking/database.py line 69 | `+` became `-` | caught | test_req_005_availability_grid_statuses, test_req_015_usage_report, test_req_019_weekly_limit, test_req_020_skip_over_limit_member_on_promotion (REQ-005, REQ-015, REQ-019, REQ-020) |\n| M8 | courtbooking/httpserver.py line 14 | `False` became `True` | survived |  |\n\n## Survived\n\nM2, courtbooking/app.py line 24: `8000` became `8001`\n\n```diff\n- _DEFAULT_PORT = 8000\n+ _DEFAULT_PORT = 8001\n```\nNo test failed with this bug in place.\n\nM4, courtbooking/availability_service.py line 33: `<=` became `<`\n\n```diff\n- past = start <= now\n+ past = start < now\n```\nNo test failed with this bug in place.\n\nM5, courtbooking/block_service.py line 25: `and` became `or`\n\n```diff\n- reason = reason.strip() if isinstance(reason, str) and reason.strip() else \"maintenance\"\n+ reason = reason.strip() if isinstance(reason, str) or reason.strip() else \"maintenance\"\n```\nNo test failed with this bug in place.\n\nM8, courtbooking/httpserver.py line 14: `False` became `True`\n\n```diff\n- allow_reuse_address = False  # never share a port another program already serves\n+ allow_reuse_address = True  # never share a port another program already serves\n```\nNo test failed with this bug in place.\n\n## Per requirement\n\n| Requirement | Injected bugs its tests caught |\n|---|---|\n| REQ-002 | 1 |\n| REQ-003 | 2 |\n| REQ-004 | 1 |\n| REQ-005 | 1 |\n| REQ-006 | 1 |\n| REQ-007 | 1 |\n| REQ-008 | 0 |\n| REQ-009 | 0 |\n| REQ-010 | 0 |\n| REQ-011 | 0 |\n| REQ-012 | 0 |\n| REQ-013 | 0 |\n| REQ-014 | 0 |\n| REQ-015 | 1 |\n| REQ-017 | 0 |\n| REQ-019 | 2 |\n| REQ-020 | 1 |\n| REQ-021 | 0 |\n| REQ-022 | 0 |",
+  "path": "reports/test-strength.md",
+  "defines": [],
+  "covers": [],
+  "author": "system:mutation",
+  "retired": false,
+  "created_at": "2026-12-10T12:44:06.293567Z"
+}

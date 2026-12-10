@@ -1,0 +1,57 @@
+@startuml
+actor Member
+Member -> ApiHandler : handle(DELETE /api/bookings/id)
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> BookingService : cancel(user, bookingId)
+BookingService -> Database : transaction()
+BookingService -> Database : findBooking(bookingId)
+BookingService -> BookingPolicy : checkCutoff(start)
+alt booking not found
+  BookingService --> ApiHandler : refused
+  ApiHandler --> Member : 404
+else not owner
+  BookingService --> ApiHandler : refused
+  ApiHandler --> Member : 403 not your booking
+else not active
+  BookingService --> ApiHandler : refused
+  ApiHandler --> Member : 409 booking not active
+else slot already started
+  BookingService --> ApiHandler : refused
+  ApiHandler --> Member : 409 booking already started
+else after cutoff
+  BookingService --> ApiHandler : refused
+  ApiHandler --> Member : 409 cutoff message
+else allowed
+  BookingService -> Database : markCancelled(bookingId, "member", null)
+  note right of Database
+    UPDATE ... WHERE id = ? AND status = 'active';
+    0 rows means a concurrent caller is refused.
+  end note
+  BookingService -> WaitingListService : promoteFirstEligible(courtId, start)
+  WaitingListService -> Database : listWaiting(courtId, start)
+  loop each waiting entry in order until one is promoted
+    WaitingListService -> BookingPolicy : checkWeeklyLimit(entryUserId, start)
+    BookingPolicy -> Database : countActiveBookings(entryUserId, weekStart)
+    note right of BookingPolicy
+      Skipped when the member already
+      holds Config.WEEKLY_LIMIT = 3
+      active bookings in that week.
+    end note
+    opt fewer than 3 active bookings that week
+      WaitingListService -> Database : insertBooking(entryUserId, courtId, start)
+      alt partial unique conflict on active slot
+        note right of WaitingListService
+          The entry is skipped and keeps its
+          place; promotion tries the next entry.
+        end note
+      else inserted
+        WaitingListService -> Database : deleteWaiting(entryId)
+        WaitingListService -> NoticeService : createNotice(entryUserId, booking)
+        NoticeService -> Database : insertNotice(userId, bookingId)
+      end
+    end
+  end
+  BookingService --> ApiHandler : cancelled
+  ApiHandler --> Member : 200 OK
+end
+@enduml

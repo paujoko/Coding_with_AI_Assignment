@@ -1,0 +1,13 @@
+@startuml
+actor Member
+Member -> ApiHandler : handle(GET /api/notices)
+ApiHandler -> AuthService : currentUser(token)
+ApiHandler -> NoticeService : listUndismissed(user)
+NoticeService -> Database : listNotices(userId)
+NoticeService --> ApiHandler : notices
+ApiHandler --> Member : notice banner per undismissed notice
+Member -> ApiHandler : handle(POST /api/notices/id/dismiss)
+ApiHandler -> NoticeService : dismiss(user, noticeId)
+NoticeService -> Database : markDismissed(noticeId, userId)
+ApiHandler --> Member : 200 OK
+@enduml

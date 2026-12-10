@@ -1,0 +1,32 @@
+@startuml
+start
+:Begin cancel in one transaction (BEGIN IMMEDIATE);
+:Load booking and check owner, active and cutoff;
+if (Allowed?) then (no)
+  :Refuse with 403 or 409 and named reason;
+  stop
+endif
+:markCancelled only if status = active;
+if (Became cancelled?) then (no)
+  :Refuse 409 booking not active;
+  stop
+endif
+:Load waiting list of that court and hour in queue order;
+while (Another waiting entry?) is (yes)
+  :Next entry;
+  if (Active bookings in the slot's week < Config.WEEKLY_LIMIT (3)?) then (yes)
+    :insertBooking for the waiting member;
+    if (Partial unique conflict on active slot?) then (yes)
+      :Skip entry, it keeps its place;
+    else (no)
+      :deleteWaiting, createNotice, commit;
+      :Return slot held by promoted member;
+      stop
+    endif
+  else (no)
+    :Skip entry, it keeps its place;
+  endif
+endwhile (no)
+:Commit, slot becomes free;
+stop
+@enduml

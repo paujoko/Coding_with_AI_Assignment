@@ -1,0 +1,25 @@
+{
+  "id": "diagram-booking-lifecycle",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Booking lifecycle",
+  "revision": 2,
+  "content": {
+    "kind": "state",
+    "rationale": "A booking has one terminal state, which is what makes 'cancelled' excluded from the weekly limit and from utilisation; the reason distinguishes member cancellation from maintenance so 'My bookings' can label it. A boolean flag with a separate reason column was rejected because the block-cancellation path must never be restored when a block is removed.",
+    "level": "detailed"
+  },
+  "text": "@startuml\n[*] --> Active : member books slot\\nor waiting member promoted\nActive --> CancelledByMember : member cancels\\n(at least cutoff before start)\nActive --> CancelledByBlock : admin block covers slot\\n(reason maintenance, no cutoff)\nActive --> Past : slot start time passes\nCancelledByMember --> [*]\nCancelledByBlock --> [*]\nPast --> [*]\n@enduml\n",
+  "path": "design/booking-lifecycle.puml",
+  "defines": [],
+  "covers": [
+    "REQ-008",
+    "REQ-009",
+    "REQ-013",
+    "REQ-014",
+    "REQ-019"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

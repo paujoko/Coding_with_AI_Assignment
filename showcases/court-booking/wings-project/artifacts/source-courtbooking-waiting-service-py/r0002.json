@@ -1,0 +1,24 @@
+{
+  "id": "source-courtbooking-waiting-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/waiting_service.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/waiting_service.py",
+    "purpose": "WaitingListService: join, leave, promoteFirstEligible (skipping over-limit members), purgePast.",
+    "language": "python"
+  },
+  "text": "\"\"\"Waiting lists and promotion.\n\nImplements: WaitingListService (join, leave, promoteFirstEligible, purgePast).\nTrace: REQ-010, REQ-011, REQ-012, REQ-020\n\"\"\"\nimport sqlite3\nfrom datetime import datetime\n\nfrom .config import court_name\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import Booking, User, WaitingEntry\nfrom .notice_service import NoticeService\nfrom .policies import BookingPolicy\n\n\nclass WaitingListService:\n    \"\"\"Per court and hour queues of members waiting for a booked slot.\"\"\"\n\n    def __init__(self, db: Database, policy: BookingPolicy, notices: NoticeService) -> None:\n        self.db = db\n        self.policy = policy\n        self.notices = notices\n\n    def join(self, user: User, courtId: int, start: datetime) -> WaitingEntry:\n        if court_name(courtId) is None:\n            refuse(400, \"Unknown court.\")\n        self.policy.checkWindow(start)\n        with self.db.transaction():\n            self.purgePast()\n            blocked = self.db.isBlocked(courtId, start)\n            booking = self.db.findActiveBooking(courtId, start)\n            existing = self.db.findWaiting(user.id, courtId, start)\n            if blocked or booking is None:\n                refuse(400, \"This slot is not booked, so there is no waiting list. Book it instead if it is free.\")\n            if booking.userId == user.id:\n                refuse(409, \"You already hold this booking.\")\n            if existing is not None:\n                refuse(409, \"You are already on the waiting list for this slot.\")\n            entry = self.db.insertWaiting(user.id, courtId, start)\n            entry.position = self.db.countWaitingBefore(courtId, start, entry.id)\n            return entry\n\n    def leave(self, user: User, entryId: int) -> None:\n        if not self.db.deleteWaiting(entryId, user.id):\n            refuse(404, \"You are not on that waiting list.\")\n\n    def promoteFirstEligible(self, courtId: int, start):\n        \"\"\"Give the freed slot to the first waiting member within the weekly limit.\"\"\"\n        with self.db.transaction():\n            for entry in self.db.listWaiting(courtId, start):\n                if not self.policy.checkWeeklyLimit(entry.userId, start):\n                    continue  # skipped member keeps their place\n                try:\n                    booking = self.db.insertBooking(entry.userId, courtId, start)\n                except sqlite3.IntegrityError:\n                    return None\n                self.db.deleteWaiting(entry.id)\n                self.notices.createNotice(entry.userId, booking)\n                return booking\n        return None\n\n    def purgePast(self) -> None:\n        self.db.deletePastWaiting()\n",
+  "path": "app/courtbooking/waiting_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-020"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

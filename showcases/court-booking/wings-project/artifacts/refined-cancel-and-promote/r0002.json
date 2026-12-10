@@ -1,0 +1,26 @@
+{
+  "id": "refined-cancel-and-promote",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Cancel and promote",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Transaction opens first; ownership, active and cutoff refusals are named 403/409, markCancelled is conditional on status active, and promotion skips over-limit members while keeping their place, handling an insert conflict the same way.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : handle(DELETE /api/bookings/id)\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> BookingService : cancel(user, bookingId)\nBookingService -> Database : transaction()\nBookingService -> Database : findBooking(bookingId)\nBookingService -> BookingPolicy : checkCutoff(start)\nalt booking not found\n  BookingService --> ApiHandler : refused\n  ApiHandler --> Member : 404\nelse not owner\n  BookingService --> ApiHandler : refused\n  ApiHandler --> Member : 403 not your booking\nelse not active\n  BookingService --> ApiHandler : refused\n  ApiHandler --> Member : 409 booking not active\nelse slot already started\n  BookingService --> ApiHandler : refused\n  ApiHandler --> Member : 409 booking already started\nelse after cutoff\n  BookingService --> ApiHandler : refused\n  ApiHandler --> Member : 409 cutoff message\nelse allowed\n  BookingService -> Database : markCancelled(bookingId, \"member\", null)\n  note right of Database\n    UPDATE ... WHERE id = ? AND status = 'active';\n    0 rows means a concurrent caller is refused.\n  end note\n  BookingService -> WaitingListService : promoteFirstEligible(courtId, start)\n  WaitingListService -> Database : listWaiting(courtId, start)\n  loop each waiting entry in order until one is promoted\n    WaitingListService -> BookingPolicy : checkWeeklyLimit(entryUserId, start)\n    BookingPolicy -> Database : countActiveBookings(entryUserId, weekStart)\n    note right of BookingPolicy\n      Skipped when the member already\n      holds Config.WEEKLY_LIMIT = 3\n      active bookings in that week.\n    end note\n    opt fewer than 3 active bookings that week\n      WaitingListService -> Database : insertBooking(entryUserId, courtId, start)\n      alt partial unique conflict on active slot\n        note right of WaitingListService\n          The entry is skipped and keeps its\n          place; promotion tries the next entry.\n        end note\n      else inserted\n        WaitingListService -> Database : deleteWaiting(entryId)\n        WaitingListService -> NoticeService : createNotice(entryUserId, booking)\n        NoticeService -> Database : insertNotice(userId, bookingId)\n      end\n    end\n  end\n  BookingService --> ApiHandler : cancelled\n  ApiHandler --> Member : 200 OK\nend\n@enduml\n",
+  "path": "refinement/cancel-and-promote.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-019",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

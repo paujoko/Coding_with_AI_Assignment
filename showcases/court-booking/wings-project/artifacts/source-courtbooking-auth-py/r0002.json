@@ -1,0 +1,23 @@
+{
+  "id": "source-courtbooking-auth-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/auth.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/auth.py",
+    "purpose": "Accounts, sessions and roles (AuthService: register, signIn, signOut, currentUser, requireAdmin, ensureInitialAdmin).",
+    "language": "python"
+  },
+  "text": "\"\"\"Accounts, sessions and roles.\n\nImplements: AuthService.\nTrace: REQ-002, REQ-003, REQ-004\n\"\"\"\nimport hashlib\nimport hmac\nimport re\nimport secrets\nimport sqlite3\n\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import Session, User\n\n_ITERATIONS = 200_000\n_USERNAME = re.compile(r\"^[A-Za-z0-9_.-]{3,30}$\")\n\n\ndef _hash(password: str) -> str:\n    salt = secrets.token_hex(16)\n    digest = hashlib.pbkdf2_hmac(\"sha256\", password.encode(), bytes.fromhex(salt), _ITERATIONS)\n    return f\"pbkdf2_sha256${_ITERATIONS}${salt}${digest.hex()}\"\n\n\nclass AuthService:\n    \"\"\"Register, sign in and out, resolve the current user.\"\"\"\n\n    def __init__(self, db: Database) -> None:\n        self.db = db\n\n    def register(self, username: str, password: str) -> User:\n        if not isinstance(username, str) or not isinstance(password, str):\n            refuse(400, \"Username and password are required.\")\n        username = username.strip()\n        if not _USERNAME.match(username):\n            refuse(400, \"Username must be 3 to 30 characters: letters, digits, dot, dash or underscore.\")\n        if len(password) < 4:\n            refuse(400, \"Password must be at least 4 characters long.\")\n        if self.db.findUser(username) is not None:\n            refuse(409, \"That username is already in use.\")\n        try:\n            return self.db.insertUser(username, _hash(password), \"member\")\n        except sqlite3.IntegrityError:\n            refuse(409, \"That username is already in use.\")\n\n    def signIn(self, username: str, password: str) -> Session:\n        user = self.db.findUser(username.strip()) if isinstance(username, str) else None\n        if user is None or not isinstance(password, str) or not self._verifyPassword(password, user.passwordHash):\n            refuse(401, \"Wrong username or password.\")\n        return self.db.insertSession(user.id)\n\n    def signOut(self, token: str) -> None:\n        self.db.deleteSession(token)\n\n    def currentUser(self, token: str | None) -> User | None:\n        if not token:\n            return None\n        session = self.db.findSession(token)\n        if session is None:\n            return None\n        return self.db.findUserById(session.userId)\n\n    def requireAdmin(self, user: User | None) -> None:\n        if user is None or user.role != \"admin\":\n            refuse(403, \"Only administrators may do this.\")\n\n    def ensureInitialAdmin(self, username: str, password: str) -> None:\n        if self.db.countAdmins() == 0:\n            self.db.insertUser(username, _hash(password), \"admin\")\n\n    def _verifyPassword(self, password: str, passwordHash: str) -> bool:\n        try:\n            _, iterations, salt, expected = passwordHash.split(\"$\")\n            digest = hashlib.pbkdf2_hmac(\"sha256\", password.encode(), bytes.fromhex(salt), int(iterations))\n        except ValueError:\n            return False\n        return hmac.compare_digest(digest.hex(), expected)\n",
+  "path": "app/courtbooking/auth.py",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-004"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

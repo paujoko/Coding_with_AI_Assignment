@@ -1,0 +1,27 @@
+{
+  "id": "source-courtbooking-models-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/models.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/models.py",
+    "purpose": "Plain data classes User, Session, Court, Booking, WaitingEntry, Block, PromotionNotice.",
+    "language": "python"
+  },
+  "text": "\"\"\"Plain data classes of the class diagram.\n\nImplements: User, Session, Court, Booking, WaitingEntry, Block, PromotionNotice.\nTrace: REQ-002, REQ-003, REQ-006, REQ-010, REQ-013, REQ-017, REQ-022\n\"\"\"\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\n\n@dataclass\nclass User:\n    id: int\n    username: str\n    passwordHash: str\n    role: str  # member | admin\n\n\n@dataclass\nclass Session:\n    token: str\n    userId: int\n\n\n@dataclass\nclass Court:\n    id: int\n    name: str\n\n\n@dataclass\nclass Booking:\n    id: int\n    start: datetime\n    status: str  # active | cancelled\n    cancelReason: str | None  # member | maintenance\n    cancelledByBlockId: int | None\n    userId: int\n    courtId: int\n\n\n@dataclass\nclass WaitingEntry:\n    id: int\n    start: datetime\n    createdAt: datetime\n    userId: int\n    courtId: int\n    position: int = 0\n\n\n@dataclass\nclass Block:\n    id: int\n    start: datetime\n    end: datetime\n    reason: str\n    courtId: int\n\n\n@dataclass\nclass PromotionNotice:\n    id: int\n    dismissed: bool\n    userId: int\n    bookingId: int\n",
+  "path": "app/courtbooking/models.py",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-006",
+    "REQ-010",
+    "REQ-013",
+    "REQ-017",
+    "REQ-022"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

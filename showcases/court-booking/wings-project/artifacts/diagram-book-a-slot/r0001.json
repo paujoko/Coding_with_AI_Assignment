@@ -1,0 +1,24 @@
+{
+  "id": "diagram-book-a-slot",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Book a slot",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The checks and the insert run in one transaction, and the unique index decides between two simultaneous requests, so the loser gets a 409. I rejected an in-memory lock alone because it would not protect the stored data.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : POST /api/bookings\nApiHandler -> AuthService : currentUser(token)\nAuthService --> ApiHandler : User\nApiHandler -> BookingService : book(user, courtId, start)\nBookingService -> BookingPolicy : checkWindow(start)\nBookingService -> Database : transaction()\nBookingService -> Database : isBlocked(courtId, start)\nBookingService -> BookingPolicy : checkWeeklyLimit(userId, start)\nBookingPolicy -> Database : countActiveBookings(userId, weekStart)\nalt past, outside window, blocked or limit reached\n  BookingService --> ApiHandler : error with reason\n  ApiHandler --> Member : 400 message\nelse slot already booked (unique index violated)\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  Database --> BookingService : conflict\n  BookingService --> ApiHandler : slot taken\n  ApiHandler --> Member : 409 slot taken\nelse success\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  Database --> BookingService : Booking\n  BookingService --> ApiHandler : Booking\n  ApiHandler --> Member : 201 Booking\nend\n@enduml\n",
+  "path": "design/book-a-slot.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-019",
+    "REQ-018"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-01T14:04:10.415702Z"
+}

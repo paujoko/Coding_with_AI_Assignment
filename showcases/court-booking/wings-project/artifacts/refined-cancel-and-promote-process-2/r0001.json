@@ -1,0 +1,24 @@
+{
+  "id": "refined-cancel-and-promote-process-2",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Cancel and promote process",
+  "revision": 1,
+  "content": {
+    "kind": "activity",
+    "rationale": "Readable flow of the transaction-first cancel with the 3-booking limit and conflict skip; the sequence diagram carries the exact message names.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nstart\n:Begin cancel in one transaction (BEGIN IMMEDIATE);\n:Load booking and check owner, active and cutoff;\nif (Allowed?) then (no)\n  :Refuse with 403 or 409 and named reason;\n  stop\nendif\n:markCancelled only if status = active;\nif (Became cancelled?) then (no)\n  :Refuse 409 booking not active;\n  stop\nendif\n:Load waiting list of that court and hour in queue order;\nwhile (Another waiting entry?) is (yes)\n  :Next entry;\n  if (Active bookings in the slot's week < Config.WEEKLY_LIMIT (3)?) then (yes)\n    :insertBooking for the waiting member;\n    if (Partial unique conflict on active slot?) then (yes)\n      :Skip entry, it keeps its place;\n    else (no)\n      :deleteWaiting, createNotice, commit;\n      :Return slot held by promoted member;\n      stop\n    endif\n  else (no)\n    :Skip entry, it keeps its place;\n  endif\nendwhile (no)\n:Commit, slot becomes free;\nstop\n@enduml\n",
+  "path": "refinement/cancel-and-promote-process-2.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-020",
+    "REQ-021"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

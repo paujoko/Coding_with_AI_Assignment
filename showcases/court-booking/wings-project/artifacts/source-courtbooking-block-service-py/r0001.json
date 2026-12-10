@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-block-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/block_service.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/block_service.py",
+    "purpose": "BlockService",
+    "language": "python"
+  },
+  "text": "\"\"\"Admin blocks.\n\nImplements: BlockService (createBlock, removeBlock, listBlocks).\nTrace: REQ-013, REQ-014\n\"\"\"\nfrom datetime import datetime\n\nfrom .auth import AuthService\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import Block, User\nfrom .policies import BlockPolicy\n\n\nclass BlockService:\n    \"\"\"Create, remove and list blocks; admin only.\"\"\"\n\n    def __init__(self, db: Database, auth: AuthService, policy: BlockPolicy) -> None:\n        self.db = db\n        self.auth = auth\n        self.policy = policy\n\n    def createBlock(self, user: User, courtId: int, start: datetime, end: datetime, reason: str) -> Block:\n        self.auth.requireAdmin(user)\n        reason = reason.strip() if isinstance(reason, str) and reason.strip() else \"maintenance\"\n        with self.db.transaction():\n            self.policy.validate(courtId, start, end)\n            block = self.db.insertBlock(courtId, start, end, reason)\n            for booking in self.db.findActiveBookingsInRange(courtId, start, end):\n                self.db.markCancelled(booking.id, \"maintenance\", block.id)  # no cutoff for blocks\n            self.db.deleteWaitingInRange(courtId, start, end)\n            return block\n\n    def removeBlock(self, user: User, blockId: int) -> None:\n        self.auth.requireAdmin(user)\n        if not self.db.deleteBlock(blockId):\n            refuse(404, \"No such block.\")\n\n    def listBlocks(self, user: User) -> list[Block]:\n        self.auth.requireAdmin(user)\n        return self.db.listBlocks(None)\n",
+  "path": "app/courtbooking/block_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-013",
+    "REQ-014"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.227161Z"
+}

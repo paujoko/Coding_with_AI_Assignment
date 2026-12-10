@@ -1,0 +1,23 @@
+{
+  "id": "refined-book-a-slot",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Book a slot",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The unique index covers active bookings only, so a slot can be rebooked after a cancel. transaction() takes the write lock up front, which makes the weekly-limit check and the insert atomic.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : POST /api/bookings\nApiHandler -> AuthService : currentUser(token)\nAuthService --> ApiHandler : User\nApiHandler -> BookingService : book(user, courtId, start)\nBookingService -> BookingPolicy : checkWindow(start)\nBookingService -> Database : transaction()\nnote right: BEGIN IMMEDIATE on one serialised connection,\\nso limit check and insert are atomic\nBookingService -> Database : isBlocked(courtId, start)\nBookingService -> BookingPolicy : checkWeeklyLimit(userId, start)\nBookingPolicy -> Database : countActiveBookings(userId, weekStart)\nalt past, outside window, blocked or limit reached\n  BookingService --> ApiHandler : error with reason\n  ApiHandler --> Member : 400 message\nelse\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  note right: partial unique index on (court, start)\\nfor active bookings only\n  alt slot already booked (partial unique index violated)\n    Database --> BookingService : conflict\n    BookingService --> ApiHandler : slot taken\n    ApiHandler --> Member : 409 slot taken\n  else success\n    Database --> BookingService : Booking\n    BookingService --> ApiHandler : Booking\n    ApiHandler --> Member : 201 Booking\n  end\nend\n@enduml\n",
+  "path": "refinement/book-a-slot.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-019"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

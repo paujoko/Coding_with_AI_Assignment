@@ -1,0 +1,23 @@
+{
+  "id": "diagram-poll-availability",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Poll availability",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "A plain 5-second GET of one date's JSON is the whole refresh mechanism, matching the no-SSE requirement and keeping the page a thin view. The grid is built from three set-based queries per date so a day view stays under the response target; server-sent events and websockets were rejected as out of scope.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nloop every 5 seconds while page is open\n  Member -> ApiHandler : GET /api/availability?date=\n  ApiHandler -> AuthService : currentUser(token)\n  ApiHandler -> WaitingListService : purgePast()\n  WaitingListService -> Database : deletePastWaiting()\n  ApiHandler -> AvailabilityService : getGrid(date, user)\n  AvailabilityService -> Database : listBookings(date)\n  AvailabilityService -> Database : listBlocks(date)\n  AvailabilityService -> Database : listWaitingForDate(date)\n  AvailabilityService --> ApiHandler : grid cells\n  ApiHandler --> Member : JSON grid, page updated in place\nend\n@enduml\n",
+  "path": "design/poll-availability.puml",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-016",
+    "REQ-018"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-static-style-css",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/static/style.css",
+  "revision": 3,
+  "content": {
+    "path": "courtbooking/static/style.css",
+    "purpose": "Styles for the sign-in page and the availability/admin pages.",
+    "language": "text"
+  },
+  "text": "/* Styles for the court booking pages. Trace: REQ-001, REQ-005 */\nbody { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f4; color: #1d2b1d; }\nheader { background: #2e6b3a; color: #fff; padding: 0.6rem 1rem; display: flex; gap: 1rem; align-items: center; }\nheader h1 { font-size: 1.2rem; margin: 0; flex: 1; }\nmain { padding: 1rem; max-width: 1000px; margin: 0 auto; }\nmain.narrow { max-width: 420px; }\nnav button { margin-right: 0.3rem; }\nbutton { cursor: pointer; padding: 0.35rem 0.7rem; }\nbutton:disabled { cursor: default; }\ninput, select { padding: 0.3rem; margin: 0.15rem 0; }\nform label { display: block; margin: 0.4rem 0; }\ntable { border-collapse: collapse; background: #fff; }\nth, td { border: 1px solid #ccd; padding: 0.25rem 0.4rem; text-align: center; }\n.cell { width: 100%; min-width: 7.5rem; border: 0; padding: 0.4rem; }\n.status-free { background: #d8f3dc; }\n.status-booked { background: #f8d7da; }\n.status-mine { background: #bde0fe; font-weight: bold; }\n.status-blocked { background: #ddd; color: #555; }\n.past { opacity: 0.5; }\n#msg { min-height: 1.4rem; margin: 0.5rem 0; }\n#msg.bad, .bad { color: #a00; }\n#msg.good { color: #060; }\n.notice { background: #fff3cd; border: 1px solid #e0c060; padding: 0.5rem 0.8rem; margin: 0.4rem 0; display: flex; gap: 1rem; align-items: center; }\n.notice span { flex: 1; }\nul.items { list-style: none; padding: 0; }\nul.items li { background: #fff; border: 1px solid #ccd; padding: 0.4rem 0.6rem; margin: 0.3rem 0; display: flex; gap: 1rem; align-items: center; }\nul.items li span { flex: 1; }\n.hidden { display: none; }\n",
+  "path": "app/courtbooking/static/style.css",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-005"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:12:27.232403Z"
+}

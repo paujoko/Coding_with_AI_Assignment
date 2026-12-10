@@ -1,0 +1,46 @@
+@startuml
+start
+:Receive cancel request;
+:Begin transaction (BEGIN IMMEDIATE);
+if (Booking exists?) then (no)
+  :Refuse 404;
+  stop
+endif
+if (Booking is mine?) then (no)
+  :Refuse 403;
+  stop
+endif
+if (Booking is active and in the future?) then (no)
+  :Refuse 409;
+  stop
+endif
+if (Start is at least Config.CANCEL_CUTOFF_HOURS from now?) then (no)
+  :Refuse 409 with cutoff message;
+  stop
+endif
+:Mark booking cancelled (member) only if status = active;
+if (0 rows updated?) then (yes)
+  :Refuse 409 booking not active;
+  stop
+endif
+:Load waiting list of the slot in order;
+while (Another waiting member?) is (yes)
+  :Take next member;
+  if (Active bookings in the slot's week < Config.WEEKLY_LIMIT (3)?) then (yes)
+    :Create booking for member;
+    if (Insert conflicted on active slot?) then (yes)
+      :Skip member, keep place on list;
+    else (no)
+      :Remove member from waiting list;
+      :Store promotion notice;
+      :Commit and return success with promoted member;
+      stop
+    endif
+  else (no)
+    :Skip member, keep place on list;
+  endif
+endwhile (no)
+:Slot becomes free;
+:Commit and return success;
+stop
+@enduml

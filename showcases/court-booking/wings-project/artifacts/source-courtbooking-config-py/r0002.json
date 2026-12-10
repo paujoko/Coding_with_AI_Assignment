@@ -1,0 +1,25 @@
+{
+  "id": "source-courtbooking-config-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/config.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/config.py",
+    "purpose": "Configuration constants class Config with courts() and openingHours(); weekly limit is 3.",
+    "language": "python"
+  },
+  "text": "\"\"\"Configuration constants.\n\nImplements: class Config <<constants>> (courts, opening hours, weekly limit, cutoff).\nTrace: REQ-005, REQ-016, REQ-018, REQ-019, REQ-021\n\"\"\"\nfrom .models import Court\n\n\nclass Config:\n    \"\"\"Club configuration; courts and hours are constants, not editable in the UI.\"\"\"\n\n    COURTS: list[Court] = [Court(id=i, name=f\"Court {i}\") for i in range(1, 5)]\n    OPEN_HOUR: int = 8\n    CLOSE_HOUR: int = 22\n    # Single constant for the weekly limit: at most 3 active future bookings per Mon-Sun week.\n    WEEKLY_LIMIT: int = 3\n    CANCEL_CUTOFF_HOURS: int = 24\n    BOOKING_WINDOW_DAYS: int = 14\n    POLL_INTERVAL_SECONDS: int = 5\n\n    @staticmethod\n    def courts() -> list[Court]:\n        \"\"\"The configured courts.\"\"\"\n        return list(Config.COURTS)\n\n    @staticmethod\n    def openingHours() -> list[int]:\n        \"\"\"The bookable starting hours of a day (08:00 to 21:00 for a 22:00 close).\"\"\"\n        return list(range(Config.OPEN_HOUR, Config.CLOSE_HOUR))\n\n\ndef court_name(court_id: int) -> str | None:\n    \"\"\"Name of the configured court, or None when there is no such court.\"\"\"\n    for court in Config.COURTS:\n        if court.id == court_id:\n            return court.name\n    return None\n",
+  "path": "app/courtbooking/config.py",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-016",
+    "REQ-018",
+    "REQ-019",
+    "REQ-021"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

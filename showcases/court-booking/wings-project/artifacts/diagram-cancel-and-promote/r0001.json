@@ -1,0 +1,26 @@
+{
+  "id": "diagram-cancel-and-promote",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Cancel and promote",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Cancelling and promoting happen in one transaction, so the slot is never seen free when someone is waiting. Skipped entries are never deleted, so they keep their place.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : DELETE /api/bookings/id\nApiHandler -> AuthService : currentUser(token)\nApiHandler -> BookingService : cancel(user, bookingId)\nBookingService -> Database : findBooking(bookingId)\nBookingService -> BookingPolicy : checkCutoff(start)\nalt not owner, already started or after cutoff\n  BookingService --> ApiHandler : error with message\n  ApiHandler --> Member : 403 or 409 message\nelse allowed\n  BookingService -> Database : transaction()\n  BookingService -> Database : markCancelled(bookingId, \"member\")\n  BookingService -> WaitingListService : promoteFirstEligible(courtId, start)\n  WaitingListService -> Database : listWaiting(courtId, start)\n  loop each waiting entry in order until one is promoted\n    WaitingListService -> BookingPolicy : checkWeeklyLimit(entryUserId, start)\n    opt within weekly limit\n      WaitingListService -> Database : insertBooking(entryUserId, courtId, start)\n      WaitingListService -> Database : deleteWaiting(entryId)\n      WaitingListService -> NoticeService : createNotice(entryUserId, booking)\n      NoticeService -> Database : insertNotice(userId, bookingId)\n    end\n  end\n  BookingService --> ApiHandler : cancelled\n  ApiHandler --> Member : 200 OK\nend\n@enduml\n",
+  "path": "design/cancel-and-promote.puml",
+  "defines": [],
+  "covers": [
+    "REQ-009",
+    "REQ-012",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022",
+    "REQ-018"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-01T14:04:10.415702Z"
+}

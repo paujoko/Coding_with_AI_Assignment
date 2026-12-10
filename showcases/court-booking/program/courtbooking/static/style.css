@@ -1,0 +1,28 @@
+/* Styles for the court booking pages. Trace: REQ-001, REQ-005 */
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f4; color: #1d2b1d; }
+header { background: #2e6b3a; color: #fff; padding: 0.6rem 1rem; display: flex; gap: 1rem; align-items: center; }
+header h1 { font-size: 1.2rem; margin: 0; flex: 1; }
+main { padding: 1rem; max-width: 1000px; margin: 0 auto; }
+main.narrow { max-width: 420px; }
+nav button { margin-right: 0.3rem; }
+button { cursor: pointer; padding: 0.35rem 0.7rem; }
+button:disabled { cursor: default; }
+input, select { padding: 0.3rem; margin: 0.15rem 0; }
+form label { display: block; margin: 0.4rem 0; }
+table { border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ccd; padding: 0.25rem 0.4rem; text-align: center; }
+.cell { width: 100%; min-width: 7.5rem; border: 0; padding: 0.4rem; }
+.status-free { background: #d8f3dc; }
+.status-booked { background: #f8d7da; }
+.status-mine { background: #bde0fe; font-weight: bold; }
+.status-blocked { background: #ddd; color: #555; }
+.past { opacity: 0.5; }
+#msg { min-height: 1.4rem; margin: 0.5rem 0; }
+#msg.bad, .bad { color: #a00; }
+#msg.good { color: #060; }
+.notice { background: #fff3cd; border: 1px solid #e0c060; padding: 0.5rem 0.8rem; margin: 0.4rem 0; display: flex; gap: 1rem; align-items: center; }
+.notice span { flex: 1; }
+ul.items { list-style: none; padding: 0; }
+ul.items li { background: #fff; border: 1px solid #ccd; padding: 0.4rem 0.6rem; margin: 0.3rem 0; display: flex; gap: 1rem; align-items: center; }
+ul.items li span { flex: 1; }
+.hidden { display: none; }

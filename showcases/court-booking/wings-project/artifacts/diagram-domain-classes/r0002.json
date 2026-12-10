@@ -1,0 +1,42 @@
+{
+  "id": "diagram-domain-classes",
+  "kind": "diagram",
+  "phase": "design",
+  "title": "Domain classes",
+  "revision": 2,
+  "content": {
+    "kind": "class",
+    "rationale": "Rules that the requirements tune independently (window, weekly limit, cutoff, week start) are isolated in BookingPolicy reading a single Config, so WEEKLY_LIMIT=3 is one constant used by both booking and promotion; services keep use-case logic and Database hides SQL and transactions. Putting the rules inside BookingService or in the UI was rejected because the promotion path needs the same checks.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nclass Config <<constants>> {\n  +COURTS : list\n  +OPEN_HOUR : int = 8\n  +CLOSE_HOUR : int = 22\n  +WEEKLY_LIMIT : int = 3\n  +CANCEL_CUTOFF_HOURS : int = 24\n  +BOOKING_WINDOW_DAYS : int = 14\n  +POLL_INTERVAL_SECONDS : int = 5\n}\nclass App {\n  +main(args)\n  +serve()\n}\nclass ApiHandler {\n  +handle(request) : Response\n  +serveStatic(path) : Response\n}\nclass AuthService {\n  +register(username, password) : User\n  +signIn(username, password) : Session\n  +signOut(token)\n  +currentUser(token) : User\n  +requireAdmin(user)\n  +ensureInitialAdmin(username, password)\n}\nclass BookingPolicy {\n  +checkWindow(start)\n  +checkWeeklyLimit(userId, start) : boolean\n  +checkCutoff(start)\n  +weekStart(start) : date\n}\nclass BookingService {\n  +book(user, courtId, start) : Booking\n  +cancel(user, bookingId)\n  +listMine(user) : list\n}\nclass WaitingListService {\n  +join(user, courtId, start) : WaitingEntry\n  +leave(user, entryId)\n  +promoteFirstEligible(courtId, start) : Booking\n  +purgePast()\n}\nclass NoticeService {\n  +createNotice(userId, booking) : PromotionNotice\n  +listUndismissed(user) : list\n  +dismiss(user, noticeId)\n}\nclass BlockService {\n  +createBlock(user, courtId, start, end, reason) : Block\n  +removeBlock(user, blockId)\n  +listBlocks(user) : list\n}\nclass AvailabilityService {\n  +getGrid(date, user) : list\n}\nclass ReportService {\n  +usage(user, fromDate, toDate) : list\n}\nclass Database {\n  +open(path)\n  +initSchema()\n  +transaction()\n  +insertUser(username, passwordHash, role) : User\n  +findUser(username) : User\n  +countAdmins() : int\n  +insertSession(userId) : Session\n  +findSession(token) : Session\n  +deleteSession(token)\n  +findBooking(bookingId) : Booking\n  +insertBooking(userId, courtId, start) : Booking\n  +markCancelled(bookingId, reason)\n  +countActiveBookings(userId, weekStart) : int\n  +listBookingsForUser(userId) : list\n  +listBookings(date) : list\n  +findActiveBookingsInRange(courtId, start, end) : list\n  +isBlocked(courtId, start) : boolean\n  +insertBlock(courtId, start, end, reason) : Block\n  +deleteBlock(blockId)\n  +listBlocks(date) : list\n  +insertWaiting(userId, courtId, start) : WaitingEntry\n  +listWaiting(courtId, start) : list\n  +listWaitingForDate(date) : list\n  +deleteWaiting(entryId)\n  +deleteWaitingInRange(courtId, start, end)\n  +deletePastWaiting()\n  +insertNotice(userId, bookingId) : PromotionNotice\n  +listNotices(userId) : list\n  +markDismissed(noticeId, userId)\n  +countBookedHours(courtId, fromDate, toDate) : int\n  +countBlockedHours(courtId, fromDate, toDate) : int\n}\nclass User {\n  +id : int\n  +username : str\n  +passwordHash : str\n  +role : member|admin\n}\nclass Session {\n  +token : str\n  +userId : int\n}\nclass Court {\n  +id : int\n  +name : str\n}\nclass Booking {\n  +id : int\n  +start : datetime\n  +status : active|cancelled\n  +cancelReason : member|maintenance\n}\nclass WaitingEntry {\n  +id : int\n  +start : datetime\n  +createdAt : datetime\n}\nclass Block {\n  +id : int\n  +start : datetime\n  +end : datetime\n  +reason : str\n}\nclass PromotionNotice {\n  +id : int\n  +dismissed : boolean\n}\nApp --> Database : opens\nApp --> ApiHandler : starts\nApp --> AuthService : creates admin\nApiHandler --> AuthService\nApiHandler --> BookingService\nApiHandler --> WaitingListService\nApiHandler --> NoticeService\nApiHandler --> BlockService\nApiHandler --> AvailabilityService\nApiHandler --> ReportService\nBookingService --> BookingPolicy : checks rules\nBookingService --> WaitingListService : promotes\nWaitingListService --> BookingPolicy : checks limit\nWaitingListService --> NoticeService : notifies\nBlockService --> AuthService : requireAdmin\nReportService --> AuthService : requireAdmin\nAuthService --> Database\nBookingService --> Database\nWaitingListService --> Database\nNoticeService --> Database\nBlockService --> Database\nAvailabilityService --> Database\nReportService --> Database\nBookingPolicy --> Database\nBookingPolicy ..> Config\nUser \"1\" -- \"0..*\" Booking : holds\nCourt \"1\" -- \"0..*\" Booking : is booked in\nUser \"1\" -- \"0..*\" WaitingEntry : waits as\nCourt \"1\" -- \"0..*\" WaitingEntry : queue for\nCourt \"1\" -- \"0..*\" Block : is blocked by\nUser \"1\" -- \"0..*\" PromotionNotice : receives\nBooking \"1\" -- \"0..*\" PromotionNotice : announced by\nUser \"1\" -- \"0..*\" Session : signs in with\nBlock \"0..1\" -- \"0..*\" Booking : cancels\n@enduml\n",
+  "path": "design/domain-classes.puml",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-018",
+    "REQ-019",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022",
+    "REQ-023"
+  ],
+  "author": "agent:architect",
+  "retired": false,
+  "created_at": "2026-12-10T12:58:51.982599Z"
+}

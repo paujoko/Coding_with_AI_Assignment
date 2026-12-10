@@ -1,0 +1,25 @@
+{
+  "id": "source-courtbooking-policies-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/policies.py",
+  "revision": 3,
+  "content": {
+    "path": "courtbooking/policies.py",
+    "purpose": "BookingPolicy (window, weekly limit, cutoff, week start) and BlockPolicy (range validation).",
+    "language": "python"
+  },
+  "text": "\"\"\"Business rules for bookings and blocks.\n\nImplements: BookingPolicy (checkWindow, checkWeeklyLimit, checkCutoff, weekStart)\nand BlockPolicy (checkRange).\nTrace: REQ-006, REQ-013, REQ-019, REQ-020, REQ-021\n\"\"\"\nfrom datetime import date, datetime, timedelta\n\nfrom . import timeutil\nfrom .config import Config, court_name\nfrom .database import Database\nfrom .errors import refuse\n\n\nclass BookingPolicy:\n    \"\"\"Rules a booking has to satisfy.\"\"\"\n\n    def __init__(self, db: Database) -> None:\n        self.db = db\n\n    def checkWindow(self, start: datetime) -> None:\n        now = timeutil.now()\n        if start <= now:\n            refuse(400, \"That slot is in the past and cannot be booked.\")\n        if start.date() > now.date() + timedelta(days=Config.BOOKING_WINDOW_DAYS):\n            refuse(400, f\"Slots can only be booked up to {Config.BOOKING_WINDOW_DAYS} days ahead.\")\n        if start.minute or start.second or start.microsecond:\n            refuse(400, \"Slots are one hour long and start on the hour.\")\n        if not Config.OPEN_HOUR <= start.hour < Config.CLOSE_HOUR:\n            refuse(400, f\"Courts are open from {Config.OPEN_HOUR:02d}:00 to {Config.CLOSE_HOUR:02d}:00.\")\n\n    def checkWeeklyLimit(self, userId: int, start: datetime) -> bool:\n        \"\"\"True when one more active booking in the slot's week stays within the limit (3).\"\"\"\n        return self.db.countActiveBookings(userId, self.weekStart(start)) < Config.WEEKLY_LIMIT\n\n    def checkCutoff(self, start: datetime) -> None:\n        if start - timeutil.now() < timedelta(hours=Config.CANCEL_CUTOFF_HOURS):\n            refuse(409, f\"Bookings can only be cancelled up to {Config.CANCEL_CUTOFF_HOURS} hours \"\n                        \"before the start.\")\n\n    def weekStart(self, start: datetime | date) -> date:\n        day = start.date() if isinstance(start, datetime) else start\n        return day - timedelta(days=day.weekday())\n\n\nclass BlockPolicy:\n    \"\"\"Rules an admin block has to satisfy.\"\"\"\n\n    def __init__(self, db: Database) -> None:\n        self.db = db\n\n    def checkRange(self, courtId: int, start: datetime, end: datetime) -> None:\n        if court_name(courtId) is None:\n            refuse(400, \"Unknown court.\")\n        if end <= start:\n            refuse(400, \"The end of a block must be after its start.\")\n        for value in (start, end):\n            if value.minute or value.second or value.microsecond:\n                refuse(400, \"Blocks must start and end on the hour.\")\n        if start < timeutil.now().replace(minute=0, second=0, microsecond=0):\n            refuse(400, \"A block cannot start in the past.\")\n        if self.db._findOverlappingBlocks(courtId, start, end):\n            refuse(400, \"This court is already blocked during part of that time.\")\n",
+  "path": "app/courtbooking/policies.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-013",
+    "REQ-019",
+    "REQ-020",
+    "REQ-021"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:12:27.232403Z"
+}

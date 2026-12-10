@@ -1,0 +1,23 @@
+{
+  "id": "refined-book-a-slot",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Book a slot",
+  "revision": 2,
+  "content": {
+    "kind": "sequence",
+    "rationale": "The limit check and insert run inside one BEGIN IMMEDIATE transaction so the weekly limit holds per member, and the partial unique index on active bookings gives the 409 to the losing double-booker.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\nMember -> ApiHandler : handle(POST /api/bookings)\nApiHandler -> AuthService : currentUser(token)\nAuthService --> ApiHandler : User\nApiHandler -> BookingService : book(user, courtId, start)\nBookingService -> BookingPolicy : checkWindow(start)\nBookingService -> Database : transaction()\nBookingService -> Database : isBlocked(courtId, start)\nBookingService -> BookingPolicy : checkWeeklyLimit(userId, start)\nBookingPolicy -> Database : countActiveBookings(userId, weekStart)\nnote right of BookingPolicy\n  Limit is the single constant\n  Config.WEEKLY_LIMIT = 3:\n  a 4th active booking in the\n  same Mon-Sun week is refused.\nend note\nnote right of Database\n  transaction() is BEGIN IMMEDIATE on the\n  single serialised connection; the limit\n  check and insert are atomic for the member.\nend note\nalt past, outside window, blocked or limit reached\n  BookingService --> ApiHandler : error with reason\n  ApiHandler --> Member : 400 \"at most 3 bookings per week\"\nelse ready to insert\n  BookingService -> Database : insertBooking(userId, courtId, start)\n  alt active slot already booked (partial unique index)\n    Database --> BookingService : conflict\n    BookingService --> ApiHandler : slot taken\n    ApiHandler --> Member : 409 slot taken\n  else inserted\n    Database --> BookingService : Booking\n    BookingService --> ApiHandler : Booking\n    ApiHandler --> Member : 201 Booking\n  end\nend\n@enduml\n",
+  "path": "refinement/book-a-slot.puml",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-019"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

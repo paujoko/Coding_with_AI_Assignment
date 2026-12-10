@@ -1,0 +1,41 @@
+{
+  "id": "refined-use-cases",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Use cases",
+  "revision": 2,
+  "content": {
+    "kind": "use_case",
+    "rationale": "One use case per functional requirement; promotion notice is split into seeing and dismissing, and cancel includes the automatic promotion so the weekly-limit skip is visible in the use-case model.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nleft to right direction\nactor Visitor\nactor Member\nactor Admin\nactor Operator\nAdmin --|> Member\nrectangle \"Court booking system\" {\n  usecase \"Register account\" as UC1\n  usecase \"Sign in\" as UC2\n  usecase \"Sign out\" as UC3\n  usecase \"View availability\" as UC4\n  usecase \"Refresh availability by polling\" as UC5\n  usecase \"Book slot\" as UC6\n  usecase \"Cancel booking\" as UC7\n  usecase \"Promote from waiting list\" as UC8\n  usecase \"List my bookings\" as UC9\n  usecase \"Join waiting list\" as UC10\n  usecase \"Leave waiting list\" as UC11\n  usecase \"Dismiss promotion notice\" as UC12\n  usecase \"Block court\" as UC13\n  usecase \"Remove block\" as UC14\n  usecase \"View usage report\" as UC15\n  usecase \"Start server\" as UC16\n  usecase \"Create initial admin\" as UC17\n  usecase \"See promotion notice\" as UC18\n}\nVisitor --> UC1\nVisitor --> UC2\nMember --> UC2\nMember --> UC3\nMember --> UC4\nMember --> UC6\nMember --> UC7\nMember --> UC9\nMember --> UC10\nMember --> UC11\nMember --> UC12\nMember --> UC18\nAdmin --> UC13\nAdmin --> UC14\nAdmin --> UC15\nOperator --> UC16\nUC5 .> UC4 : <<extend>>\nUC7 ..> UC8 : <<include>>\nUC16 ..> UC17 : <<include>>\n@enduml\n",
+  "path": "refinement/use-cases.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-015",
+    "REQ-016",
+    "REQ-019",
+    "REQ-020",
+    "REQ-021",
+    "REQ-022",
+    "REQ-023"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

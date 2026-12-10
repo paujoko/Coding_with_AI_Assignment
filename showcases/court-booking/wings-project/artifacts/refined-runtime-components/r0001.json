@@ -1,0 +1,23 @@
+{
+  "id": "refined-runtime-components",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Runtime components",
+  "revision": 1,
+  "content": {
+    "kind": "component",
+    "rationale": "Unchanged.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor Member\npackage \"Browser\" {\n  [Pages: HTML, CSS, JavaScript] as Pages\n  [Polling script (every 5 s)] as Poller\n}\npackage \"Python 3.12 process: python -m courtbooking\" {\n  [HTTP server and ApiHandler] as Http\n  [Services (auth, booking, waiting list, block, availability, report, notice)] as Services\n  [Database access] as Db\n}\ndatabase \"SQLite file\" as Sqlite\nMember --> Pages\nPages --> Http : HTML, CSS, JS, JSON over HTTP\nPoller --> Http : GET availability JSON\nHttp --> Services\nServices --> Db\nDb --> Sqlite : SQL\n@enduml\n",
+  "path": "refinement/runtime-components.puml",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-016",
+    "REQ-017"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-01T14:10:13.844818Z"
+}

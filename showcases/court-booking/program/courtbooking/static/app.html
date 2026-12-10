@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Main page: availability, my bookings, admin tools. Trace: REQ-005, REQ-008, REQ-013, REQ-014, REQ-015, REQ-016, REQ-022, REQ-023 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Court booking</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Tennis club court booking</h1>
+  <span id="who"></span>
+  <button id="signout">Sign out</button>
+</header>
+<main>
+  <div id="notices"></div>
+  <nav>
+    <button data-tab="tab-avail">Availability</button>
+    <button data-tab="tab-mine">My bookings</button>
+    <button data-tab="tab-admin" id="admintab" class="hidden">Admin</button>
+  </nav>
+  <div id="msg" role="alert"></div>
+
+  <section id="tab-avail">
+    <label>Date <input type="date" id="date"></label>
+    <table id="grid"></table>
+  </section>
+
+  <section id="tab-mine" class="hidden">
+    <h2>My bookings and waiting list entries</h2>
+    <ul id="mine" class="items"></ul>
+  </section>
+
+  <section id="tab-admin" class="hidden">
+    <h2>Block a court</h2>
+    <form id="blockform">
+      <label>Court <select id="blockcourt"></select></label>
+      <label>From <input type="datetime-local" id="blockstart" step="3600" required></label>
+      <label>To <input type="datetime-local" id="blockend" step="3600" required></label>
+      <label>Reason <input id="blockreason" value="maintenance"></label>
+      <button type="submit">Block</button>
+    </form>
+    <h2>Blocks</h2>
+    <ul id="blocks" class="items"></ul>
+    <h2>Usage report</h2>
+    <form id="reportform">
+      <label>From <input type="date" id="repfrom" required></label>
+      <label>To <input type="date" id="repto" required></label>
+      <button type="submit">Run report</button>
+    </form>
+    <table id="report"></table>
+  </section>
+</main>
+<script src="/cellrules.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

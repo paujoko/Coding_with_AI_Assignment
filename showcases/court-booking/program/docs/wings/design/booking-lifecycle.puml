@@ -1,0 +1,9 @@
+@startuml
+[*] --> Active : member books slot\nor waiting member promoted
+Active --> CancelledByMember : member cancels\n(at least cutoff before start)
+Active --> CancelledByBlock : admin block covers slot\n(reason maintenance, no cutoff)
+Active --> Past : slot start time passes
+CancelledByMember --> [*]
+CancelledByBlock --> [*]
+Past --> [*]
+@enduml

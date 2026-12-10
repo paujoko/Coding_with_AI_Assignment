@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-main-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/__main__.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/__main__.py",
+    "purpose": "Entry point for `python -m courtbooking` (App.main / Server start-up).",
+    "language": "python"
+  },
+  "text": "\"\"\"Entry point for `python -m courtbooking`.\n\nImplements: App.main (Server start-up sequence).\nTrace: REQ-001, REQ-004\n\"\"\"\nimport sys\n\nfrom .app import App\n\nif __name__ == \"__main__\":\n    sys.exit(App().main(sys.argv[1:]))\n",
+  "path": "app/courtbooking/__main__.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-004"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

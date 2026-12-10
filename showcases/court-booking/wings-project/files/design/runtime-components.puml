@@ -1,0 +1,19 @@
+@startuml
+actor Member
+package "Browser" {
+  [Pages: HTML, CSS, JavaScript] as Pages
+  [Polling script (every 5 s)] as Poller
+}
+package "Python 3.12 process: python -m courtbooking" {
+  [HTTP server and ApiHandler] as Http
+  [Services (auth, booking, waiting list, block, availability, report, notice)] as Services
+  [Database access] as Db
+}
+database "SQLite file" as Sqlite
+Member --> Pages
+Pages --> Http : HTML, CSS, JS, JSON over HTTP
+Poller --> Http : GET availability JSON
+Http --> Services
+Services --> Db
+Db --> Sqlite : SQL
+@enduml

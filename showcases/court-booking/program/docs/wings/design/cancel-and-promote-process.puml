@@ -1,0 +1,29 @@
+@startuml
+start
+:Receive cancel request;
+if (Booking exists, is mine and is active and in the future?) then (no)
+  :Refuse request;
+  stop
+endif
+if (Start is at least Config.CANCEL_CUTOFF_HOURS from now?) then (no)
+  :Refuse with cutoff message;
+  stop
+endif
+:Mark booking cancelled (member);
+:Load waiting list of the slot in order;
+while (Another waiting member?) is (yes)
+  :Take next member;
+  if (Active bookings in the slot's week < Config.WEEKLY_LIMIT (3)?) then (yes)
+    :Create booking for member;
+    :Remove member from waiting list;
+    :Store promotion notice;
+    :Return success, slot held by promoted member;
+    stop
+  else (no)
+    :Skip member, keep place on list;
+  endif
+endwhile (no)
+:Slot becomes free;
+:Return success;
+stop
+@enduml

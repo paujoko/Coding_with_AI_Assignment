@@ -1,0 +1,27 @@
+{
+  "id": "source-courtbooking-booking-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/booking_service.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/booking_service.py",
+    "purpose": "BookingService",
+    "language": "python"
+  },
+  "text": "\"\"\"Booking and cancelling.\n\nImplements: BookingService (book, cancel, listMine).\nTrace: REQ-006, REQ-007, REQ-008, REQ-009, REQ-012, REQ-019, REQ-021\n\"\"\"\nimport sqlite3\nfrom datetime import datetime\nfrom typing import Any\n\nfrom . import timeutil\nfrom .config import Config, court_name\nfrom .database import Database\nfrom .errors import refuse\nfrom .models import Booking, User\nfrom .policies import BookingPolicy\nfrom .waiting_service import WaitingListService\n\n\nclass BookingService:\n    \"\"\"Book a free slot, cancel own bookings, list own bookings.\"\"\"\n\n    def __init__(self, db: Database, policy: BookingPolicy, waiting: WaitingListService) -> None:\n        self.db = db\n        self.policy = policy\n        self.waiting = waiting\n\n    def book(self, user: User, courtId: int, start: datetime) -> Booking:\n        if court_name(courtId) is None:\n            refuse(400, \"Unknown court.\")\n        self.policy.checkWindow(start)\n        with self.db.transaction():\n            if self.db.isBlocked(courtId, start):\n                refuse(400, \"This court is blocked for maintenance at that time.\")\n            if not self.policy.checkWeeklyLimit(user.id, start):\n                refuse(400, f\"At most {Config.WEEKLY_LIMIT} bookings per week are allowed.\")\n            try:\n                return self.db.insertBooking(user.id, courtId, start)\n            except sqlite3.IntegrityError:\n                refuse(409, \"That slot is already taken.\")\n\n    def cancel(self, user: User, bookingId: int) -> None:\n        with self.db.transaction():\n            booking = self.db.findBooking(bookingId)\n            if booking is None or booking.userId != user.id:\n                refuse(403, \"You can only cancel your own bookings.\")\n            if booking.status != \"active\" or booking.start <= timeutil.now():\n                refuse(409, \"This booking is already cancelled or has already started.\")\n            self.policy.checkCutoff(booking.start)\n            if not self.db.markCancelled(bookingId, \"member\", None):\n                refuse(409, \"This booking was already cancelled.\")\n            self.waiting.promoteFirstEligible(booking.courtId, booking.start)\n\n    def listMine(self, user: User) -> list[dict[str, Any]]:\n        items: list[dict[str, Any]] = []\n        for booking in self.db.listBookingsForUser(user.id):\n            items.append({\"kind\": \"booking\", \"id\": booking.id, \"courtId\": booking.courtId,\n                          \"courtName\": court_name(booking.courtId) or f\"Court {booking.courtId}\",\n                          \"start\": timeutil.iso(booking.start), \"status\": booking.status,\n                          \"cancelReason\": booking.cancelReason, \"position\": None})\n        for entry in self.db.listWaitingForDate(None, user.id):\n            items.append({\"kind\": \"waiting\", \"id\": entry.id, \"courtId\": entry.courtId,\n                          \"courtName\": court_name(entry.courtId) or f\"Court {entry.courtId}\",\n                          \"start\": timeutil.iso(entry.start), \"status\": \"waiting\",\n                          \"cancelReason\": None, \"position\": self.db.waitingPosition(entry.id)})\n        items.sort(key=lambda item: (item[\"start\"], item[\"kind\"]))\n        return items\n",
+  "path": "app/courtbooking/booking_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-009",
+    "REQ-012",
+    "REQ-019",
+    "REQ-021"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.227161Z"
+}

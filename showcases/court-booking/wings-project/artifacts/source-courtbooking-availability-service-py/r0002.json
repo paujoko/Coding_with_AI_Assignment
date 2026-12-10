@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-availability-service-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/availability_service.py",
+  "revision": 2,
+  "content": {
+    "path": "courtbooking/availability_service.py",
+    "purpose": "AvailabilityService: getGrid builds the court/hour cells of one date.",
+    "language": "python"
+  },
+  "text": "\"\"\"Availability grid.\n\nImplements: AvailabilityService (getGrid).\nTrace: REQ-005, REQ-016\n\"\"\"\nfrom collections import defaultdict\nfrom datetime import date, datetime, time\nfrom typing import Any\n\nfrom . import timeutil\nfrom .config import Config\nfrom .database import Database\nfrom .models import User, WaitingEntry\n\n\nclass AvailabilityService:\n    \"\"\"Read-only view of every court and hour of one date.\"\"\"\n\n    def __init__(self, db: Database) -> None:\n        self.db = db\n\n    def getGrid(self, date: date, user: User) -> list[dict[str, Any]]:\n        bookings = {(b.courtId, b.start): b for b in self.db.listBookings(date)}\n        blocks = self.db.listBlocks(date)\n        queues: dict[tuple[int, datetime], list[WaitingEntry]] = defaultdict(list)\n        for entry in self.db.listWaitingForDate(date):\n            queues[(entry.courtId, entry.start)].append(entry)\n        now = timeutil.now()\n        cells: list[dict[str, Any]] = []\n        for court in Config.courts():\n            for hour in Config.openingHours():\n                start = datetime.combine(date, time(hour))\n                past = start <= now\n                booking = bookings.get((court.id, start))\n                blocked = any(b.courtId == court.id and b.start <= start < b.end for b in blocks)\n                if blocked:\n                    status = \"blocked\"\n                elif booking is None:\n                    status = \"free\"\n                elif booking.userId == user.id:\n                    status = \"mine\"\n                else:\n                    status = \"booked\"\n                queue = [] if (past or blocked) else queues.get((court.id, start), [])\n                mine = [i for i, w in enumerate(queue, start=1) if w.userId == user.id]\n                cells.append({\n                    \"courtId\": court.id, \"courtName\": court.name, \"hour\": hour,\n                    \"start\": timeutil.iso(start), \"status\": status, \"past\": past,\n                    \"myBookingId\": booking.id if status == \"mine\" and booking else None,\n                    \"waitingCount\": len(queue),\n                    \"myWaitingPosition\": mine[0] if mine else None,\n                    \"myWaitingId\": queue[mine[0] - 1].id if mine else None,\n                })\n        return cells\n",
+  "path": "app/courtbooking/availability_service.py",
+  "defines": [],
+  "covers": [
+    "REQ-005",
+    "REQ-016"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-10T13:04:32.818525Z"
+}

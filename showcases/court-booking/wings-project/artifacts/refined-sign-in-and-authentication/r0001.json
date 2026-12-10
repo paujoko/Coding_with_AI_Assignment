@@ -1,0 +1,22 @@
+{
+  "id": "refined-sign-in-and-authentication",
+  "kind": "diagram",
+  "phase": "refinement",
+  "title": "Sign in and authentication",
+  "revision": 1,
+  "content": {
+    "kind": "sequence",
+    "rationale": "Shows that no session is created on bad credentials and that ApiHandler's currentUser check refuses every other page before any service call.",
+    "level": "detailed"
+  },
+  "text": "@startuml\nactor User\nUser -> ApiHandler : handle(POST /api/signin)\nApiHandler -> AuthService : signIn(username, password)\nAuthService -> Database : findUser(username)\nDatabase --> AuthService : User or none\nalt no user or bad password\n  AuthService --> ApiHandler : refused\n  ApiHandler --> User : 401 invalid credentials\nelse valid\n  AuthService -> Database : insertSession(userId)\n  Database --> AuthService : Session\n  AuthService --> ApiHandler : Session\n  ApiHandler --> User : 200 OK and session cookie\nend\nUser -> ApiHandler : handle(GET /api/bookings)\nApiHandler -> AuthService : currentUser(token)\nAuthService --> ApiHandler : none\nApiHandler --> User : 401 redirect to sign-in\n@enduml\n",
+  "path": "refinement/sign-in-and-authentication.puml",
+  "defines": [],
+  "covers": [
+    "REQ-002",
+    "REQ-003"
+  ],
+  "author": "agent:refiner",
+  "retired": false,
+  "created_at": "2026-12-10T13:01:39.542585Z"
+}

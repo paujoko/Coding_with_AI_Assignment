@@ -1,0 +1,22 @@
+{
+  "id": "source-courtbooking-httpserver-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/httpserver.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/httpserver.py",
+    "purpose": "http.server glue for ApiHandler",
+    "language": "python"
+  },
+  "text": "\"\"\"http.server glue between sockets and ApiHandler.\n\nImplements: Runtime components (HTTP server and ApiHandler); localhost only.\nTrace: REQ-001, REQ-016\n\"\"\"\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom typing import Any\nfrom urllib.parse import parse_qs, unquote, urlsplit\n\nfrom .api import ApiHandler\n\n\nclass _Server(ThreadingHTTPServer):\n    allow_reuse_address = False  # never share a port another program already serves\n    daemon_threads = True\n    api: ApiHandler\n\n\nclass _Handler(BaseHTTPRequestHandler):\n    protocol_version = \"HTTP/1.1\"\n    server: _Server  # type: ignore[assignment]\n\n    def _serve(self) -> None:\n        parts = urlsplit(self.path)\n        length = int(self.headers.get(\"Content-Length\") or 0)\n        body = self.rfile.read(length) if length > 0 else b\"\"\n        request: dict[str, Any] = {\n            \"method\": self.command,\n            \"path\": unquote(parts.path),\n            \"query\": {k: v[0] for k, v in parse_qs(parts.query).items()},\n            \"headers\": {k.lower(): v for k, v in self.headers.items()},\n            \"body\": body,\n        }\n        status, headers, payload = self.server.api.handle(request)\n        self.send_response(status)\n        for key, value in headers.items():\n            self.send_header(key, value)\n        self.send_header(\"Content-Length\", str(len(payload)))\n        self.end_headers()\n        if self.command != \"HEAD\":\n            self.wfile.write(payload)\n\n    do_GET = do_POST = do_DELETE = do_HEAD = _serve\n\n    def log_message(self, format: str, *args: Any) -> None:\n        return None\n\n\ndef create_server(api: ApiHandler, host: str, port: int) -> ThreadingHTTPServer:\n    \"\"\"Bind a server to host:port; raises OSError when the port is taken.\"\"\"\n    server = _Server((host, port), _Handler)\n    server.api = api\n    return server\n",
+  "path": "app/courtbooking/httpserver.py",
+  "defines": [],
+  "covers": [
+    "REQ-001",
+    "REQ-016"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.227161Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "source-courtbooking-errors-py",
+  "kind": "source_file",
+  "phase": "codegen",
+  "title": "courtbooking/errors.py",
+  "revision": 1,
+  "content": {
+    "path": "courtbooking/errors.py",
+    "purpose": "Refusal error shared by services and API",
+    "language": "python"
+  },
+  "text": "\"\"\"Refusal error shared by services and the API layer.\n\nImplements: error path of every sequence diagram (refused / 400 / 403 / 409).\nTrace: REQ-003, REQ-006, REQ-007, REQ-009, REQ-010, REQ-013, REQ-019, REQ-021\n\"\"\"\nfrom typing import NoReturn\n\n\nclass _ServiceError(Exception):\n    \"\"\"A request was refused; carries the HTTP status and a clear message.\"\"\"\n\n    def __init__(self, status: int, message: str) -> None:\n        super().__init__(message)\n        self.status = status\n        self.message = message\n\n\ndef refuse(status: int, message: str) -> NoReturn:\n    \"\"\"Refuse the current request.\"\"\"\n    raise _ServiceError(status, message)\n",
+  "path": "app/courtbooking/errors.py",
+  "defines": [],
+  "covers": [
+    "REQ-003",
+    "REQ-006",
+    "REQ-007",
+    "REQ-009",
+    "REQ-010",
+    "REQ-013",
+    "REQ-019",
+    "REQ-021"
+  ],
+  "author": "agent:coder",
+  "retired": false,
+  "created_at": "2026-12-01T14:18:22.225866Z"
+}
