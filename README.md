@@ -13,14 +13,26 @@ The name comes from the project brief: code generation is the body of the bird, 
 | Phase | Wing | State |
 |---|---|---|
 | P1 Requirements | left | working: clarifying questions, structured requirements with stable IDs, developer edits |
-| P2 Design | left | working: PlantUML use case, class and sequence diagrams, requirement coverage check |
+| P2 Design | left | working: PlantUML diagrams of the kinds the developer chooses (use case, class, sequence, activity, state, component, deployment) at a simple or detailed level, requirement coverage check |
 | P3 Design refinement | left | working: reviewer findings (code checks first), apply picked findings or comment on a diagram, the whole set is updated consistently |
-| P4 Code generation | body | working: Python files from the refined design, every file parsed, classes compared with the class diagram |
-| P5 Testing | right | working: pytest files named after requirements, run for real, results per requirement, a debugger that fixes a wrong test or sends the fix to the code |
+| P4 Code generation | body | working: Python files (plus HTML, CSS and JavaScript for web apps) from the refined design, every Python file parsed, Python and JavaScript classes compared with the class diagram |
+| P5 Testing | right | working: pytest files and Node tests for JavaScript logic, named after requirements, run for real, results per requirement and a count of verified requirements, injected bugs to measure test strength, a debugger that fixes a wrong test or sends the fix to the code |
 | P6 Deployment | right | working: Dockerfile and start scripts, checked by code, program started once for real (Docker itself is not run) |
 | P7 Maintenance | right | working: change requests with impact from the trace and a first step in the right phase; consistency check of design, code and tests; hand edits in the project folder detected, imported on request and checked against the design |
 
 Every phase runs on the free scripted demo model and on OpenAI, OpenRouter or Claude (your own Anthropic key). All checks marked "by code" are deterministic: the model proposes, code verifies.
+
+## Showcases
+
+Three projects of increasing size, built end to end with Wings on real models, each with at least one maintenance change carried through every step. Each folder in `showcases/` holds the exported program (code, tests, run scripts, Dockerfile, and requirements, diagrams and reports under `docs/wings/`) and the full Wings project (every artifact revision, every message and event). How to run them and open them in Wings: `showcases/README.md`.
+
+| Showcase | Level | Model | Tests (all passing) | Requirements with a passing test | Injected bugs caught | Maintenance |
+|---|---|---|---|---|---|---|
+| [Flappy Bird](showcases/flappy-bird/) | small | DeepSeek V4.1 Flash | 42 pytest | 4 of 13 | not run | two-player mode |
+| [Split the bill](showcases/split-the-bill-changes/) | medium | Claude Sonnet 5.5 | 19 pytest | 7 of 17, 10 partly | 3 of 8 | free port, total spent (new requirement), `BalanceCalculator` (design change) |
+| [Court booking](showcases/court-booking/) | larger | Claude Sonnet 5.5 | 18 pytest, 1 Node | 16 of 23, 2 partly | 4 of 8 | weekly booking limit 3 instead of 2 |
+
+Numbers are the state after the last change, from each program's `docs/wings/reports/`. Each showcase README lists what did not work. Flappy Bird was built before Wings wrote JavaScript tests (ADR 0020): its game logic is JavaScript, so the 42 tests check only the server and the assets. In the larger one the browser polling is not tested, the response-time requirement is not measured, and after the change fewer requirements counted as verified (19 to 16 of 23) although all tests still pass, because every regeneration is a new sample from the model.
 
 ## Quick start
 
@@ -163,7 +175,7 @@ sequenceDiagram
   participant O as Orchestrator
   participant W as Wing
   participant A as LLMAgent.ask
-  participant M as Model<br/>OpenRouter, OpenAI or mock
+  participant M as Model<br/>OpenRouter, OpenAI, Anthropic or mock
   participant T as Tool<br/>code, read-only
   participant L as Event log
   O->>W: run(action, input, read-only context)
@@ -200,21 +212,23 @@ sequenceDiagram
 
 ### Model choice
 
-- **One model on all tiers.** The course's OpenRouter key allows only `deepseek/deepseek-v4.1-flash-1017` (since 2026-11-09, with a daily budget per workspace). `config.py` sets it for the `small`, `mid` and `frontier` tiers. Recorded real runs cost little: all seven wings for about 0.08 USD (session s03), a snake game in 22 model calls for 0.089 USD (session s10).
-- **Tiers anyway.** Each agent names a tier, and each tier maps to a model in Settings or `.env` (`WINGS_MODEL_SMALL`, `WINGS_MODEL_MID`, `WINGS_MODEL_FRONTIER`). The architect, reviewer, refiner and debugger use `frontier`; the analyst, coder, tester, deployer and impact analyst use `mid`; no agent uses `small` today. The reasons recorded in `docs/code/llm.md`: asking good questions matters more than raw reasoning for the analyst; keeping several diagrams consistent is the hardest task for the architect. With another key a stronger model can go to the `frontier` roles without code changes. With the course key this split has not changed anything yet, because every tier is the same model.
-- **Providers.** The scripted mock (default, free; the automated tests and AI coding agents use it, no test calls a real API), OpenRouter and OpenAI, all behind one port (`LLMClient`). A direct Anthropic provider is being added on another branch (`demo/provider`); it is not part of this branch.
+- **Course key: one model on all tiers.** The course's OpenRouter key allows only `deepseek/deepseek-v4.1-flash-1017` (since 2026-11-09, with a daily budget per workspace). `config.py` sets it for the `small`, `mid` and `frontier` tiers. Recorded real runs cost little: all seven wings for about 0.08 USD (session s03), a snake game in 22 model calls for 0.089 USD (session s10). The small showcase (Flappy Bird) was built on it.
+- **Claude for the larger showcases.** With a developer's own Anthropic key (ADR 0021) the defaults are `claude-haiku-5-5` for `small` and `claude-sonnet-5-5` for `mid` and `frontier`. The medium and larger showcases were built on Sonnet 5.5; the larger one cost 3.36 USD for the first build.
+- **Tiers.** Each agent names a tier, and each tier maps to a model in Settings or `.env` (`WINGS_MODEL_SMALL`, `WINGS_MODEL_MID`, `WINGS_MODEL_FRONTIER`). The architect, reviewer, refiner and debugger use `frontier`; the analyst, coder, tester, deployer and impact analyst use `mid`; no agent uses `small` today. The reasons recorded in `docs/code/llm.md`: asking good questions matters more than raw reasoning for the analyst; keeping several diagrams consistent is the hardest task for the architect. A stronger model can go to the `frontier` roles without code changes. With the defaults of both providers `mid` and `frontier` are the same model, so the split has not been measured yet.
+- **Providers.** The scripted mock (default, free; the automated tests and AI coding agents use it, no test calls a real API), OpenRouter, OpenAI and Anthropic (official SDK, streamed answers, effort per tier), all behind one port (`LLMClient`).
 - **Consequence: the LLM proposes, code verifies.** A small flash model makes mistakes that look fine: a design with the text "placeholder", a reviewer saying "all diagrams are syntactically valid" when nothing was checked, a terminal program written for a browser requirement (session s03). So every fact that decides whether a step can be accepted is computed by code after the answer: REQ ids, coverage, consistency, parsing, drift, the real pytest run, the deployment check, the trace. The model's text explains; it never decides a gate.
 
 ### Known limits
 
-True on this branch, 2026-11-25:
+True on `main`, 2026-12-10:
 
-- **The newest flow has no recorded real-model run.** Design and test choices with fewer tool rounds (ADR 0018) and failure lines with a fix-loop memory (ADR 0019) were tested on the scripted mock only; both ADRs say so. The last recorded real run (snake, session s10) ended before either was committed.
-- **Drift is partial.** It compares classes, public methods, inheritance, and attributes only where both sides are unambiguous (in the diagram written as `+name: type`). Associations, types and parameter lists are not compared. A design without a class diagram gets no drift check at all.
+- **Drift is partial.** It compares classes, public methods, inheritance, and attributes only where both sides are unambiguous, for Python and JavaScript classes. Associations, multiplicities, types and parameter lists are not compared, and nothing checks that the calls follow the sequence diagrams. A design without a class diagram gets no drift check at all. Details: `docs/code/domain-model.md`.
 - **Some facts are self-reported by the model.** A diagram covers a REQ id because the architect lists it in `covers`; code does not check that the diagram really shows it. A test counts for the REQ id in its name (`test_req_003_...`). Gaps in code and tests (`code-gaps`, `test-gaps`) are declared by the coder and the tester; code only uses them to lower a result, so an undeclared gap stays invisible.
-- **Green tests are not a working program.** The snake game passed 48 generated tests, but two key presses within one tick killed the snake (session s10).
-- **Only Python is tested.** Wings builds Python 3.12 programs with the standard library; for web apps it also writes HTML, CSS and JavaScript, but the JavaScript is not tested (until branch `demo/tests` is merged).
-- **The sandbox is not a security boundary.** Generated code runs with the developer's user rights in a temporary folder with a timeout and without secrets in its environment (ADR 0013). Docker is never run.
+- **Green tests are not a working program.** The snake game passed 48 generated tests, but two key presses within one tick killed the snake (session s10). After their last change the showcases have a passing test for 4 of 13, 7 of 17 and 16 of 23 requirements; the count next to Accept says so, but does not block it.
+- **JavaScript is tested only where it is importable.** Node tests (ADR 0020) check logic in `.js` files that export it; a page script that touches the DOM or starts a timer becomes a declared gap. Injected bugs change Python only, so test strength says nothing about JavaScript logic.
+- **Every change regenerates whole steps.** A change takes several minutes, and each regeneration is a new sample from the model: parts the change did not touch can come back different (after one change in the larger showcase the tester rated fewer requirements as fully tested).
+- **Not built for several services.** Wings builds Python 3.12 programs with the standard library, plus HTML, CSS and JavaScript for web apps. A system of several services or with an external API would become one program; none of the showcases has one.
+- **The sandbox is not a security boundary.** Generated code runs with the developer's user rights in a temporary folder with a timeout and without secrets in its environment (ADR 0013). Docker is never run; the deployment check starts the program once with its smoke command.
 
 ## Documentation
 
