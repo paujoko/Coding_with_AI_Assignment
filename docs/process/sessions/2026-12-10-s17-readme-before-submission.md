@@ -39,6 +39,7 @@ Check `main` after the larger showcase was merged (PR #1) against the project br
 | Problem | Found by | Fix |
 |---|---|---|
 | README said the Anthropic provider and the JavaScript tests were "on another branch", and that the newest flow had no real-model run | reading the README against `git log` and the ADRs | rewritten as of 2026-12-10 |
+| Court booking's README and the 2026-12-10 timeline row say Claude Sonnet 5.5, but every model call of its change names `deepseek/deepseek-v4.1-flash-1017` | summing the `agent.llm_call` events per model for the report | READMEs corrected; the timeline row stays as written (append-only), this row is the correction |
 | The showcase README of Flappy Bird says 14 requirements; the exported `requirements.md` has 13 (REQ-014 was a duplicate the analyst dropped) | counting the headings | README table uses 13; the showcase README is left as written |
 
 ## Verification

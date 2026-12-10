@@ -6,7 +6,7 @@ Three projects built end to end with Wings, kept as examples for the presentatio
 |---|---|---|---|
 | `flappy-bird/` | simple | DeepSeek V4.1 Flash (OpenRouter) | A browser game from a one-line prompt, then one change (two-player mode) |
 | `split-the-bill-changes/` | medium | Claude Sonnet 5.5 | A web app for shared expenses, then two change requests and a design change carried through every step |
-| `court-booking/` | larger | Claude Sonnet 5.5 | A club booking system with accounts, waiting lists, admin blocks and live updates, then one change request carried through every step |
+| `court-booking/` | larger | Claude Sonnet 5.5, the change on DeepSeek V4.1 Flash | A club booking system with accounts, waiting lists, admin blocks and live updates, then one change request carried through every step |
 
 Each folder holds two things:
 
