@@ -228,7 +228,7 @@ True on `main`, 2026-12-10:
 - **JavaScript is tested only where it is importable.** Node tests (ADR 0020) check logic in `.js` files that export it; a page script that touches the DOM or starts a timer becomes a declared gap. Injected bugs change Python only, so test strength says nothing about JavaScript logic.
 - **Every change regenerates whole steps.** A change takes several minutes, and each regeneration is a new sample from the model: parts the change did not touch can come back different (after one change in the larger showcase the tester rated fewer requirements as fully tested).
 - **Not built for several services.** Wings builds Python 3.12 programs with the standard library, plus HTML, CSS and JavaScript for web apps. A system of several services or with an external API would become one program; none of the showcases has one.
-- **The sandbox is not a security boundary.** Generated code runs with the developer's user rights in a temporary folder with a timeout and without secrets in its environment (ADR 0013). Docker is never run; the deployment check starts the program once with its smoke command.
+- **The sandbox is not a security boundary.** Generated code runs with the developer's user rights in a temporary folder with a timeout and without secrets in its environment (ADR 0013). Wings never runs Docker; the deployment check starts the program once with its smoke command. Built by hand on 2026-12-11, all three showcase images build; two answer on the published port, Split the bill only inside the container because it listens on 127.0.0.1 (its `DEPLOY.md` says so).
 
 ## Documentation
 

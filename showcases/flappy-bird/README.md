@@ -5,7 +5,7 @@
 - 12 requirements at first; requirements, design, design review, code, tests and deployment all accepted.
 - Tests: 42 passed, 0 failed (`program/docs/wings/reports/test-results.md`). They check only the Python server and the assets: the game logic is JavaScript, and Wings did not write JavaScript tests yet when this was built (ADR 0020 came two days later). 4 of 13 requirements have a passing test.
 - Test strength: 3 of 8 injected bugs caught (`program/docs/wings/reports/test-strength.md`). Injected bugs change Python only, so this says nothing about the game logic.
-- Deployment check: the smoke run `python -m flappy --check` started and exited cleanly. Docker itself was not run.
+- Deployment check: the smoke run `python -m flappy --check` started and exited cleanly. Wings does not run Docker; built and run by hand on 2026-12-11 (Docker 28.5, Windows): the image builds and the container answers `GET /` with 200 on the published port.
 
 Change carried through all steps:
 
