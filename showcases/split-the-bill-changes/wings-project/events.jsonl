@@ -532,3 +532,4 @@
 {"seq":532,"at":"2026-11-28T10:33:09.891626Z","kind":"action.finished","phase":"deployment","summary":"Deployment: Revise finished, phase is draft","data":{}}
 {"seq":533,"at":"2026-11-28T10:33:09.917162Z","kind":"catchup.stopped","phase":"deployment","summary":"Catching up waits: Deployment is ready for review. Accept it to continue.","data":{"catch_up":true}}
 {"seq":534,"at":"2026-11-28T10:33:12.799071Z","kind":"phase.approved","phase":"deployment","summary":"Deployment approved by the developer","data":{}}
+{"seq":535,"at":"2026-12-10T15:13:49.340115Z","kind":"folder.unlinked","phase":null,"summary":"Folder C:\\Users\\paulk\\WingsProjects\\split-the-bill-changes unlinked; its files stay where they are","data":{}}

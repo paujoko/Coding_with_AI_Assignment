@@ -334,3 +334,7 @@
 {"seq":334,"at":"2026-12-10T13:15:43.953846Z","kind":"folder.synced","phase":null,"summary":"1 file(s) written to the folder, 0 removed","data":{"written":["docs/wings/maintenance/change-1.md"],"deleted":[],"kept":[]}}
 {"seq":335,"at":"2026-12-10T13:15:43.975272Z","kind":"change.completed","phase":"maintenance","summary":"Change #1 is carried through: 64 artifact(s) changed in Requirements, Design, Design refinement, Code generation, Testing, Deployment","data":{"change":1}}
 {"seq":336,"at":"2026-12-10T13:15:43.992508Z","kind":"phase.approved","phase":"deployment","summary":"Deployment approved by the developer","data":{}}
+{"seq":337,"at":"2026-12-10T15:13:46.560732Z","kind":"folder.unlinked","phase":null,"summary":"Folder C:\\Users\\benma\\WingsProjects\\build-a-court-booking unlinked; its files stay where they are","data":{}}
+{"seq":338,"at":"2026-12-10T15:14:52.509678Z","kind":"action.started","phase":"maintenance","summary":"Maintenance: Check consistency","data":{"action":"check"}}
+{"seq":339,"at":"2026-12-10T15:14:52.640668Z","kind":"artifact.saved","phase":"maintenance","summary":"Consistency check: revision 1 saved by system:check","data":{"artifact":"consistency","revision":1}}
+{"seq":340,"at":"2026-12-10T15:14:52.663157Z","kind":"action.finished","phase":"maintenance","summary":"Maintenance: Check consistency finished, phase is draft","data":{}}

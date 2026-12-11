@@ -18,7 +18,7 @@ Rethink the whole user flow from the start page to maintenance instead of patchi
 
 | Step | By | Result |
 |---|---|---|
-| Counted what a user has to understand on screen (about ten ideas), checked the brief's control requirement, looked at the running UI | Claude | design doc `docs/superpowers/specs/2026-11-23-guided-flow-design.md` |
+| Counted what a user has to understand on screen (about ten ideas), checked the brief's control requirement, looked at the running UI | Claude | design doc `docs/process/specs/2026-11-23-guided-flow-design.md` |
 | `lib/flow.ts`: step titles, redo order, marks, what Accept does and says, one screen per state, program state; tests first | Claude | 22 tests |
 | New step screen, step rail, redo strip, Your program; App wiring for Accept, Redo, Keep, change from Your program | Claude | |
 | New tokens, type (Atkinson Hyperlegible Next), rail, highlighter sentence, action bar, phone rail | Claude | |

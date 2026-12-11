@@ -29,3 +29,6 @@ Thumbs.db
 
 # Tools downloaded by Settings (plantuml.jar)
 /tools/
+
+# Local Claude Code settings
+.claude/

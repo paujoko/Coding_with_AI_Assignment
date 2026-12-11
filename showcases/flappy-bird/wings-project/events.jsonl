@@ -254,3 +254,11 @@
 {"seq":254,"at":"2026-11-23T12:29:15.555218Z","kind":"artifact.saved","phase":"deployment","summary":"Deployment check: revision 2 saved by system:check","data":{"artifact":"deployment-check","revision":2}}
 {"seq":255,"at":"2026-11-23T12:29:15.664577Z","kind":"action.finished","phase":"deployment","summary":"Deployment: Check again finished, phase is draft","data":{}}
 {"seq":256,"at":"2026-11-23T12:29:16.263314Z","kind":"phase.approved","phase":"deployment","summary":"Deployment approved by the developer","data":{}}
+{"seq":257,"at":"2026-12-10T15:13:43.778296Z","kind":"folder.unlinked","phase":null,"summary":"Folder C:\\Users\\paulk\\WingsProjects\\build-me-flappy-bird unlinked; its files stay where they are","data":{}}
+{"seq":258,"at":"2026-12-10T15:14:05.867008Z","kind":"action.started","phase":"testing","summary":"Testing: Inject bugs","data":{"action":"probe"}}
+{"seq":259,"at":"2026-12-10T15:14:49.543532Z","kind":"tests.probe","phase":"testing","summary":"3 of 8 injected bugs caught. 8 test runs, 42.0 s, no model call","data":{"caught":3,"survived":5,"invalid":0,"total":8,"score":0.375}}
+{"seq":260,"at":"2026-12-10T15:14:49.586722Z","kind":"artifact.saved","phase":"testing","summary":"Test strength (injected bugs): revision 1 saved by system:mutation","data":{"artifact":"test-strength","revision":1}}
+{"seq":261,"at":"2026-12-10T15:14:49.614456Z","kind":"action.finished","phase":"testing","summary":"Testing: Inject bugs finished, phase is approved","data":{}}
+{"seq":262,"at":"2026-12-10T15:15:17.629463Z","kind":"action.started","phase":"maintenance","summary":"Maintenance: Check consistency","data":{"action":"check"}}
+{"seq":263,"at":"2026-12-10T15:15:17.732445Z","kind":"artifact.saved","phase":"maintenance","summary":"Consistency check: revision 1 saved by system:check","data":{"artifact":"consistency","revision":1}}
+{"seq":264,"at":"2026-12-10T15:15:17.749257Z","kind":"action.finished","phase":"maintenance","summary":"Maintenance: Check consistency finished, phase is draft","data":{}}

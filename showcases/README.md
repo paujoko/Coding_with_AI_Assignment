@@ -6,7 +6,7 @@ Three projects built end to end with Wings, kept as examples for the presentatio
 |---|---|---|---|
 | `flappy-bird/` | simple | DeepSeek V4.1 Flash (OpenRouter) | A browser game from a one-line prompt, then one change (two-player mode) |
 | `split-the-bill-changes/` | medium | Claude Sonnet 5.5 | A web app for shared expenses, then two change requests and a design change carried through every step |
-| `court-booking/` | larger | Claude Sonnet 5.5 | A club booking system with accounts, waiting lists, admin blocks and live updates, then one change request carried through every step |
+| `court-booking/` | larger | Claude Sonnet 5.5, the change on DeepSeek V4.1 Flash | A club booking system with accounts, waiting lists, admin blocks and live updates, then one change request carried through every step |
 
 Each folder holds two things:
 
@@ -40,6 +40,6 @@ Then open the address it prints (port 8000, or the next free one). Tests: `pytho
 
 1. Copy `wings-project/` to `wings/workspaces/<id>`: `build-me-flappy-bird`, `split-the-bill-changes` or `build-a-court-booking` (the id must match the `id` in `project.json`).
 2. Restart the Wings backend. The project shows up in the project list.
-3. The linked folder still points to the machine it was built on. Under Folder, link it to the `program/` folder or to a new empty folder.
+3. No folder is linked (the projects were unlinked from the machines they were built on). Under Folder, link one to a new empty folder; Wings then writes the program there.
 
 Opening and reading costs nothing. Any action that runs an agent uses the configured model and costs money.

@@ -20,6 +20,7 @@ Everything here is **append-only**. Correct a mistake with a new dated entry, do
 ## Conventions
 
 - Times are `YYYY-MM-DD HH:MM` in the local time of the machine that did the work, as git records it. Commit times are the ground truth; the timeline refers to commits by short hash. (Paul's machine reported the zone as WEST on 2026-11-09; check it before comparing times across machines.)
-- "Who" is `Paul`, `<partner name>`, or the AI tool when it acted on a human's instruction (`Claude Code (Opus 5.5) for Paul`).
+- "Who" is `Paul`, `Linus`, or the AI tool when it acted on a human's instruction (`Claude Code (Opus 5.5) for Paul`).
 - Quote human prompts verbatim (original language) in session logs; they show how we steered the AI.
 - Mark AI mistakes as such, with how they were found (test, review, browser check, human).
+- Note added 2026-12-10: in entries Linus wrote with his own Claude Code setup, he appears as "Ben" (ai-usage, timeline, lessons, ADRs 0015 and 0019). Ben and Linus are the same person; the entries are left as written.
