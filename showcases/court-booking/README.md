@@ -8,7 +8,7 @@ A local web app for a tennis club: members book courts in one-hour slots, cancel
 - Design: use case, class, sequence, state, activity and component diagrams at the detailed level. The review had 8 findings; 5 were applied (transaction for cancel and promote, missing diagrams for 8 requirements, partial unique index, an injectable clock, a typed error contract). 3 were left on purpose, among them splitting the database class into repositories.
 - Build: 17.9 min of model time, 3.36 USD.
 - Tests after the build: 20 passed. 19 of 23 requirements verified by a passing test. One test was wrong at first (REQ-020); the debugger found that the test, not the code, contradicted the requirement and corrected it.
-- Test strength: 4 of 8 injected bugs caught (`program/docs/wings/reports/test-strength.md`). Two of the survivors are real gaps: a boundary in the availability check and a condition in the block service.
+- Test strength: 4 of 8 injected bugs caught, both before the change and after it (`program/docs/wings/reports/test-strength.md`). Two of the survivors are real gaps: a boundary in the availability check and a condition in the block service.
 - Deployment check: the smoke run `python -m courtbooking --check --db :memory:` started and exited cleanly. Wings does not run Docker; built and run by hand on 2026-12-11 (Docker 28.5, Windows): the image builds and the container answers `GET /` with 200 on the published port.
 
 Change carried through all steps:

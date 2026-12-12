@@ -50,14 +50,14 @@
       "stale_cause": null
     },
     "maintenance": {
-      "status": "stale",
+      "status": "draft",
       "requires": [
         "deployment"
       ],
-      "updated_at": "2026-11-28T10:04:12.705960Z",
-      "stale_cause": "requirements"
+      "updated_at": "2026-12-12T12:52:19.030108Z",
+      "stale_cause": null
     }
   },
-  "version": 73,
+  "version": 75,
   "folder": null
 }
