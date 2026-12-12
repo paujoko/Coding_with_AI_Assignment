@@ -6,6 +6,8 @@ Fairshare: a local web app to record shared expenses in a group, see who owes wh
 - Model: Claude Sonnet 5.5.
 - 17 requirements; all six steps accepted.
 - Tests: 19 passed, 0 failed. 7 of 17 requirements are verified by a passing test, 10 only partly (`program/docs/wings/reports/test-results.md`). Wings shows this honestly; it does not block acceptance.
+- Test strength after the last change: 5 of 8 injected bugs caught (`program/docs/wings/reports/test-strength.md`); before the changes it was 3 of 8.
+- Consistency check after the last change: design and code agree (`program/docs/wings/reports/consistency.md`).
 - Deployment check: the smoke run `python -m fairshare --check` started and exited cleanly. Wings does not run Docker; built and run by hand on 2026-12-11 (Docker 28.5, Windows): the image builds and the server answers inside the container, but not on a published port, because the program listens on 127.0.0.1 only. `DEPLOY.md` says so and recommends `--network host` (Linux) or the start scripts; on Windows and macOS the Docker route is therefore not usable as generated.
 
 Changes carried through all steps:

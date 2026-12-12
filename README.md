@@ -8,6 +8,23 @@ A developer describes the software they want. A team of LLM agents turns it into
 
 The name comes from the project brief: code generation is the body of the bird, but it does not fly without the wings, everything before and after the code.
 
+## Reading guide
+
+This README gives the complete overview. Everything else is detail, for when you want to look something up.
+
+| You want to know | In this README | Details |
+|---|---|---|
+| What each of the seven phases does | [Status](#status) | [docs/code/wings.md](docs/code/wings.md) |
+| What was built with it, with numbers and weak spots | [Showcases](#showcases) | [showcases/README.md](showcases/README.md) and the README of each project |
+| How to start it (free, no API key needed) | [Quick start](#quick-start) | [docs/code/testing.md](docs/code/testing.md) for the automated tests |
+| Which agents exist, what they read and write, how they communicate | [Architecture](#architecture) | [docs/code/architecture.md](docs/code/architecture.md), [docs/code/domain-model.md](docs/code/domain-model.md) |
+| Which models are used and why | [Model choice](#model-choice) | [docs/code/llm.md](docs/code/llm.md) |
+| How diagrams, code and tests stay aligned when something changes | [Your own project folder](#your-own-project-folder), [Architecture](#architecture) | [ADR 0015](docs/process/decisions/0015-output-folder-two-way-sync.md), [ADR 0016](docs/process/decisions/0016-carried-changes-and-injected-bugs.md) |
+| What does not work | [Known limits](#known-limits) | [docs/process/lessons.md](docs/process/lessons.md) |
+| How we worked and which AI tools we used | [Documentation](#documentation) | [docs/process/README.md](docs/process/README.md), [docs/process/ai-usage.md](docs/process/ai-usage.md) |
+
+To see generated artifacts without starting anything, open one showcase: [requirements](showcases/court-booking/program/docs/wings/requirements.md), [diagrams](showcases/court-booking/program/docs/wings/refinement/), [test results](showcases/court-booking/program/docs/wings/reports/test-results.md), [a change request carried through every step](showcases/court-booking/program/docs/wings/maintenance/change-1.md).
+
 ## Status
 
 | Phase | Wing | State |
@@ -29,7 +46,7 @@ Three projects of increasing size, built end to end with Wings on real models, e
 | Showcase | Level | Model | Tests (all passing) | Requirements with a passing test | Injected bugs caught | Maintenance |
 |---|---|---|---|---|---|---|
 | [Flappy Bird](showcases/flappy-bird/) | small | DeepSeek V4.1 Flash | 42 pytest | 4 of 13 | 3 of 8 | two-player mode |
-| [Split the bill](showcases/split-the-bill-changes/) | medium | Claude Sonnet 5.5 | 19 pytest | 7 of 17, 10 partly | 3 of 8 | free port, total spent (new requirement), `BalanceCalculator` (design change) |
+| [Split the bill](showcases/split-the-bill-changes/) | medium | Claude Sonnet 5.5 | 19 pytest | 7 of 17, 10 partly | 5 of 8 | free port, total spent (new requirement), `BalanceCalculator` (design change) |
 | [Court booking](showcases/court-booking/) | larger | Claude Sonnet 5.5 (change: DeepSeek V4.1 Flash) | 18 pytest, 1 Node | 16 of 23, 2 partly | 4 of 8 | weekly booking limit 3 instead of 2 |
 
 Numbers are the state after the last change, from each program's `docs/wings/reports/`. Each showcase README lists what did not work. Flappy Bird was built before Wings wrote JavaScript tests (ADR 0020): its game logic is JavaScript, so the 42 tests check only the server and the assets, and the consistency check after its change found one method in the code that is not in the class diagram. In the larger one the browser polling is not tested, the response-time requirement is not measured, and after the change fewer requirements counted as verified (19 to 16 of 23) although all tests still pass, because every regeneration is a new sample from the model (and that change ran on DeepSeek instead of Sonnet).
